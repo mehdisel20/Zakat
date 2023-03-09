@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>CodePen - Log In Form CSS  2017</title>
+  <link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css'>
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<div class="overlay">
+  <div  class="logo-container d-flex justify-content-center flex-wrap"><a  href="https://www.coophalal.eu"><img  style="max-height: 100px;max-width: 100px; " src="../../../assets/img/logoCoophalal.png" class="logo"></a></div>
+<form #f="ngForm" name="form" novalidate>
+   <!--   con = Container  for items in the form-->
+   <div class="con">
+   <!--     Start  header Content  -->
+   <header class="head-form">
+      <h2>Log In</h2>
+      <!--     A welcome message or an explanation of the login form -->
+      <p>login here using your username and password</p>
+   </header>
+   <!--     End  header Content  -->
+   <br>
+   <div class="field-set">
+     
+    <div class="d-flex flex-row align-items-center mb-4">
+     
+      <div class="form-outline flex-fill mb-0">
+        <input  type="text"
+        
+        name="name"
+        
+        required
+        email
+        #name="ngModel"
+        [(ngModel)]="this.registerModel.name"  class="inputclass" placeholder="Nombre completo/Appelido" required />
+        <div class="alert-danger" *ngIf="email.errors && f.submitted">
+          <div *ngIf="name.errors?.['required']">Se requiere el nombre</div>
+          
+        </div>
+      
+      </div>
+        
+      </div>
+    </div>
+
+    <div class="d-flex flex-row align-items-center mb-4">
+     
+      <div class="form-outline flex-fill mb-0">
+        <input [(ngModel)]="this.registerModel.phone" type="text" class="inputclass" name="telephone" placeholder="Télefono" required />
+        
+      </div>
+    </div>
+    <div class="d-flex flex-row align-items-center mb-4">
+     
+      <div class="form-outline flex-fill mb-0">
+       
+        <input  type="email"
+        
+        name="email"
+        
+        required
+        email
+        #email="ngModel"
+        [(ngModel)]="this.registerModel.email"   class="inputclass" placeholder="Email" required />
+        <div class="alert-danger" *ngIf="email.errors && f.submitted">
+          <div *ngIf="email.errors?.['required']">se requiere correo electrónico</div>
+          <div *ngIf="email.errors?.['email']">
+            El correo electrónico debe ser una dirección de correo electrónico válida
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex flex-row align-items-center mb-4">
+     
+      <div class="form-outline flex-fill mb-0">
+        <input type="password"
+        
+        name="password"
+      
+        required
+        minlength="6"
+        #password="ngModel" [(ngModel)]="this.registerModel.password" type="text" name="pass" class="inputclass" placeholder="Contraseña" required />
+
+        <div class="alert-danger" *ngIf="password.errors && f.submitted">
+          <div *ngIf="password.errors?.['required']">se requiere contraseña</div>
+          <div *ngIf="password.errors?.['minlength']">
+            La contraseña debe tener al menos 6 caracteres
+          </div>
+        </div>
+      
+        
+      </div>
+    </div>
+    <div class="d-flex flex-row align-items-center mb-4">
+     
+      <div class="form-outline flex-fill mb-0">
+        <input #passwordconfirm="ngModel" [(ngModel)]="this.registerModel.confirmPassword" type="text" name="passconfirm" class="inputclass" placeholder="Confirma Contraseña" required />
+        <div class="alert-danger" *ngIf="this.registerModel.password!=this.registerModel.confirmPassword">
+          <div > Las contraseñas deben ser las mismas</div>
+         
+        </div>
+      </div>
+    </div>
+    
+
+    
+
+    
+
+
+     
+
+      <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+        <button (click)="onSubmit()" class="log-in">Enviar
+            <!--         Sign Up font icon -->
+                  
+                  </button>
+                
+      </div>
+      <a style="font-weight: bold; color: black;" routerLink="/login"> iniciar sesión</a>
+        
+     
+     
+      
+   </div>
+  
+
+  
+  
+  <!-- End Form -->
+</form>
+
+</div>
+<!-- partial -->
+  
+
+</body>
+</html>
