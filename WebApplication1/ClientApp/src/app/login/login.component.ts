@@ -30,13 +30,9 @@ export class LoginComponent implements OnInit {
       (res) => {
         let tokenModel = new TokenModel(res);
         console.log(tokenModel);
-        if (this.jwt.saveToken(tokenModel)) {
-          if (this.jwt.isConnected()) {
-            this.router.navigateByUrl('/dashboard');
-
-          }
-        }
-      },
+        if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected() ) {
+         
+            this.router.navigateByUrl('/dashboard'); }},
       (err) => {
         Swal.fire({
           title: 'Hay un problema!!!',
@@ -45,28 +41,7 @@ export class LoginComponent implements OnInit {
         });
       }
     );
-    this.authService.login2({
-      "email": "admin@gmail.com",
-      "password": "Abcdef123?"
-    }).subscribe(
-      (res) => {
-        let tokenModel = new TokenModel(res);
-
-
-        this.jwt.saveToken2(tokenModel);
-
-
-
-
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
-      }
-    );
+    
    
   }
   navigateToRegister() {
