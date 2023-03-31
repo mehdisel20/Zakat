@@ -1,0 +1,70 @@
+<main id="main" class="main">
+  <div class="mat-elevation-z8">
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+    <article class="table-header">
+      <button *ngIf="user.isAdmin" class="button-remove-rows" mat-button (click)="rejectSelectedRows()">
+        Reject All
+      </button>
+      <button *ngIf="user.isAdmin" class="button-add-row" mat-button (click)="validateSelectedRows()">Accept All</button>
+    </article>
+    <table mat-table [dataSource]="dataSource">
+      <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
+        <th mat-header-cell *matHeaderCellDef [ngSwitch]="col.key">
+          <span *ngSwitchCase="'isSelected' ">
+            <mat-checkbox *ngIf="user.isAdmin" (change)="selectAll($event)"
+                          [checked]="isAllSelected()"
+                          [indeterminate]="!isAllSelected() && isAnySelected()">
+            </mat-checkbox>
+          </span>
+          <span *ngSwitchDefault>{{ col.label }}</span>
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div [ngSwitch]="col.type" *ngIf="!element.isEdit">
+            <ng-container *ngSwitchCase="'isSelected'">
+              <mat-checkbox *ngIf="user.isAdmin" (change)="element.isSelected = $event.checked"
+                            [checked]="element.isSelected">
+              </mat-checkbox>
+            </ng-container>
+            <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
+              <button *ngIf="user.isAdmin" mat-button (click)="validateRow(element.id)">
+                Validate
+              </button>
+              <button *ngIf="user.isAdmin" mat-button
+                      class="button-remove"
+                      (click)="rejectRow(element.id)">
+                Reject
+              </button> <button *ngIf="user.isAdmin" mat-button
+                                class="button-remove"
+                                (click)="deleteRow(element.id)">
+                Delete
+              </button>
+            </div>
+
+            <span *ngSwitchCase="'enum'">
+              {{ handleEnum(element[col.key]) }}
+            </span>
+
+            <span *ngSwitchDefault>
+              {{ element[col.key] }}
+            </span>
+          </div>
+          <div [ngSwitch]="col.type" *ngIf="element.isEdit">
+            <div *ngSwitchCase="'isSelected'"></div>
+            <div class="btn-edit" *ngSwitchCase="'isEdit'">
+              <button mat-button (click)="element.isEdit = !element.isEdit">
+                Done
+              </button>
+            </div>
+
+
+          </div>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                   [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page">
+    </mat-paginator>
+  </div>
+</main>

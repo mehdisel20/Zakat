@@ -1,4 +1,5 @@
 ﻿
+using Coopzakat.Model;
 using Microsoft.AspNetCore.Identity;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -12,6 +13,7 @@ namespace WebApplication1.Repositories
         Task<string> InsertUser(User user, string password);
         Task<IdentityUser> SelectByEmail(string email);
         Task<User> getUserInfoByEmail(string email);
+        //Task<User> getCurrentUser(HttpContext httpContext);
         Task<IdentityUser> SelectById(string id);
         // Task<IdentityUser> SelectByIdWithAccount(string id);
          
@@ -32,5 +34,6 @@ namespace WebApplication1.Repositories
          Task<bool> CheckPassword(User user, string password);
          Task<IdentityResult> UpdateUser(User user);
          Task<IdentityResult> DeleteUser(User user);
+        Task<object> GetAllUsers(PaginationFilter filter);
     }
 }

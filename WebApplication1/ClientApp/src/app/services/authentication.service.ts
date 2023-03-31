@@ -15,7 +15,7 @@ import {TokenModel} from '../models/token-model';
 })
 export class AuthentificationService {
   readonly baseUrl = environment.apiUrl;
-  readonly baseUrl2 = "https://localhost:44349/";
+  readonly baseUrl2 = "http://localhost:33124/";
 
   constructor(private http: HttpClient) {
   }

@@ -1,4 +1,5 @@
 ﻿
+using Coopzakat.Model;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
@@ -122,7 +123,6 @@ namespace WebApplication1.Repositories
 
 
 
-
         public async Task<bool> EmailExists(string email)
         {
             int count = await _userManager.Users.Where(u => u.Email == email)
@@ -139,7 +139,23 @@ namespace WebApplication1.Repositories
         {
             return await _userManager.DeleteAsync(user);
         }
+        public async Task<object> GetAllUsers(PaginationFilter filter)
+        {
+            var validFilter = new PaginationFilter(filter.PageNumber, filter.PageSize);
 
+            var response = await _context.Users
+
+
+            .OrderByDescending(d => d.DateCreated)
+            .Skip((validFilter.PageNumber) * validFilter.PageSize)
+            .Take(validFilter.PageSize).ToListAsync();
+
+            var pagination = new PaginationResponse(validFilter.PageNumber, validFilter.PageSize,
+                await _context.Users.CountAsync());
+
+
+            return new { response, pagination };
+        }
         Task<User> IUserRepository.SelectUser(LoginModel model)
         {
        

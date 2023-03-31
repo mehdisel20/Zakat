@@ -32,15 +32,25 @@ import { PagesFaqComponent } from './pages/pages-faq/pages-faq.component';
 import { PagesLoginComponent } from './pages/pages-login/pages-login.component';
 import { PagesRegisterComponent } from './pages/pages-register/pages-register.component';
 import { UsersProfileComponent } from './pages/users-profile/users-profile.component';
-import { DonationsListComponent } from './components/donations-list/donations-list.component';
+import { DonationsListComponent } from './dashboard/donations-list/donations-list.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { DonationComponent } from './donation/donation.component';
+import { GlobalComponent } from './dashboard/global/global.component';
+import { UserListComponent } from './dashboard/user-list/user-list.component';
+
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'donations', component: DonationsListComponent },
+  {
+    path: 'dashboard', component: DashboardComponent, children: [
+      { path: 'global', component: GlobalComponent },
+      { path: 'donations', component: DonationsListComponent },
+      { path: 'users', component: UserListComponent }
+    ],
+  },
+  
+  
   { path: 'donation', component: DonationComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },

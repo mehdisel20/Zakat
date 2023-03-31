@@ -16,10 +16,11 @@ export class HeaderComponent implements OnInit {
     private jwt: JwtService,private userservice:UserService) {
    userservice.getCurrentUser().subscribe(
     (user: any) => {
-      this.name = user.name;
+       this.name = user.name;
+       console.log(user);
      });
    
-    console.log("sadsad" + this.name);
+    
   }
 
   ngOnInit(): void {

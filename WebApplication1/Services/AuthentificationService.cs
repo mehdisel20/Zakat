@@ -5,6 +5,9 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using Microsoft.AspNetCore.Identity;
+using System.Net.Http.Headers;
+using System.Net.Http;
+using System.Text.Json;
 
 namespace WebApplication1.Services
 {
@@ -40,27 +43,51 @@ namespace WebApplication1.Services
             }
             else
             {
+                HttpClient httpClient = new HttpClient();
+                //String t = model.Token;
+                var json = JsonSerializer.Serialize(model);
+
+                var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost:33124/authentification/register")
+                {
+                    Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+                };
+              // request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "");
+               
+                var response = await httpClient.SendAsync(request);
+                var responseContent = await response.Content.ReadAsStringAsync();
                 User user = new()
                 {
+                    SocialNumber = model.SocialNumber,
                     Email = model.Email,
                     Name = model.Name,
                     PhoneNumber = model.Phone,
                     SecurityStamp = Guid.NewGuid().ToString(),
-                    UserName = model.Email
+                    UserName = model.Email,
+                    Id=responseContent,
+                    DateCreated=DateTime.Now
+
                 };
-                var result = await _userRepository.InsertUser(user, model.Password);
-                if (result != null)
-                {
-                     return new Response
+                //if (responseContent != null) { String responseObject = JsonSerializer.Deserialize<String>(responseContent); }
+                  //  user.Id = responseContent;
+                    var result = await _userRepository.InsertUser(user, model.Password);
+                    if (result != null)
                     {
-                        Status = "Success",
-                        Message = "User created successfully!"
-                    };
-                }
-                else
-                {
-                    return new Response { Status = "Error", Message = "User creation failed! Please check user details and try again." };
-                }
+                        return new Response
+                        {
+                            Status = "Success",
+                            Message = "User created successfully!"
+                        };
+                    }
+                    else
+                    {
+                        return new Response { Status = "Error", Message = "User creation failed! Please check user details and try again." };
+                    }
+               // }
+              //  else
+              //  {
+                //    return new Response { Status = "Error", Message = "User creation failed! Problem In Other Server" };
+              //  }
+               
 
             }
         }
@@ -78,7 +105,9 @@ namespace WebApplication1.Services
                 Name = model.Name,
                 PhoneNumber = model.Phone,
                 SecurityStamp = Guid.NewGuid().ToString(),
-                UserName = model.Email
+                UserName = model.Email,
+                IsAdmin=true,
+                SocialNumber="2"
             };
             var result = await _userRepository.InsertUser(user, model.Password);
             if (result == null)

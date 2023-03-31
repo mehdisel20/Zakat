@@ -1,0 +1,99 @@
+﻿using Coopzakat.Data;
+using Coopzakat.Model;
+using Coopzakat.Repositories;
+using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json.Linq;
+using System.Net.Http.Headers;
+using System.Text.Json;
+using WebApplication1.Model;
+
+namespace Coopzakat.Services
+{
+    public class DonationService : IDonationService
+    { IDonationRepository _donationRepository { get; set; }
+        public DonationService(IDonationRepository donationRepository) { _donationRepository = donationRepository; }
+        public async Task makeRequestAsync(int[] id,string token,string endpoint)
+        {
+            HttpClient httpClient = new HttpClient();
+
+            var json = JsonSerializer.Serialize(id);
+
+            // Create a new HttpRequestMessage
+            var request = new HttpRequestMessage(HttpMethod.Post, "https://localhost:44349/transactions/"+endpoint)
+            {
+                Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+            };
+
+            // Add the JWT Bearer token to the request headers
+            //request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6IjQwN2EzYjk4LTVmOTctNDhmNy1hMzI2LTM2MmYwZTVlYjkwNyIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJTb2NpYWxOdW1iZXIiOiIzNDQ0MTEiLCJDaWYiOiIzMDRiZDQ2Yi0xYzhhLTQzYzYtOTZlMC0wYjBkOGViZGMyMjQiLCJyb2xlcyI6WyJBRE1JTiIsIlVTRVIiXSwiZXhwIjoxNjc5ODQyNDQzLCJpc3MiOiJjb29waGFsYWwiLCJhdWQiOiJJY29vcGhhbGFsIn0.gv8biHWiSfBfZTk1M-K_Sp9NRURAc28nak9eGMHmTzM");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // Send the request to the API endpoint
+            var response = await httpClient.SendAsync(request);
+
+        }
+        public async Task<Response> AddDonation(DonationModel donation)
+        {
+            var u = await _donationRepository.InsertDonation(donation);
+            if (u!=null)
+            {
+                return new Response() { Message = u, Status = "Success" };
+            }
+            else { return new Response() { Message = "Donation Insert Failed", Status = "Failed" }; }
+        }
+
+        public async Task<Response> DeleteDonation(int[] id,string token)
+        {//call coop api to delete transaction too 
+            await this.makeRequestAsync(id, token, "remove-all");
+                 var u = await _donationRepository.DeleteDonation(id);
+            if (u == "Success")
+            {
+                return new Response() { Message = "Donation Deleted Succesfully", Status = "Success" };
+            }
+            else { return new Response() { Message = "Donation Delete Failed", Status = "Failed" }; }
+        }
+
+        public async Task<Response> UpdateDonation(DonationModel donation)
+        {//call coop api  
+            var u= await _donationRepository.UpdateDonation(donation);
+            if(u== "Success") {
+                return new Response() { Message = "Donation Updated Succesfully", Status = "Success" };
+                 }else { return new Response() { Message = "Donation Update Failed", Status = "Failed" }; }
+        }
+
+        public async Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter)
+        {
+            return await  _donationRepository.GetDonationsByUserId(filter);
+          
+           
+        }
+        public async Task<object> GetAllDonations(PaginationFilter filter)
+        {
+            var donations = await _donationRepository.GetAllDonations(filter);
+
+            return donations;
+        }
+
+        public async Task<Response> ValidateDonations(int[] id,string token)
+        {
+           await this.makeRequestAsync(id, token, "validate-all");
+            var b= await _donationRepository.ValidateDonations(id);
+            if (b) { return new Response() { Message = "Donation Status Updated ", Status = "Success" }; } else
+            {
+                return new Response() { Message = "Donation Status Update Failed", Status = "Failed" };
+            }
+        }
+        public async Task<Response> RejectDonations(int[] id,string token)
+        {
+            await this.makeRequestAsync(id, token, "reject-all");
+            var b = await _donationRepository.RejectDonations(id);
+            if (b) { return new Response() { Message = "Donation Status Updated ", Status = "Success" }; }
+            else
+            {
+                return new Response() { Message = "Donation Status Update Failed", Status = "Failed" };
+            }
+        }
+
+       
+    }
+}

@@ -11,11 +11,13 @@ namespace WebApplication1.Model
         [Required(ErrorMessage = "Email is required")]
         public string? Email { get; set; }
 
+        public string?SocialNumber { get; set; }
         [Required(ErrorMessage = "Password is required")]
         public string? Password { get; set; }
         [Phone]
         public string? Phone { get; set; }
         public string? Name { get; set; }
+       
 
     }
 }

@@ -11,7 +11,7 @@ namespace WebApplication1.Data
     
         public string Name { get; set; }
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public long SocialNumber { get; set; }
+        public string SocialNumber { get; set; }
         public virtual ICollection<BankAccount> BankAccounts { get; set; }
         //public virtual ICollection<Request> Requests { get; set; }
         public DateTime DateCreated { get; set; }
@@ -20,5 +20,7 @@ namespace WebApplication1.Data
         [Column(TypeName = "nvarchar(50)")]
         [DefaultValue(Status.Progress)]
         public Status Status { get; set; }
+
+        public virtual ICollection<Donation> Donations { get; set; }
     }
 }

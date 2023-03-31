@@ -7,7 +7,7 @@ using WebApplication1.Data;
 
 #nullable disable
 
-namespace WebApplication1.Migrations
+namespace Coopzakat.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     partial class ApplicationDbContextModelSnapshot : ModelSnapshot
@@ -67,16 +67,15 @@ namespace WebApplication1.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("TransactionId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .HasColumnType("varchar(255)");
 
                     b.Property<DateTime>("dateTransaction")
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TransactionId")
-                        .IsUnique();
+                    b.HasIndex("UserId");
 
                     b.ToTable("Donations");
                 });
@@ -89,6 +88,9 @@ namespace WebApplication1.Migrations
 
                     b.Property<double>("Amount")
                         .HasColumnType("double");
+
+                    b.Property<int>("DonationId")
+                        .HasColumnType("int");
 
                     b.Property<int?>("ReceiverBankAccountId")
                         .IsRequired()
@@ -114,6 +116,8 @@ namespace WebApplication1.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DonationId");
 
                     b.HasIndex("ReceiverBankAccountId");
 
@@ -334,9 +338,10 @@ namespace WebApplication1.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("SocialNumber")
+                    b.Property<string>("SocialNumber")
+                        .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                        .HasColumnType("longtext");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -358,17 +363,22 @@ namespace WebApplication1.Migrations
 
             modelBuilder.Entity("Coopzakat.Data.Donation", b =>
                 {
-                    b.HasOne("Coopzakat.Data.Transaction", "Transaction")
-                        .WithOne("Donation")
-                        .HasForeignKey("Coopzakat.Data.Donation", "TransactionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("WebApplication1.Data.User", "user")
+                        .WithMany("Donations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
-                    b.Navigation("Transaction");
+                    b.Navigation("user");
                 });
 
             modelBuilder.Entity("Coopzakat.Data.Transaction", b =>
                 {
+                    b.HasOne("Coopzakat.Data.Donation", "Donation")
+                        .WithMany()
+                        .HasForeignKey("DonationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Coopzakat.Data.BankAccount", "ReceiverBankAccount")
                         .WithMany("TransactionsReceived")
                         .HasForeignKey("ReceiverBankAccountId")
@@ -380,6 +390,8 @@ namespace WebApplication1.Migrations
                         .HasForeignKey("SenderBankAccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Donation");
 
                     b.Navigation("ReceiverBankAccount");
 
@@ -444,15 +456,11 @@ namespace WebApplication1.Migrations
                     b.Navigation("TransactionsSent");
                 });
 
-            modelBuilder.Entity("Coopzakat.Data.Transaction", b =>
-                {
-                    b.Navigation("Donation")
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("WebApplication1.Data.User", b =>
                 {
                     b.Navigation("BankAccounts");
+
+                    b.Navigation("Donations");
                 });
 #pragma warning restore 612, 618
         }

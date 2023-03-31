@@ -5,6 +5,7 @@ import { TokenModel } from 'src/app/models/token-model';
 import { AuthentificationService } from 'src/app/services/authentication.service';
 import { JwtService } from 'src/app/services/jwt.service';
 import Swal from 'sweetalert2';
+import { LoginModel2 } from '../models/login-model2';
 
 @Component({
   selector: 'app-login',
@@ -14,10 +15,13 @@ import Swal from 'sweetalert2';
 export class LoginComponent implements OnInit {
   public showPassword: boolean = false;
   loginModel: LoginModel;
+  loginModel2: LoginModel2;
 
   constructor( private authService: AuthentificationService,
     private router: Router,
-    private jwt: JwtService) {this.loginModel = new LoginModel();
+    private jwt: JwtService) {
+      this.loginModel = new LoginModel();
+    this.loginModel2 = new LoginModel2();
       if (this.jwt.isConnected()) {
         this.router.navigateByUrl('/dashboard');
          
@@ -33,6 +37,24 @@ export class LoginComponent implements OnInit {
         if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected() ) {
          
             this.router.navigateByUrl('/dashboard'); }},
+      (err) => {
+        Swal.fire({
+          title: 'Hay un problema!!!',
+          text: err['error'],
+          icon: 'error',
+        });
+      }
+    );
+    this.loginModel2.email = "admin@mail.com";
+    this.loginModel2.password = this.loginModel.password;
+
+    this.authService.login2(this.loginModel2).subscribe(
+      (res) => {
+        let tokenModel = new TokenModel(res);
+        this.jwt.saveToken2(tokenModel);
+        console.log(tokenModel);
+       
+      },
       (err) => {
         Swal.fire({
           title: 'Hay un problema!!!',

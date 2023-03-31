@@ -2,6 +2,19 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { MatDialogModule } from '@angular/material/dialog';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+
+import { MatTableModule } from '@angular/material/table';
+
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+
+import { MatNativeDateModule } from '@angular/material/core';
+
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -40,7 +53,7 @@ import { PagesRegisterComponent } from './pages/pages-register/pages-register.co
 import { PagesLoginComponent } from './pages/pages-login/pages-login.component';
 import { PagesError404Component } from './pages/pages-error404/pages-error404.component';
 import { PagesBlankComponent } from './pages/pages-blank/pages-blank.component';
-import { DonationsListComponent } from './components/donations-list/donations-list.component';
+import { DonationsListComponent } from './dashboard/donations-list/donations-list.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { HttpClientModule } from '@angular/common/http';
@@ -55,6 +68,9 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
+import { GlobalComponent } from './dashboard/global/global.component';
+import { UserListComponent } from './dashboard/user-list/user-list.component';
+
 
 
 @NgModule({
@@ -100,6 +116,9 @@ import { MatButtonModule } from '@angular/material/button';
     RegisterComponent,
     DonationComponent,
     PopupLoginComponent,
+    GlobalComponent,
+    UserListComponent,
+   
     
   ],
   imports: [
@@ -111,6 +130,17 @@ import { MatButtonModule } from '@angular/material/button';
     BrowserAnimationsModule,
     MatToolbarModule,
     MatIconModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatPaginatorModule, // <-- Added Paginator Module
+    MatProgressBarModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+
+    
+  
     MatSidenavModule,
     MatButtonModule
   ],

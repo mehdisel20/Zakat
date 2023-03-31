@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment.prod';
 import { DonationPostModel } from '../models/DonationPost-model';
 import { TransactionPostModel } from '../models/TransactionPost-model';
+import { UpdateDonation } from '../models/UpdateDonation';
 
 
 
@@ -21,10 +22,27 @@ export class TransactionService {
   }
 
   postTransaction(transaction: TransactionPostModel) {
-    
-    return this.http.post(this.baseUrl +'Donation/add-transcation', transaction);
+
+    return this.http.post(this.baseUrl + 'Donation/add-transaction', transaction);
 
   }
-  
- 
+  getAllDonations(pagenumber: number, pagesize: number) {
+
+    return this.http.get<any[]>(this.baseUrl + 'Donation/get-transactions?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
+
+  }
+  validatedonations(u: UpdateDonation) {
+    return this.http.post(this.baseUrl + 'Donation/validate', u);
+  }
+  userdonations(pagenumber: number, pagesize: number) {
+    return this.http.get(this.baseUrl + 'Donation/userdonations?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
+  }
+  rejectdonations(u: UpdateDonation) {
+    return this.http.post(this.baseUrl + 'Donation/reject', u);
+  }
+  deletedonations(u: UpdateDonation) {
+    return this.http.post(this.baseUrl + 'Donation/delete', u);
+  }
+
+
 }

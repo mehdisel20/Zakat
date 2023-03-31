@@ -28,8 +28,13 @@ namespace WebApplication1.Data
                 .HasOne(s => s.ReceiverBankAccount)
                 .WithMany(ds => ds.TransactionsReceived)
                 .HasForeignKey(ds => ds.ReceiverBankAccountId);
-            
 
+
+            builder.Entity<User>()
+                  .HasMany(pt => pt.Donations)
+                  .WithOne(pt => pt.user)
+                  .HasForeignKey(pt => pt.UserId)
+                  .OnDelete(DeleteBehavior.Cascade);
 
 
             builder.Entity<User>()

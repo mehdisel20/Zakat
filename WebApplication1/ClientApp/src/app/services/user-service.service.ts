@@ -47,7 +47,13 @@ export class UserService {
   deleteUsers(userList: Array<string>): Observable<Response> {
     return this.http.post<Response>(this.baseUrl + `user/delete`, userList);
   }
+  getAllUsers(pagenumber: number, pagesize: number) {
 
+    return this.http.get<any[]>(this.baseUrl + 'User/get-users?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
+
+  }
+  
+  
   
 
  

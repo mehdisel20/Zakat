@@ -4,5 +4,7 @@ export class RegisterModel {
     phone!: string;
     email!: string;
     password!: string;
-    confirmPassword!: string;
+  confirmPassword!: string;
+
+  socialnumber!: string;
   }
