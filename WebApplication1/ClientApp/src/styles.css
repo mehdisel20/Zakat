@@ -1,4 +1,173 @@
-/* You can add global styles to this file, and also import other style files */
+/* global styles */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+:root {
+  --primary: #048c54;
+  --shadePrimary: #10935c;
+  --secondary: #04548c;
+  --grey: #949b9c;
+  --altPrimary: #0b9444;
+  --altGrey: #648494;
+  --accents: #04845c;
+  --altAccents: #08786c;
+  --darkPrimary: #046c6c;
+  --dark: #222222;
+  --dark2: #444444;
+  --shadows: #fcfcfc;
+  --white: #ffffff;
+  --glass: rgba(255, 255, 255, 0.2);
+}
+
+* {
+  font-family: 'Roboto', 'sans serif';
+}
+
+body {
+  height: 160vh;
+}
+
+app-root {
+  /* min-height: 100vh; */
+  height: 160vh;
+}
+
+app-login {
+  height: max-content;
+}
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+  font-family: 'Roboto', 'Sans Serif';
+  font-weight: normal;
+}
+
+/* base styles */
+
+h1,
+h2,
+h3,
+h4 {
+  font-size: 1.2em;
+  line-height: 1.2em;
+}
+
+p,
+a,
+ul,
+li {
+  font-size: 1em;
+  font-weight: light;
+  font-family: 'Roboto', 'Sans Serif';
+  line-height: 1.4em;
+}
+
+button {
+  font-size: 1em;
+  padding: 4px;
+  transition: 0.1s;
+}
+
+  button:hover,
+  button:focus {
+    cursor: pointer;
+    box-shadow: 0 0.5em 0.5em -0.4em var(black);
+    transform: translateY(-0.1em);
+    ;
+  }
+
+.btns {
+  font-size: .8em;
+}
+
+input {
+  border: none;
+  background: transparent;
+  color: var(--white);
+}
+
+  input:active,
+  input:focus {
+    outline: none;
+  }
+
+  input::placeholder {
+    font-size: .8em;
+    color: var(--white);
+    font-weight: 300;
+    opacity: 1;
+  }
+
+.lead-text {
+  font-size: 1em;
+}
+
+.small-text {
+  font-size: .8em;
+}
+
+.btns {
+  border-radius: 16px;
+  margin-block: 6px;
+  padding: 6px;
+  border: none;
+}
+
+/* intermediate transition styles */
+@media (min-width: 460px) {
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-size: 1.1em;
+    line-height: 1.4em;
+  }
+
+  p,
+  a,
+  ul,
+  li {
+    font-weight: light;
+  }
+
+  .lead-text {
+    font-size: 1em;
+  }
+}
+
+@media screen and (min-width: 552px) {
+}
+
+/* (tablets, 768px and up) */
+@media (min-width: 768px) {
+}
+
+/* (desktops, 992px and up) */
+@media (min-width: 992px) {
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-size: 1.4em;
+    line-height: 1.4em;
+  }
+
+  p,
+  a,
+  ul,
+  li,
+  input {
+    font-size: 1em;
+    line-height: 1.2em;
+  }
+
+  button {
+    font-size: 1em;
+    padding: 4px;
+  }
+}

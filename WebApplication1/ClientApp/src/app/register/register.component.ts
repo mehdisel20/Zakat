@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  styleUrls: ['./registeralt.component.css']
 })
 export class RegisterComponent implements OnInit {
   registerModel:RegisterModel;
@@ -16,16 +16,13 @@ export class RegisterComponent implements OnInit {
   constructor(private authService: AuthentificationService,
     private router: Router,
     private jwt: JwtService) {this.registerModel=new RegisterModel(); 
-    this.registerModel.username = "user";
-    this.registerModel.socialnumber = "1233";
-
-    }
+    this.registerModel.username="user";}
 
   ngOnInit(): void {
 
   }
   onSubmit(){
-    console.log(this.registerModel);
+  
     this.authService.register(this.registerModel).subscribe(
       (res) => {
        

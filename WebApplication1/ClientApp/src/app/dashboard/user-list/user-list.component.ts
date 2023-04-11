@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import Swal from 'sweetalert2';
+import { Userpost } from '../../models/user-post';
 import { JwtService } from '../../services/jwt.service';
 import { UserService } from '../../services/user-service.service';
 const COLUMNS_SCHEMA = [
@@ -63,10 +64,12 @@ export class UserListComponent implements OnInit {
   pageSizeOptions: number[] = [5, 10, 25, 100];
   dataSource: MatTableDataSource<any> = new MatTableDataSource();
   user: any;
- 
+  userpost: Userpost;
 
   constructor(private userservice: UserService, private jwt: JwtService, public dialog: MatDialog) {
-    
+    this.userpost = new Userpost;
+    this.userpost.token = this.jwt.getTokencoop();
+
     userservice.getCurrentUser().subscribe(
       (user: any) => {
         this.user = user;
@@ -129,7 +132,8 @@ export class UserListComponent implements OnInit {
     let arrayOfIDs: string[] = [];
 
     arrayOfIDs.push(id);
-    this.userservice.deleteUsers(arrayOfIDs).subscribe(
+    this.userpost.users = arrayOfIDs;
+    this.userservice.deleteUsers(this.userpost).subscribe(
       (res: any) => {
         this.loadData();
         Swal.fire({
@@ -154,7 +158,8 @@ export class UserListComponent implements OnInit {
     let arrayOfIDs: string[] = [];
 
     arrayOfIDs.push(id);
-    this.userservice.validateUsers(arrayOfIDs).subscribe(
+    this.userpost.users = arrayOfIDs;
+    this.userservice.validateUsers(this.userpost).subscribe(
       (res: any) => {
         this.loadData();
         Swal.fire({
@@ -177,7 +182,8 @@ export class UserListComponent implements OnInit {
     let arrayOfIDs: string[] = [];
 
     arrayOfIDs.push(id);
-    this.userservice.rejectUsers(arrayOfIDs).subscribe(
+    this.userpost.users = arrayOfIDs;
+    this.userservice.rejectUsers(this.userpost).subscribe(
       (res: any) => {
         this.loadData();
         Swal.fire({
@@ -205,8 +211,8 @@ export class UserListComponent implements OnInit {
     this.dataSource.data.filter((u) => u.id !== id).forEach((object) => {
       arrayOfIDs.push(object.id);
     });
-   
-    this.userservice.rejectUsers(arrayOfIDs).subscribe(
+    this.userpost.users = arrayOfIDs;
+    this.userservice.rejectUsers(this.userpost).subscribe(
       (res:any) => {
         this.loadData();
         Swal.fire({
@@ -232,7 +238,8 @@ export class UserListComponent implements OnInit {
       arrayOfIDs.push(object.id);
     });
    
-    this.userservice.validateUsers(arrayOfIDs).subscribe(
+    this.userpost.users = arrayOfIDs;
+    this.userservice.validateUsers(this.userpost).subscribe(
       (res: any) => {
         this.loadData();
         Swal.fire({
@@ -258,8 +265,8 @@ export class UserListComponent implements OnInit {
     this.dataSource.data.filter((u: any) => u.isSelected).forEach((object) => {
       arrayOfIDs.push(object.id);
     });
-
-    this.userservice.rejectUsers(arrayOfIDs).subscribe(
+    this.userpost.users = arrayOfIDs;
+    this.userservice.rejectUsers(this.userpost).subscribe(
       (res:any) => {
         this.loadData();
         Swal.fire({

@@ -7,6 +7,9 @@ using WebApplication1.Model;
 using Coopzakat.Repositories;
 using Coopzakat.Data;
 using Coopzakat.Model;
+using System.Net.Http.Headers;
+using System.Text.Json;
+using System.Diagnostics;
 
 namespace Coopzakat.Services
 {
@@ -19,7 +22,27 @@ namespace Coopzakat.Services
 
             _bankRepository = bankAccount; _userRepository = userRepository;
             }
+        public async Task makeRequestAsync(List<string> strings, string token, string endpoint)
+        {
+            HttpClient httpClient = new HttpClient();
 
+            var json = JsonSerializer.Serialize(strings);
+
+            // Create a new HttpRequestMessage
+            var request = new HttpRequestMessage(HttpMethod.Post, "https://localhost:44349/User/" + endpoint)
+            {
+                Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+            };
+
+            // Add the JWT Bearer token to the request headers
+            //request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6IjQwN2EzYjk4LTVmOTctNDhmNy1hMzI2LTM2MmYwZTVlYjkwNyIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJTb2NpYWxOdW1iZXIiOiIzNDQ0MTEiLCJDaWYiOiIzMDRiZDQ2Yi0xYzhhLTQzYzYtOTZlMC0wYjBkOGViZGMyMjQiLCJyb2xlcyI6WyJBRE1JTiIsIlVTRVIiXSwiZXhwIjoxNjc5ODQyNDQzLCJpc3MiOiJjb29waGFsYWwiLCJhdWQiOiJJY29vcGhhbGFsIn0.gv8biHWiSfBfZTk1M-K_Sp9NRURAc28nak9eGMHmTzM");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // Send the request to the API endpoint
+            var response = await httpClient.SendAsync(request);
+
+
+        }
         public async Task<Response> ChangeEmail(EmailUpdateModel model)
         {
             var user = await _userRepository.SelectById(model.Uid);
@@ -56,9 +79,10 @@ namespace Coopzakat.Services
         public async Task<Response> ChangeInfo(UserInfoModel model)
         {
             User user = (User)await _userRepository.SelectById(model.Uid);
-           user.Name = model.Name;
-           user.SocialNumber = model.SocialNumber;
-            user.PhoneNumber = model.Phone;
+            if (model.Name is not null) user.Name = model.Name;
+
+           if(model.SocialNumber is not null) user.SocialNumber = model.SocialNumber;
+           if(model.Phone is not null) user.PhoneNumber = model.Phone;
 
             var result = await _userRepository.UpdateUser(user);
 
@@ -100,10 +124,12 @@ namespace Coopzakat.Services
             };
         }
 
-        public async Task<Response> Delete(List<string> users)
+        public async Task<Response> Delete(UserPostModel userPostModel)
         {
             bool temoin = true;
-            foreach (string id in users)
+          this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "Delete");
+           
+            foreach (string id in userPostModel.Users)
             {
                 User user = (User)await _userRepository.SelectById(id);
                 if (await _bankRepository.HasActivated(id))
@@ -158,10 +184,11 @@ namespace Coopzakat.Services
 
             return users;
         }
-        public async Task<Response> Reject(List<string> users)
+        public async Task<Response> Reject(UserPostModel userPostModel)
         {
+            this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "reject");
             bool temoin = false;
-            foreach (string id in users)
+            foreach (string id in userPostModel.Users)
             {
                 User user = (User)await _userRepository.SelectById(id);
                 if (user.Status == Status.Progress)
@@ -217,10 +244,11 @@ namespace Coopzakat.Services
                  Message = "User is Not Updated"
              };
          }
-        public async Task<Response> Validate(List<string> users)
+        public async Task<Response> Validate(UserPostModel userPostModel)
         {
+            this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "validate");
             bool temoin = false;
-            foreach (string id in users)
+            foreach (string id in userPostModel.Users)
             {
                 User user = (User)await _userRepository.SelectById(id);
                 if (user.Status == Status.Progress)

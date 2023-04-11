@@ -46,7 +46,7 @@ import { ChartsApexchartsComponent } from './components/charts-apexcharts/charts
 import { IconsBootstrapComponent } from './components/icons-bootstrap/icons-bootstrap.component';
 import { IconsRemixComponent } from './components/icons-remix/icons-remix.component';
 import { IconsBoxiconsComponent } from './components/icons-boxicons/icons-boxicons.component';
-import { UsersProfileComponent } from './pages/users-profile/users-profile.component';
+import { UsersProfileComponent } from './dashboard/users-profile/users-profile.component';
 import { PagesFaqComponent } from './pages/pages-faq/pages-faq.component';
 import { PagesContactComponent } from './pages/pages-contact/pages-contact.component';
 import { PagesRegisterComponent } from './pages/pages-register/pages-register.component';
@@ -70,6 +70,11 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
 import { GlobalComponent } from './dashboard/global/global.component';
 import { UserListComponent } from './dashboard/user-list/user-list.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { NavbarComponent as NavItem } from './navbar/navbar.component';
+import { SigninComponent } from './login/signin/signin.component';
+import { SignupComponent } from './register/signup/signup.component';
+
 
 
 
@@ -77,7 +82,12 @@ import { UserListComponent } from './dashboard/user-list/user-list.component';
   declarations: [
     AppComponent,
     HeaderComponent,
+    NavbarComponent,
     FooterComponent,
+    SigninComponent,
+    NavbarComponent,
+    SignupComponent,
+   NavItem,
     SidebarComponent,
     DashboardComponent,
     AlertsComponent,

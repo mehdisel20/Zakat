@@ -107,7 +107,8 @@ namespace WebApplication1.Services
                 SecurityStamp = Guid.NewGuid().ToString(),
                 UserName = model.Email,
                 IsAdmin=true,
-                SocialNumber="2"
+                SocialNumber=model.SocialNumber,
+                DateCreated = DateTime.Now
             };
             var result = await _userRepository.InsertUser(user, model.Password);
             if (result == null)

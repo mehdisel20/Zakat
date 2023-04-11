@@ -14,6 +14,7 @@ namespace Coopzakat.Model
        public int id { get; set; }
         public String DonationInfo { get; set; }
 
+        public String? ProjectInfo { get; set; }
         public Status Status { get; set; }
 
         public DateTime dateDonation { get; set; }

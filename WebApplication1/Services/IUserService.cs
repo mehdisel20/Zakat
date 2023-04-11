@@ -7,10 +7,10 @@ namespace Coopzakat.Services
     public interface IUserService
     {
          Task<Response> UpdateUser(User user);
-        Task<Response> Validate(List<string> users);
+        Task<Response> Validate(UserPostModel userPostModel);
         // Task<Response> GetCurrentUser(User user);
-        Task<Response> Reject(List<string> users);
-        Task<Response> Delete(List<string> users);
+        Task<Response> Reject(UserPostModel userPostModel);
+        Task<Response> Delete(UserPostModel userPostModel);
         Task<Response> ChangeInfo(UserInfoModel model);
         Task<Response> ChangeEmail(EmailUpdateModel model);
         Task<Response> ChangePassword(PasswordUpdateModel model);

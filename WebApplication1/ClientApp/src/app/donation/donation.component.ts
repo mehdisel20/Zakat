@@ -20,13 +20,13 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class DonationComponent implements OnInit {
   @ViewChild(PopupLoginComponent)popupLoginComponent: PopupLoginComponent | undefined;
-  donation: TransactionPostModel;
+  donation: DonationPostModel;
   
   constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog ) {
-    this.donation = new TransactionPostModel();
-    this.donation.Token = this.jwt.getTokencoop();
-    this.donation.originBankAccountNumber = "co323";
-    this.donation.dateTransaction = new Date();
+    this.donation = new DonationPostModel();
+    this.donation.transaction.Token = this.jwt.getTokencoop();
+    this.donation.transaction.originBankAccountNumber = "co323";
+    this.donation.transaction.dateTransaction = new Date();
   }
   submitDonation() {
     console.log(this.donation)

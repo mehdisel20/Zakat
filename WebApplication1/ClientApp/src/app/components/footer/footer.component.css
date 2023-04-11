@@ -1,0 +1,7 @@
+footer {
+    background-color: transparent;
+    min-height: 40px;
+}
+.footer p {
+    color: var(--white);
+}

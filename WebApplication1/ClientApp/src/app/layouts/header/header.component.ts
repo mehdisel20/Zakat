@@ -20,7 +20,6 @@ export class HeaderComponent implements OnInit {
        console.log(user);
      });
    
-    
   }
 
   ngOnInit(): void {

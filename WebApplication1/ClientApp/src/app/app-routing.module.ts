@@ -31,7 +31,7 @@ import { PagesError404Component } from './pages/pages-error404/pages-error404.co
 import { PagesFaqComponent } from './pages/pages-faq/pages-faq.component';
 import { PagesLoginComponent } from './pages/pages-login/pages-login.component';
 import { PagesRegisterComponent } from './pages/pages-register/pages-register.component';
-import { UsersProfileComponent } from './pages/users-profile/users-profile.component';
+import { UsersProfileComponent } from './dashboard/users-profile/users-profile.component';
 import { DonationsListComponent } from './dashboard/donations-list/donations-list.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
@@ -46,6 +46,7 @@ const routes: Routes = [
     path: 'dashboard', component: DashboardComponent, children: [
       { path: 'global', component: GlobalComponent },
       { path: 'donations', component: DonationsListComponent },
+      { path: 'donation', component: DonationComponent },
       { path: 'users', component: UserListComponent }
     ],
   },

@@ -103,13 +103,13 @@ namespace Coopzakat.Controllers
             [HttpPost]
         [Route("add-transaction")]
         [AllowAnonymous]
-        public async Task<ActionResult<Transaction>> AddTransaction( TransactionModel transaction)
+        public async Task<ActionResult<Transaction>> AddTransaction( DonationPost donationPost)
         {
              HttpClient httpClient = new HttpClient();
-             String t = transaction.Token;
+             String t = donationPost.transaction.Token;
              // Serialize the transactionModel to JSON
 
-             var json = JsonSerializer.Serialize(transaction);
+             var json = JsonSerializer.Serialize(donationPost.transaction);
 
              // Create a new HttpRequestMessage
              var request = new HttpRequestMessage(HttpMethod.Post, "https://localhost:44349/transactions")
@@ -130,9 +130,10 @@ namespace Coopzakat.Controllers
            
 
             DonationModel donationModel = new DonationModel();
-            donationModel.dateDonation = transaction.dateTransaction;
-            donationModel.Amount = transaction.Amount;
-            donationModel.DonationInfo = transaction.Motif;
+            donationModel.dateDonation = donationPost.transaction.dateTransaction;
+            donationModel.Amount = donationPost.transaction.Amount;
+            donationModel.DonationInfo = donationPost.transaction.Motif;
+            donationModel.ProjectInfo = donationPost.ProjectInfo;
             donationModel.id = responseObject;
             
             var s = await _donationService.AddDonation(donationModel);

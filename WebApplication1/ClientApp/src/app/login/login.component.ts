@@ -10,22 +10,23 @@ import { LoginModel2 } from '../models/login-model2';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./loginalt.component.css']
 })
 export class LoginComponent implements OnInit {
   public showPassword: boolean = false;
   loginModel: LoginModel;
   loginModel2: LoginModel2;
 
-  constructor( private authService: AuthentificationService,
+  constructor(private authService: AuthentificationService,
     private router: Router,
     private jwt: JwtService) {
-      this.loginModel = new LoginModel();
+    this.loginModel = new LoginModel();
     this.loginModel2 = new LoginModel2();
-      if (this.jwt.isConnected()) {
-        this.router.navigateByUrl('/dashboard');
-         
-      } }
+    if (this.jwt.isConnected()) {
+      this.router.navigateByUrl('/dashboard');
+
+    }
+  }
 
   ngOnInit(): void {
   }
@@ -34,26 +35,10 @@ export class LoginComponent implements OnInit {
       (res) => {
         let tokenModel = new TokenModel(res);
         console.log(tokenModel);
-        if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected() ) {
-         
-            this.router.navigateByUrl('/dashboard'); }},
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
-      }
-    );
-    this.loginModel2.email = "admin@mail.com";
-    this.loginModel2.password = this.loginModel.password;
+        if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected()) {
 
-    this.authService.login2(this.loginModel2).subscribe(
-      (res) => {
-        let tokenModel = new TokenModel(res);
-        this.jwt.saveToken2(tokenModel);
-        console.log(tokenModel);
-       
+          this.router.navigateByUrl('/dashboard');
+        }
       },
       (err) => {
         Swal.fire({
@@ -63,8 +48,27 @@ export class LoginComponent implements OnInit {
         });
       }
     );
-    
-   
+   // this.loginModel2.email = "admin@mail.com";
+     this.loginModel2.email = this.loginModel.username;
+    this.loginModel2.password = this.loginModel.password;
+
+    this.authService.login2(this.loginModel2).subscribe(
+      (res) => {
+        let tokenModel = new TokenModel(res);
+        this.jwt.saveToken2(tokenModel);
+        console.log(tokenModel);
+
+      },
+      (err) => {
+        Swal.fire({
+          title: 'Hay un problema!!!',
+          text: err['error'],
+          icon: 'error',
+        });
+      }
+    );
+
+
   }
   navigateToRegister() {
     this.router.navigateByUrl('./register');

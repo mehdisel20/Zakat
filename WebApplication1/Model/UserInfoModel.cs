@@ -4,8 +4,8 @@ namespace Coopzakat.Model
 {
     public class UserInfoModel
     {public string Uid { get; set; } 
-        public string Name { get; set; }
-        public string SocialNumber { get; set; }
-        public string Phone { get; set; }
+        public string? Name { get; set; }
+        public string? SocialNumber { get; set; }
+        public string? Phone { get; set; }
     }
 }

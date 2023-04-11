@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MySqlX.XDevAPI.Common;
+using System.Diagnostics;
 using System.Linq.Expressions;
 using System.Security.Claims;
 using Ubiety.Dns.Core;
@@ -88,11 +89,12 @@ namespace Coopzakat.Controllers
         
         [HttpPost]
         [Route("validate")]
-        public async Task<ActionResult<Response>> ValidateUsers([FromBody] List<string> users)
+        public async Task<ActionResult<Response>> ValidateUsers([FromBody] UserPostModel userPostModel)
         {
             try
             {
-                Response response = await _userService.Validate(users);
+               
+                Response response = await _userService.Validate(userPostModel);
                 return Ok(response);
             }
             catch (Exception ex)
@@ -102,11 +104,11 @@ namespace Coopzakat.Controllers
         }
         [HttpPost("reject")]
         [Authorize(Roles = "ADMIN")]
-        public async Task<ActionResult<Response>> RejectUsers([FromBody] List<string> users)
+        public async Task<ActionResult<Response>> RejectUsers([FromBody] UserPostModel userPostModel)
         {
             try
             {
-                Response response = await _userService.Reject(users);
+                Response response = await _userService.Reject(userPostModel);
                 return Ok(response);
             }
             catch (Exception ex)
@@ -117,11 +119,11 @@ namespace Coopzakat.Controllers
 
         [HttpPost("delete")]
         [Authorize(Roles = "ADMIN")]
-        public async Task<ActionResult<Response>> DeleteUsers([FromBody] List<string> users)
+        public async Task<ActionResult<Response>> DeleteUsers([FromBody] UserPostModel userPostModel)
         {
             try
             {
-                Response response = await _userService.Delete(users);
+                Response response = await _userService.Delete(userPostModel);
                 return Ok(response);
             }
             catch (Exception ex)

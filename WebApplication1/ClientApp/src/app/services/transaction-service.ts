@@ -21,9 +21,9 @@ export class TransactionService {
     this.progressNumber = 0;
   }
 
-  postTransaction(transaction: TransactionPostModel) {
+  postTransaction(donation: DonationPostModel) {
 
-    return this.http.post(this.baseUrl + 'Donation/add-transaction', transaction);
+    return this.http.post(this.baseUrl + 'Donation/add-transaction', donation);
 
   }
   getAllDonations(pagenumber: number, pagesize: number) {

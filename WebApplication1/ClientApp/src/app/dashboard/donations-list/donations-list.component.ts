@@ -47,16 +47,27 @@ const COLUMNS_SCHEMA = [
     label: '',
   },
   {
-    key: 'name',
-    type: 'text',
-    label: 'Full Name',
-  },
-  {
     key: 'dateTransaction',
     type: 'date',
     label: 'Date of Birth',
 
   },
+  {
+    key: 'senderAccount',
+    type: 'text',
+    label: 'Full Name',
+  },
+  {
+    key: 'name',
+    type: 'text',
+    label: 'Full Name',
+  },
+  {
+    key: 'projectInfo',
+    type: 'text',
+    label: 'Project Name',
+  },
+ 
   {
     key: 'donationInfo',
     type: 'text',

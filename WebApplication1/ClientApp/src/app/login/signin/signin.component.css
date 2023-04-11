@@ -1,0 +1,131 @@
+/* body styles */
+#login-section-title {
+    color: var(--accents);
+    font-weight: 500;
+}
+
+.icons {
+    width: 12px;
+}
+
+#body-login-section {
+    max-width: 100%;
+    width: 220px;
+    margin-inline: auto;
+    padding: 36px 12px;
+    min-height: 280px;
+    height: max-content;
+    background: rgba(167, 167, 167, 0.74);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#login-form-control * {
+    margin-top: 6px;
+}
+
+.input-containers {
+    border-bottom: 1px solid var(--shadows);
+    padding: 5px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#input-containers label {
+    padding: 3px;
+}
+
+.icons {
+    fill: var(--accents);
+    display: inline;
+}
+
+#submit-button {
+    width: 100%;
+    color: var(--white);
+    background-color: var(--accents);
+    margin-block: 8px;
+}
+
+.cancel-icon {
+    fill: #df4759;
+    width: 12px;
+    margin-left: auto;
+    display: none;
+}
+
+#password-reset {
+    text-align: end;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+#password-reset a {
+    padding: 4px;
+    line-height: 2em;
+    color: var(--secondary);
+    font-weight: 600;
+    font-style: italic;
+}
+
+#register-link {
+    margin-top: 6px;
+    font-weight: normal;
+    color: var(--white);
+}
+
+#register-link a {
+    color: var(--secondary);
+    font-weight: 600;
+    font-style: italic;
+}
+
+@media screen and (min-width: 552px) {
+    #body-login-section {
+        margin-left: 50%;
+        min-width: 260px;
+        width: max-content;
+        height: max-content;
+    }
+
+
+}
+
+/* (tablets, 768px and up) */
+@media (min-width: 768px) {
+    #body-login-section {
+        margin-left: 60%;
+        margin-top: 18px;
+    }
+
+    .icons {
+        width: 14px;
+    }
+}
+
+/* (desktops, 992px and up) */
+@media (min-width: 992px) {
+    #body-login-section {
+        min-width: 320px;
+        margin-bottom: 100%;
+        padding: 48px;
+    }
+
+    .small-text,
+    button {
+        font-size: 1em;
+        line-height: 1.4em;
+    }
+}
+
+/* (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    #body-login-section {
+        min-width: 360px;
+        margin-top: 48px;
+    }
+}

@@ -16,6 +16,7 @@ namespace Coopzakat.Data
        
        
         public String DonationInfo { get; set; }
+        public String? ProjectInfo { get; set; }
 
         public User? user { get; set; }
 

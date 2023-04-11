@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 using WebApplication1.Model;
 
 namespace WebApplication1.Controllers
 {
-    [Authorize(Roles = UserRoles.Admin)]
+   
     [ApiController]
     [Route("api/[controller]")]
     public class WeatherForecastController : ControllerBase
@@ -25,6 +26,7 @@ namespace WebApplication1.Controllers
         [Route("GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
+          
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast
             {
                 Date = DateTime.Now.AddDays(index),

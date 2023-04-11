@@ -1,5 +1,7 @@
 import { Component, ElementRef, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { BankAccountModel } from '../../models/bankAccount-model';
+import { BankAccountService } from '../../services/bankaccount-service';
 import { JwtService } from '../../services/jwt.service';
 import { TransactionService } from '../../services/transaction-service';
 import { UserService } from '../../services/user-service.service';
@@ -12,19 +14,33 @@ import { UserService } from '../../services/user-service.service';
 export class GlobalComponent implements OnInit {
   user: any;
   donations: any[] = [];
-  constructor(private router: Router, private elementRef: ElementRef, private jwt: JwtService,private userservice:UserService, private transactionservice: TransactionService) {
+  userId: any;
+  donationsCount: any;
+  bankaccount!: BankAccountModel;
+  constructor(private router: Router,private bankservice:BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService) {
+    this.userId = jwt.getConnectedUserIdcoop();
     this.userservice.getCurrentUser().subscribe(
       (data: any) => {
         this.user = data;
-   }
+      }
     );
-    this.transactionservice.getAllDonations(1, 10).subscribe(
-      (dono: any[]) => {
-        this.donations = dono;
-        console.log(this.donations);
+    this.bankservice.getBankAccount(this.userId).subscribe(
+      (data: any) => {
+        this.bankaccount = data;
+      }
+    );
+      this.transactionservice.userdonations(0, 10).subscribe(
+        (dono: any) => {
+          this.donations = dono.response;
+          console.log(this.donations);
+        });
+    this.transactionservice.getAllDonations(1,10).subscribe(
+      (dono: any) => {
+        this.donationsCount = dono.pagination.totalRecords;
+        console.log(this.donationsCount);
       });
-
-  }
+    }
+ 
 
   ngOnInit(): void {
 
@@ -33,10 +49,13 @@ export class GlobalComponent implements OnInit {
     s.src = "../assets/js/main.js";
     this.elementRef.nativeElement.appendChild(s);
 
+  }
+  handleEnum(n: number): String {
+    if (n == 0) { return "Progress"; }
+    else if (n == 1) {
+      return "Approuved";
 
-
-
-
+    } else { return "Rejected"; }
 
   }
 

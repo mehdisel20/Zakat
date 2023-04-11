@@ -78,18 +78,19 @@ namespace Coopzakat.Repositories
         public async Task<String> InsertDonation(DonationModel donation)
         {
             Donation d = new()
-            {  
+            {  Id=donation.id,
                 Status = donation.Status,
                 DonationInfo = donation.DonationInfo,
                 dateTransaction = donation.dateDonation,
                 Amount = donation.Amount,
-                
+                ProjectInfo=donation.ProjectInfo
+
                
             };
             var uid = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (uid != null)
             {
-                d.Id = donation.id;
+               
                 var userObj = await _userRepository.SelectById(uid);
                 d.user = (User?)userObj;
             }

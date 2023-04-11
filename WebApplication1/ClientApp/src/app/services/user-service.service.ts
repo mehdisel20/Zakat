@@ -3,6 +3,10 @@ import {Injectable} from '@angular/core';
 
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment.prod';
+import { EmailUpdateModel } from '../models/email-update-model';
+import { PasswordUpdateModel } from '../models/password-update-model';
+import { UserInfoModel } from '../models/user-info-model';
+import { Userpost } from '../models/user-post';
 
 
 
@@ -12,6 +16,7 @@ import { environment } from 'src/environments/environment.prod';
 })
 export class UserService {
   readonly baseUrl = environment.apiUrl;
+  readonly baseUrl_Coop = environment.apiUrlCoop;
   progressNumber : number;
 
   constructor(private http: HttpClient) {
@@ -36,23 +41,39 @@ export class UserService {
 
   
 
-  validateUsers(userList: Array<string>): Observable<Response> {
-    return this.http.post<Response>(this.baseUrl + `user/validate`, userList);
+  validateUsers(u: Userpost): Observable<Response> {
+    return this.http.post<Response>(this.baseUrl + `user/validate`, u);
   }
 
-  rejectUsers(userList: Array<string>): Observable<Response> {
-    return this.http.post<Response>(this.baseUrl + `user/reject`, userList);
+  rejectUsers(u: Userpost): Observable<Response> {
+    return this.http.post<Response>(this.baseUrl + `user/reject`, u);
   }
 
-  deleteUsers(userList: Array<string>): Observable<Response> {
-    return this.http.post<Response>(this.baseUrl + `user/delete`, userList);
+  deleteUsers(u: Userpost): Observable<Response> {
+    return this.http.post<Response>(this.baseUrl + `user/delete`, u);
   }
   getAllUsers(pagenumber: number, pagesize: number) {
 
     return this.http.get<any[]>(this.baseUrl + 'User/get-users?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
 
   }
-  
+  updateUserInfo(userInfo: UserInfoModel): Observable<Response> {
+    return this.http.put<Response>(this.baseUrl + `user/update/info`, userInfo);
+  }
+
+  updateEmail(userEmail: EmailUpdateModel): Observable<Response> {
+    return this.http.put<Response>(
+      this.baseUrl + `user/update/email`,
+      userEmail
+    );
+  }
+
+  updatePassword(userPassword: PasswordUpdateModel): Observable<Response> {
+    return this.http.put<Response>(
+      this.baseUrl + `user/update/password`,
+      userPassword
+    );
+  }
   
   
 

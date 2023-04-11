@@ -1,0 +1,36 @@
+/* body styles */
+.main-container {
+    padding: 28px;
+    /* height: max-content; */
+    /* min-height: 120vh; */
+    min-width: 80%;
+    background-image: url("../../assets/images/main-img-mobile.jpeg");
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+
+@media screen and (min-width: 552px) {
+    .main-container {
+        padding: 12px 48px;
+        min-height: 110vh;
+        height: auto;
+        width: 100%;
+        background-image: url('../../assets/images/main-Image2.jpeg');
+        background-size: 100%;
+    }
+}
+
+/* (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .main-container {
+        /* min-height: fit-content; */
+    }
+}
+
+/* (desktops, 992px and up) */
+@media (min-width: 992px) {}
+
+
+/* (large desktops, 1200px and up) */
+@media (min-width: 1200px) {}

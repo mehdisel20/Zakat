@@ -47,6 +47,7 @@ export class JwtService {
   getTokencoop() {
     return this.jwt_coop?.token;
   }
+ 
   getBankcoop() {
     return this.jwt_coop?.bank;
   }
