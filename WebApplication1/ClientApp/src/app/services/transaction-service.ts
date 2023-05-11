@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpUrlEncodingCodec } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 import { Observable } from 'rxjs';
@@ -20,7 +20,13 @@ export class TransactionService {
   constructor(private http: HttpClient) {
     this.progressNumber = 0;
   }
-
+  searchTransaction(value: string): Observable<any[]> {
+    const codec = new HttpUrlEncodingCodec();
+    // console.log(codec.encodeValue(value.replace('/', '!')));
+    return this.http.get<any[]>(
+      this.baseUrl + `Donation/search/${codec.encodeValue(value.replace('/', '!'))}`
+    );
+  }
   postTransaction(donation: DonationPostModel) {
 
     return this.http.post(this.baseUrl + 'Donation/add-transaction', donation);

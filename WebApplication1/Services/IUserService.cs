@@ -13,6 +13,7 @@ namespace Coopzakat.Services
         Task<Response> Delete(UserPostModel userPostModel);
         Task<Response> ChangeInfo(UserInfoModel model);
         Task<Response> ChangeEmail(EmailUpdateModel model);
+        Task<IEnumerable<User>> FindBy(string value);
         Task<Response> ChangePassword(PasswordUpdateModel model);
         Task<object> GetAllUsers(PaginationFilter filter);
     }

@@ -29,7 +29,7 @@ export class AuthentificationService {
 
   registerAdmin(registerModel: RegisterModel): Observable<Response> {
     return this.http.post<Response>(
-      this.baseUrl + 'authentification/administrateur/register',
+      this.baseUrl + 'Authenticate/register-admin',
       registerModel,
       {headers: {skip: 'true'}}
     );

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Emit;
 
 
 namespace WebApplication1.Data
@@ -12,6 +13,7 @@ namespace WebApplication1.Data
         public DbSet<Transaction> Transactions { get; set; }
         public DbSet<Donation> Donations { get; set; }
         public DbSet<BankAccount> BankAccounts { get; set; }
+        public DbSet<UserInfo> UserInfos { get; set; }
 
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
@@ -42,8 +44,12 @@ namespace WebApplication1.Data
                    .WithOne(pt => pt.User)
                    .HasForeignKey(pt => pt.UserId)
                    .OnDelete(DeleteBehavior.Cascade);
+            builder.Entity<UserInfo>()
+            .HasOne(d => d.Donation)
+            .WithOne(b=>b.userInfo)
+            .HasForeignKey<Donation>(u => u.userInfoId);
 
-           
+
             base.OnModelCreating(builder);
             
         }

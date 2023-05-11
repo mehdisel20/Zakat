@@ -66,6 +66,12 @@ namespace Coopzakat.Migrations
                     b.Property<string>("ProjectInfo")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("ReceiverAccount")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("SenderAccount")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(50)");
@@ -76,9 +82,15 @@ namespace Coopzakat.Migrations
                     b.Property<DateTime>("dateTransaction")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int?>("userInfoId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("userInfoId")
+                        .IsUnique();
 
                     b.ToTable("Donations");
                 });
@@ -127,6 +139,53 @@ namespace Coopzakat.Migrations
                     b.HasIndex("SenderBankAccountId");
 
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("Coopzakat.Data.UserInfo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("DataofBirth")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Entity")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("IdFiscal")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("IdFiscalNiDi")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Locality")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("SocialNumber")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserInfos");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -331,14 +390,44 @@ namespace Coopzakat.Migrations
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
 
+                    b.Property<string>("Address")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("DataofBirth")
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Entity")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("IdFiscal")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("IdFiscalNiDi")
+                        .HasColumnType("longtext");
 
                     b.Property<bool>("IsAdmin")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("LastName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Locality")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Phone")
                         .HasColumnType("longtext");
 
                     b.Property<string>("SocialNumber")
@@ -371,7 +460,13 @@ namespace Coopzakat.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
 
+                    b.HasOne("Coopzakat.Data.UserInfo", "userInfo")
+                        .WithOne("Donation")
+                        .HasForeignKey("Coopzakat.Data.Donation", "userInfoId");
+
                     b.Navigation("user");
+
+                    b.Navigation("userInfo");
                 });
 
             modelBuilder.Entity("Coopzakat.Data.Transaction", b =>
@@ -457,6 +552,12 @@ namespace Coopzakat.Migrations
                     b.Navigation("TransactionsReceived");
 
                     b.Navigation("TransactionsSent");
+                });
+
+            modelBuilder.Entity("Coopzakat.Data.UserInfo", b =>
+                {
+                    b.Navigation("Donation")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("WebApplication1.Data.User", b =>

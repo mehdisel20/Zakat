@@ -107,6 +107,14 @@ namespace WebApplication1.Repositories
         {
             return await _userManager.GeneratePasswordResetTokenAsync(user);
         }
+        public async Task<IEnumerable<User>> SelectBy(string value)
+        {
+            string key = "";
+            if (value.Contains('!')) { key = value.Replace('!', '/'); }
+            else { key = value; }
+            return await _context.Users.Where(u =>
+                    !u.IsAdmin && (u.Id.Contains(key) || u.Name.Contains(key) || u.SocialNumber.Contains(key) || u.Email.Contains(key))).ToListAsync();
+        }
 
         public async Task<IdentityResult> ConfirmEmail(User user, string token)
         {

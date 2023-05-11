@@ -21,7 +21,7 @@ export class RegisterComponent implements OnInit {
   ngOnInit(): void {
 
   }
-  onSubmit(){
+  /*onSubmit(){
   
     this.authService.register(this.registerModel).subscribe(
       (res) => {
@@ -40,6 +40,6 @@ export class RegisterComponent implements OnInit {
         });
       }
     );
-  }
+  }*/
 
 }

@@ -1,4 +1,4 @@
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpUrlEncodingCodec} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 
 import { Observable } from 'rxjs';
@@ -26,6 +26,13 @@ export class UserService {
   setProgressNumber(count: number)
   {
     this.progressNumber = count;
+  }
+  searchUser(value: string): Observable<any[]> {
+    const codec = new HttpUrlEncodingCodec();
+   // console.log(codec.encodeValue(value.replace('/', '!')));
+    return this.http.get<any[]>(
+      this.baseUrl + `user/search/${codec.encodeValue(value.replace('/', '!'))}`
+    );
   }
   getProgressNumber()
   {

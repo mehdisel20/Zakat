@@ -43,6 +43,16 @@ namespace Coopzakat.Services
 
 
         }
+        public async Task<IEnumerable<User>> FindBy(string value)
+        {
+            IEnumerable<User> users = await _userRepository.SelectBy(value);
+            if (users == null)
+            {
+                throw new Exception("No existe usuarios con este valor");
+            }
+
+            return users;
+        }
         public async Task<Response> ChangeEmail(EmailUpdateModel model)
         {
             var user = await _userRepository.SelectById(model.Uid);

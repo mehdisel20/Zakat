@@ -23,7 +23,7 @@ export class SigninComponent {
     this.loginModel = new LoginModel();
     this.loginModel2 = new LoginModel2();
     if (this.jwt.isConnected()) {
-      this.router.navigateByUrl('/dashboard');
+      this.router.navigateByUrl('/dashboard/global');
 
     }
   }
@@ -37,22 +37,22 @@ export class SigninComponent {
         console.log(tokenModel);
         if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected()) {
 
-          this.router.navigateByUrl('/dashboard');
+          this.router.navigateByUrl('/dashboard/global');
         }
       },
       (err) => {
         Swal.fire({
           title: 'Hay un problema!!!',
-          text: err['error'],
+          text: "Ha ocurrido un error de inicio de sesión. Por favor, verifique sus credenciales e intente de nuevo.",
           icon: 'error',
         });
       }
     );
     // this.loginModel2.email = "admin@mail.com";
-    this.loginModel2.email = this.loginModel.username;
-    this.loginModel2.password = this.loginModel.password;
+   // this.loginModel2.email = this.loginModel.username;
+  //  this.loginModel2.password = this.loginModel.password;
 
-    this.authService.login2(this.loginModel2).subscribe(
+   /* this.authService.login2(this.loginModel2).subscribe(
       (res) => {
         let tokenModel = new TokenModel(res);
         this.jwt.saveToken2(tokenModel);
@@ -67,7 +67,7 @@ export class SigninComponent {
         });
       }
     );
-
+    */
 
   }
   navigateToRegister() {

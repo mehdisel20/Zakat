@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace WebApplication1.Services
 {
-    public class AuthentificationService:IAuthentificationService
+    public class AuthentificationService : IAuthentificationService
     {
         private readonly IUserRepository _userRepository;
 
@@ -22,7 +22,7 @@ namespace WebApplication1.Services
 
         public AuthentificationService(UserManager<IdentityUser> userManager,
             RoleManager<IdentityRole> roleManager, IUserRepository userRepository,
-            IConfiguration configuration )
+            IConfiguration configuration)
         {
             _userRepository = userRepository;
 
@@ -35,7 +35,7 @@ namespace WebApplication1.Services
 
         public async Task<Response> Register(RegisterModel model)
         {
-            
+
             var userExists = await _userRepository.SelectByEmail(model.Email);
             if (userExists != null)
             {
@@ -51,8 +51,8 @@ namespace WebApplication1.Services
                 {
                     Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
                 };
-              // request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "");
-               
+                // request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "");
+
                 var response = await httpClient.SendAsync(request);
                 var responseContent = await response.Content.ReadAsStringAsync();
                 User user = new()
@@ -63,31 +63,31 @@ namespace WebApplication1.Services
                     PhoneNumber = model.Phone,
                     SecurityStamp = Guid.NewGuid().ToString(),
                     UserName = model.Email,
-                    Id=responseContent,
-                    DateCreated=DateTime.Now
+                    Id = responseContent,
+                    DateCreated = DateTime.Now
 
                 };
                 //if (responseContent != null) { String responseObject = JsonSerializer.Deserialize<String>(responseContent); }
-                  //  user.Id = responseContent;
-                    var result = await _userRepository.InsertUser(user, model.Password);
-                    if (result != null)
+                //  user.Id = responseContent;
+                var result = await _userRepository.InsertUser(user, model.Password);
+                if (result != null)
+                {
+                    return new Response
                     {
-                        return new Response
-                        {
-                            Status = "Success",
-                            Message = "User created successfully!"
-                        };
-                    }
-                    else
-                    {
-                        return new Response { Status = "Error", Message = "User creation failed! Please check user details and try again." };
-                    }
-               // }
-              //  else
-              //  {
+                        Status = "Success",
+                        Message = "User created successfully!"
+                    };
+                }
+                else
+                {
+                    return new Response { Status = "Error", Message = "User creation failed! Please check user details and try again." };
+                }
+                // }
+                //  else
+                //  {
                 //    return new Response { Status = "Error", Message = "User creation failed! Problem In Other Server" };
-              //  }
-               
+                //  }
+
 
             }
         }
@@ -99,41 +99,57 @@ namespace WebApplication1.Services
             {
                 return new Response { Status = "Error", Message = "Admin creation failed!" };
             }
-            User user = new()
+            else
             {
-                Email = model.Email,
-                Name = model.Name,
-                PhoneNumber = model.Phone,
-                SecurityStamp = Guid.NewGuid().ToString(),
-                UserName = model.Email,
-                IsAdmin=true,
-                SocialNumber=model.SocialNumber,
-                DateCreated = DateTime.Now
-            };
-            var result = await _userRepository.InsertUser(user, model.Password);
-            if (result == null)
-            {
-                return new Response { Status = "Error", Message = "User already exists!" };
-               
-            }
-            if (!await _roleManager.RoleExistsAsync(UserRoles.Admin))
-                await _roleManager.CreateAsync(new IdentityRole(UserRoles.Admin));
-            if (!await _roleManager.RoleExistsAsync(UserRoles.User))
-                await _roleManager.CreateAsync(new IdentityRole(UserRoles.User));
+                HttpClient httpClient = new HttpClient();
+                //String t = model.Token;
+                var json = JsonSerializer.Serialize(model);
 
-            if (await _roleManager.RoleExistsAsync(UserRoles.Admin))
-            {
-                await _userManager.AddToRoleAsync(user, UserRoles.Admin);
+                var request = new HttpRequestMessage(HttpMethod.Post, "http://localhost:33124/authentification/administrateur/register")
+                {
+                    Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+                };
+                // request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "");
+
+                var response = await httpClient.SendAsync(request);
+                var responseContent = await response.Content.ReadAsStringAsync();
+                User user = new()
+                {
+                    Email = model.Email,
+                    Name = model.Name,
+                    PhoneNumber = model.Phone,
+                    SecurityStamp = Guid.NewGuid().ToString(),
+                    UserName = model.Email,
+                    IsAdmin = true,
+                    Id = responseContent,
+                    SocialNumber = model.SocialNumber,
+                    DateCreated = DateTime.Now
+                };
+                var result = await _userRepository.InsertUser(user, model.Password);
+                if (result == null)
+                {
+                    return new Response { Status = "Error", Message = "User already exists!" };
+
+                }
+                if (!await _roleManager.RoleExistsAsync(UserRoles.Admin))
+                    await _roleManager.CreateAsync(new IdentityRole(UserRoles.Admin));
+                if (!await _roleManager.RoleExistsAsync(UserRoles.User))
+                    await _roleManager.CreateAsync(new IdentityRole(UserRoles.User));
+
+                if (await _roleManager.RoleExistsAsync(UserRoles.Admin))
+                {
+                    await _userManager.AddToRoleAsync(user, UserRoles.Admin);
+                }
+                if (await _roleManager.RoleExistsAsync(UserRoles.Admin))
+                {
+                    await _userManager.AddToRoleAsync(user, UserRoles.User);
+                }
+                return new Response
+                {
+                    Status = "Success",
+                    Message = "Admin created successfully!"
+                };
             }
-            if (await _roleManager.RoleExistsAsync(UserRoles.Admin))
-            {
-                await _userManager.AddToRoleAsync(user, UserRoles.User);
-            }
-            return new Response
-            {
-                Status = "Success",
-                Message = "Admin created successfully!"
-            };
         }
     }
     }

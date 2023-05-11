@@ -5,21 +5,23 @@ using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using WebApplication1.Data;
 using WebApplication1.Model;
 
 namespace Coopzakat.Services
 {
     public class DonationService : IDonationService
-    { IDonationRepository _donationRepository { get; set; }
+    {
+        IDonationRepository _donationRepository { get; set; }
         public DonationService(IDonationRepository donationRepository) { _donationRepository = donationRepository; }
-        public async Task makeRequestAsync(int[] id,string token,string endpoint)
+        public async Task makeRequestAsync(int[] id, string token, string endpoint)
         {
             HttpClient httpClient = new HttpClient();
 
             var json = JsonSerializer.Serialize(id);
 
             // Create a new HttpRequestMessage
-            var request = new HttpRequestMessage(HttpMethod.Post, "https://localhost:44349/transactions/"+endpoint)
+            var request = new HttpRequestMessage(HttpMethod.Post, "https://localhost:44349/transactions/" + endpoint)
             {
                 Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
             };
@@ -32,20 +34,29 @@ namespace Coopzakat.Services
             var response = await httpClient.SendAsync(request);
 
         }
-        public async Task<Response> AddDonation(DonationModel donation)
+        public async Task<IEnumerable<object>> FindBy(string value)
+        {
+            IEnumerable<object> users = await _donationRepository.SelectBy(value);
+            if (users == null)
+            {
+                throw new Exception("No existe usuarios con este valor");
+            }
+
+            return users;
+        }
+        public async Task<Response> AddDonation(DonationPost donation)
         {
             var u = await _donationRepository.InsertDonation(donation);
-            if (u!=null)
+            if (u != null)
             {
                 return new Response() { Message = u, Status = "Success" };
             }
             else { return new Response() { Message = "Donation Insert Failed", Status = "Failed" }; }
         }
 
-        public async Task<Response> DeleteDonation(int[] id,string token)
-        {//call coop api to delete transaction too 
-            await this.makeRequestAsync(id, token, "remove-all");
-                 var u = await _donationRepository.DeleteDonation(id);
+        public async Task<Response> DeleteDonation(int[] id, string token)
+        {
+            var u = await _donationRepository.DeleteDonation(id);
             if (u == "Success")
             {
                 return new Response() { Message = "Donation Deleted Succesfully", Status = "Success" };
@@ -54,18 +65,17 @@ namespace Coopzakat.Services
         }
 
         public async Task<Response> UpdateDonation(DonationModel donation)
-        {//call coop api  
-            var u= await _donationRepository.UpdateDonation(donation);
-            if(u== "Success") {
-                return new Response() { Message = "Donation Updated Succesfully", Status = "Success" };
-                 }else { return new Response() { Message = "Donation Update Failed", Status = "Failed" }; }
+        {
+            //  if(u== "Success") {
+            return new Response() { Message = "Donation Updated Succesfully", Status = "Success" };
+            //  }else { return new Response() { Message = "Donation Update Failed", Status = "Failed" }; }
         }
 
         public async Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter)
         {
-            return await  _donationRepository.GetDonationsByUserId(filter);
-          
-           
+            return await _donationRepository.GetDonationsByUserId(filter);
+
+
         }
         public async Task<object> GetAllDonations(PaginationFilter filter)
         {
@@ -74,18 +84,19 @@ namespace Coopzakat.Services
             return donations;
         }
 
-        public async Task<Response> ValidateDonations(int[] id,string token)
+        public async Task<Response> ValidateDonations(int[] id, string token)
         {
-           await this.makeRequestAsync(id, token, "validate-all");
-            var b= await _donationRepository.ValidateDonations(id);
-            if (b) { return new Response() { Message = "Donation Status Updated ", Status = "Success" }; } else
+
+            var b = await _donationRepository.ValidateDonations(id);
+            if (b) { return new Response() { Message = "Donation Status Updated ", Status = "Success" }; }
+            else
             {
                 return new Response() { Message = "Donation Status Update Failed", Status = "Failed" };
             }
         }
-        public async Task<Response> RejectDonations(int[] id,string token)
+        public async Task<Response> RejectDonations(int[] id, string token)
         {
-            await this.makeRequestAsync(id, token, "reject-all");
+
             var b = await _donationRepository.RejectDonations(id);
             if (b) { return new Response() { Message = "Donation Status Updated ", Status = "Success" }; }
             else
@@ -94,6 +105,6 @@ namespace Coopzakat.Services
             }
         }
 
-       
+
     }
 }

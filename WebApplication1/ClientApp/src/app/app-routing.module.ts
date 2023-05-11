@@ -38,10 +38,11 @@ import { RegisterComponent } from './register/register.component';
 import { DonationComponent } from './donation/donation.component';
 import { GlobalComponent } from './dashboard/global/global.component';
 import { UserListComponent } from './dashboard/user-list/user-list.component';
+import {DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.component'
 
 
 const routes: Routes = [
-  { path: '', component: LoginComponent },
+  { path: '', component: DonationAnonymeComponent },
   {
     path: 'dashboard', component: DashboardComponent, children: [
       { path: 'global', component: GlobalComponent },
@@ -52,7 +53,7 @@ const routes: Routes = [
   },
   
   
-  { path: 'donation', component: DonationComponent },
+  { path: 'donation', component: DonationAnonymeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'alerts', component: AlertsComponent },

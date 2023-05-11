@@ -1,14 +1,19 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { JwtService } from '../../services/jwt.service';
 import { TransactionService } from '../../services/transaction-service';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogConfig, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import Swal from 'sweetalert2';
 import { UserService } from '../../services/user-service.service';
 import { UpdateDonation } from '../../models/UpdateDonation';
+import { UserDetailsComponent } from './user-details/user-details.component';
 
+export interface DialogData {
+  name: string,
+country:string
 
+}
 
 const USER_DATA = [
   {
@@ -49,30 +54,32 @@ const COLUMNS_SCHEMA = [
   {
     key: 'dateTransaction',
     type: 'date',
-    label: 'Date of Birth',
+    label: 'Date ',
 
+  },
+  {
+    key: 'user',
+    type: 'objectname',
+    label: 'Full Name',
+  },
+  {
+    key: 'objectsocio',
+    type: 'objectsocio',
+    label: 'Socio',
   },
   {
     key: 'senderAccount',
     type: 'text',
-    label: 'Full Name',
+    label: 'BankAccount',
   },
-  {
-    key: 'name',
-    type: 'text',
-    label: 'Full Name',
-  },
+  
   {
     key: 'projectInfo',
     type: 'text',
     label: 'Project Name',
   },
  
-  {
-    key: 'donationInfo',
-    type: 'text',
-    label: 'Informations',
-  },
+  
   {
     key: 'amount',
     type: 'number',
@@ -95,6 +102,7 @@ const COLUMNS_SCHEMA = [
   styleUrls: ['./donations-list.component.css']
 })
 export class DonationsListComponent {
+  @ViewChild(UserDetailsComponent) userDetailsComponent: UserDetailsComponent | undefined;
   displayedColumns: string[] = COLUMNS_SCHEMA.map((col) => col.key);
 
   columnsSchema: any = COLUMNS_SCHEMA;
@@ -108,11 +116,13 @@ export class DonationsListComponent {
   pageSizeOptions: number[] = [5,10, 25, 100];
   dataSource: MatTableDataSource<any> = new MatTableDataSource();
   user: any;
+
   update: UpdateDonation;
 
   constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog, userservice: UserService) {
     this.update = new UpdateDonation();
-    this.update.token = this.jwt.getTokencoop();
+   // this.update.token = this.jwt.getTokencoop();
+    this.update.token = "";
     userservice.getCurrentUser().subscribe(
       (user: any) => {
         this.user = user;
@@ -129,6 +139,7 @@ export class DonationsListComponent {
 
     this.transactionservice.getAllDonations(this.currentPage, this.pageSize).subscribe(
       (data: any) => {
+        this.donations = data.response;
         this.dataSource.data = data.response;
         console.log(data);
         setTimeout(() => {
@@ -171,7 +182,26 @@ export class DonationsListComponent {
     this.currentPage = event.pageIndex;
     this.loadData();
   }
+  applyFilter(filterValue: string) {
+    if (filterValue == "") { this.loadData(); } else {
+      console.log(filterValue);
+      this.isLoading = true;
 
+
+      this.transactionservice.searchTransaction(filterValue).subscribe(
+        (data: any) => {
+          this.dataSource.data = data;
+          console.log(data);
+          setTimeout(() => {
+            this.paginator.pageIndex = this.currentPage;
+
+          });
+
+        });
+
+      this.isLoading = false;
+    }
+  }
 
   addRow() {
     const newRow = {
@@ -313,7 +343,14 @@ export class DonationsListComponent {
     } else { return "Rejected"; }
 
   }
-}
+  openDialog(id: string) {
+    let user = this.dataSource.data.find((u) => u.id == id);
+    this.dialog.open(UserDetailsComponent, {
+      data: user,
+    });
+    console.log(this.dataSource.data.filter((u) => u.id == id));
+  }
+  }
 
 
 

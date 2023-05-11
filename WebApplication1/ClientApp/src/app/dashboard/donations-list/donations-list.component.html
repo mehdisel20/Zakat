@@ -2,11 +2,15 @@
   <div class="mat-elevation-z8">
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">
-      <button *ngIf="user.isAdmin" class="button-remove-rows" mat-button (click)="rejectSelectedRows()">
+
+      <button *ngIf="user.isAdmin && isAllSelected()" class="button-remove-rows" style="margin-top:1em" mat-button (click)="rejectSelectedRows()">
         Reject All
       </button>
-      <button *ngIf="user.isAdmin" class="button-add-row" mat-button (click)="validateSelectedRows()">Accept All</button>
+      <button *ngIf="user.isAdmin && isAllSelected()" class="button-add-row" style="margin-top:1em" mat-button (click)="validateSelectedRows()">Accept All</button>
     </article>
+    <mat-form-field class="search-form-field" style="margin-left:2em;margin-top:1em;">
+      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Search">
+    </mat-form-field>
     <table mat-table [dataSource]="dataSource">
       <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
         <th mat-header-cell *matHeaderCellDef [ngSwitch]="col.key">
@@ -26,23 +30,37 @@
               </mat-checkbox>
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
-              <button  *ngIf="user.isAdmin" mat-button (click)="validateRow(element.id)">
+              <button *ngIf="user.isAdmin" mat-button (click)="validateRow(element.id)">
                 Validate
               </button>
-              <button  *ngIf="user.isAdmin" mat-button
+              <button *ngIf="user.isAdmin" mat-button
                       class="button-remove"
                       (click)="rejectRow(element.id)">
                 Reject
-              </button> <button  *ngIf="user.isAdmin" mat-button
+              </button> <button *ngIf="user.isAdmin" mat-button
                                 class="button-remove"
                                 (click)="deleteRow(element.id)">
                 Delete
+              </button>
+              <button *ngIf="user.isAdmin" mat-button
+                      (click)="openDialog(element.id)">
+                Details
               </button>
             </div>
 
             <span *ngSwitchCase="'enum'">
               {{ handleEnum(element[col.key]) }}
             </span>
+            <span *ngSwitchCase="'date'">
+              {{ element[col.key] | date:"dd/MM/yyyy" }}
+            </span>
+            <span *ngSwitchCase="'objectsocio'">
+              {{ element['user']?.socialNumber }}
+            </span>
+            <span *ngSwitchCase="'objectname'">
+              {{ element[col.key]?.name || "Anónimo" }}
+            </span>
+
 
             <span *ngSwitchDefault>
               {{ element[col.key] }}
@@ -66,5 +84,5 @@
     <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
                    [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page">
     </mat-paginator>
-    </div>
+  </div>
 </main>

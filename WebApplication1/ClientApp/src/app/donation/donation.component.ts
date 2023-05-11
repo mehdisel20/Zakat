@@ -10,6 +10,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
+import Swal from 'sweetalert2';
 
 
 
@@ -24,20 +25,26 @@ export class DonationComponent implements OnInit {
   
   constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog ) {
     this.donation = new DonationPostModel();
-    this.donation.transaction.Token = this.jwt.getTokencoop();
-    this.donation.transaction.originBankAccountNumber = "co323";
+  
     this.donation.transaction.dateTransaction = new Date();
+    this.donation.SocialNumber = "";
   }
   submitDonation() {
     console.log(this.donation)
     this.transactionservice.postTransaction(this.donation).subscribe(
       (res) => {
-
-        console.log(res);
-
+        Swal.fire({
+          title: '¡Operación exitosa!',
+          text: "Exitoso",
+          icon: 'success',
+        });
       },
       (err) => {
-        console.log(err);
+        Swal.fire({
+          title: 'Hay un problema!!!',
+          text:"error" ,
+          icon: 'error',
+        });
       });
 }
 

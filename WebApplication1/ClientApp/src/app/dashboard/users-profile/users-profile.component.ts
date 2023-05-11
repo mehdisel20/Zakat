@@ -12,13 +12,16 @@ import { UserService } from '../../services/user-service.service';
 })
 export class UsersProfileComponent implements OnInit {
   userinfo: UserInfoModel = new UserInfoModel;
-  passupdate: PasswordUpdateModel= new PasswordUpdateModel();
+  passupdate: PasswordUpdateModel = new PasswordUpdateModel();
+  userdetails: any;
   constructor(private userservice: UserService, private jwt: JwtService) {
     
    
     console.log(this.jwt.getConnectedUserIdcoop());
     userservice.getCurrentUser().subscribe(
       (user: any) => {
+        this.userdetails = user;
+        console.log(this.userdetails);
         this.passupdate.uid = user.id;
         this.userinfo.uid = user.id;
       });

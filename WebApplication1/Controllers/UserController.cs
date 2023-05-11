@@ -38,6 +38,20 @@ namespace Coopzakat.Controllers
             _userService = userService;
             
         }
+        [HttpGet("search/{value}")]
+        [Authorize(Roles = "ADMIN")]
+        public async Task<ActionResult<IEnumerable<User>>> GetBy(string value)
+        {
+            try
+            {
+                var users = await _userService.FindBy(value);
+                return Ok(users);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
         [HttpGet]
         [Route("current-user")]
         

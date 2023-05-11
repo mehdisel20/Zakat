@@ -13,12 +13,19 @@ namespace Coopzakat.Data
         public double Amount { get; set; }
 
         public String? UserId { get; set; }
-       
-       
+        public int? userInfoId { get; set; }
+
+
+
+
         public String DonationInfo { get; set; }
         public String? ProjectInfo { get; set; }
+        public String? SenderAccount { get; set; }
+        public String? ReceiverAccount { get; set; }
+       
 
         public User? user { get; set; }
+        public UserInfo? userInfo { get; set; }
 
         [Column(TypeName = "nvarchar(50)")]
         [DefaultValue(Status.Progress)]

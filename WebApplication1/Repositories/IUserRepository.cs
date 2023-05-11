@@ -34,6 +34,7 @@ namespace WebApplication1.Repositories
          Task<bool> CheckPassword(User user, string password);
          Task<IdentityResult> UpdateUser(User user);
          Task<IdentityResult> DeleteUser(User user);
+        Task<IEnumerable<User>> SelectBy(string value);
         Task<object> GetAllUsers(PaginationFilter filter);
     }
 }

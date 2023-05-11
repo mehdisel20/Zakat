@@ -46,5 +46,25 @@ export class SignupComponent {
       }
     );
   }
+  onSubmitAdmin() {
+    console.log(this.registerModel);
+    this.authService.registerAdmin(this.registerModel).subscribe(
+      (res) => {
+
+        Swal.fire({
+          title: '¡Usuario creado con éxito!',
+          text: "sucess",
+          icon: 'success',
+        });
+      },
+      (err) => {
+        Swal.fire({
+          title: 'Hay un problema!!!',
+          text: err['error'],
+          icon: 'error',
+        });
+      }
+    );
+  }
 
 }

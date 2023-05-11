@@ -16,6 +16,7 @@ export class GlobalComponent implements OnInit {
   donations: any[] = [];
   userId: any;
   donationsCount: any;
+  userCount: any;
   bankaccount!: BankAccountModel;
   constructor(private router: Router,private bankservice:BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService) {
     this.userId = jwt.getConnectedUserIdcoop();
@@ -24,9 +25,14 @@ export class GlobalComponent implements OnInit {
         this.user = data;
       }
     );
-    this.bankservice.getBankAccount(this.userId).subscribe(
+  /*  this.bankservice.getBankAccount(this.userId).subscribe(
       (data: any) => {
         this.bankaccount = data;
+      }
+    );*/
+    this.userservice.getAllUsers(1,10).subscribe(
+      (data: any) => {
+        this.userCount = data.pagination.totalRecords;
       }
     );
       this.transactionservice.userdonations(0, 10).subscribe(

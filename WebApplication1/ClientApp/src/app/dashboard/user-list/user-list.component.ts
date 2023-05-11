@@ -288,6 +288,26 @@ export class UserListComponent implements OnInit {
   isAllSelected() {
     return this.dataSource.data.every((item: any) => item.isSelected);
   }
+  applyFilter(filterValue: string) {
+    if (filterValue == "") { this.loadData(); } else {
+      console.log(filterValue);
+      this.isLoading = true;
+
+
+      this.userservice.searchUser(filterValue).subscribe(
+        (data: any) => {
+          this.dataSource.data = data;
+          console.log(data);
+          setTimeout(() => {
+            this.paginator.pageIndex = this.currentPage;
+
+          });
+
+        });
+
+      this.isLoading = false;
+    }
+  }
   isAnySelected() {
     return this.dataSource.data.some((item: any) => item.isSelected);
   }

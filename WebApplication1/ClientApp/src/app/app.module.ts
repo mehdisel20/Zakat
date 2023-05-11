@@ -74,6 +74,8 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { NavbarComponent as NavItem } from './navbar/navbar.component';
 import { SigninComponent } from './login/signin/signin.component';
 import { SignupComponent } from './register/signup/signup.component';
+import { DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.component';
+import { UserDetailsComponent } from './dashboard/donations-list/user-details/user-details.component';
 
 
 
@@ -128,6 +130,8 @@ import { SignupComponent } from './register/signup/signup.component';
     PopupLoginComponent,
     GlobalComponent,
     UserListComponent,
+    DonationAnonymeComponent,
+    UserDetailsComponent,
    
     
   ],

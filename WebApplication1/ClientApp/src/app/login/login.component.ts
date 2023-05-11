@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
     this.loginModel = new LoginModel();
     this.loginModel2 = new LoginModel2();
     if (this.jwt.isConnected()) {
-      this.router.navigateByUrl('/dashboard');
+      this.router.navigateByUrl('/dashboard/global');
 
     }
   }
@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
         console.log(tokenModel);
         if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected()) {
 
-          this.router.navigateByUrl('/dashboard');
+          this.router.navigateByUrl('/dashboard/global');
         }
       },
       (err) => {
@@ -62,7 +62,7 @@ export class LoginComponent implements OnInit {
       (err) => {
         Swal.fire({
           title: 'Hay un problema!!!',
-          text: err['error'],
+          text: "Ha ocurrido un error de inicio de sesión. Por favor, verifique sus credenciales e intente de nuevo.",
           icon: 'error',
         });
       }
