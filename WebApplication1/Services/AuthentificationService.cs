@@ -43,7 +43,7 @@ namespace WebApplication1.Services
             }
             else
             {
-                HttpClient httpClient = new HttpClient();
+               /* HttpClient httpClient = new HttpClient();
                 //String t = model.Token;
                 var json = JsonSerializer.Serialize(model);
 
@@ -54,7 +54,7 @@ namespace WebApplication1.Services
                 // request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "");
 
                 var response = await httpClient.SendAsync(request);
-                var responseContent = await response.Content.ReadAsStringAsync();
+                var responseContent = await response.Content.ReadAsStringAsync();*/
                 User user = new()
                 {
                     SocialNumber = model.SocialNumber,
@@ -63,8 +63,17 @@ namespace WebApplication1.Services
                     PhoneNumber = model.Phone,
                     SecurityStamp = Guid.NewGuid().ToString(),
                     UserName = model.Email,
-                    Id = responseContent,
-                    DateCreated = DateTime.Now
+                   // Id = responseContent,
+                    DateCreated = DateTime.Now,
+                    IdFiscal=model.IdFiscal,
+                    IdFiscalNiDi=model.IdFiscalNiDi,
+                    DataofBirth=model.DataofBirth,
+                    Entity=model.Entity,
+                    Address=model.Address,
+                    Locality=model.Locality,
+                    FirstName=model.FirstName,
+                    LastName=model.LastName,
+                    Country=model.Country,
 
                 };
                 //if (responseContent != null) { String responseObject = JsonSerializer.Deserialize<String>(responseContent); }
@@ -101,7 +110,7 @@ namespace WebApplication1.Services
             }
             else
             {
-                HttpClient httpClient = new HttpClient();
+               /* HttpClient httpClient = new HttpClient();
                 //String t = model.Token;
                 var json = JsonSerializer.Serialize(model);
 
@@ -112,7 +121,7 @@ namespace WebApplication1.Services
                 // request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "");
 
                 var response = await httpClient.SendAsync(request);
-                var responseContent = await response.Content.ReadAsStringAsync();
+                var responseContent = await response.Content.ReadAsStringAsync();*/
                 User user = new()
                 {
                     Email = model.Email,
@@ -121,7 +130,7 @@ namespace WebApplication1.Services
                     SecurityStamp = Guid.NewGuid().ToString(),
                     UserName = model.Email,
                     IsAdmin = true,
-                    Id = responseContent,
+                   // Id = responseContent,
                     SocialNumber = model.SocialNumber,
                     DateCreated = DateTime.Now
                 };

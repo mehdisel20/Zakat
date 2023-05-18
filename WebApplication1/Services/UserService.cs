@@ -137,7 +137,7 @@ namespace Coopzakat.Services
         public async Task<Response> Delete(UserPostModel userPostModel)
         {
             bool temoin = true;
-          this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "Delete");
+        //  this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "Delete");
            
             foreach (string id in userPostModel.Users)
             {
@@ -196,7 +196,7 @@ namespace Coopzakat.Services
         }
         public async Task<Response> Reject(UserPostModel userPostModel)
         {
-            this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "reject");
+           // this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "reject");
             bool temoin = false;
             foreach (string id in userPostModel.Users)
             {
@@ -256,7 +256,7 @@ namespace Coopzakat.Services
          }
         public async Task<Response> Validate(UserPostModel userPostModel)
         {
-            this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "validate");
+            //this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "validate");
             bool temoin = false;
             foreach (string id in userPostModel.Users)
             {

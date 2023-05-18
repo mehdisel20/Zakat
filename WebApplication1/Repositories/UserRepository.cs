@@ -113,7 +113,7 @@ namespace WebApplication1.Repositories
             if (value.Contains('!')) { key = value.Replace('!', '/'); }
             else { key = value; }
             return await _context.Users.Where(u =>
-                    !u.IsAdmin && (u.Id.Contains(key) || u.Name.Contains(key) || u.SocialNumber.Contains(key) || u.Email.Contains(key))).ToListAsync();
+                    !u.IsAdmin && (u.Id.Contains(key) || u.IdFiscalNiDi.Contains(key) || u.Name.Contains(key) || u.SocialNumber.Contains(key) || u.Email.Contains(key))).ToListAsync();
         }
 
         public async Task<IdentityResult> ConfirmEmail(User user, string token)

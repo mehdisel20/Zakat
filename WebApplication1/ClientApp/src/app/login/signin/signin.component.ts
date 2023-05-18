@@ -43,7 +43,7 @@ export class SigninComponent {
       (err) => {
         Swal.fire({
           title: 'Hay un problema!!!',
-          text: "Ha ocurrido un error de inicio de sesión. Por favor, verifique sus credenciales e intente de nuevo.",
+          text: err['error'],
           icon: 'error',
         });
       }

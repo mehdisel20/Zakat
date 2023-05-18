@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Coopzakat.Data;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -36,9 +37,11 @@ namespace WebApplication1.Controllers
         [Route("login")]
         public async Task<IActionResult> Login([FromBody] LoginModel model)
         {
-            var user = await _userManager.FindByNameAsync(model.Username);
+            User user = (User)await _userManager.FindByNameAsync(model.Username);
             if (user != null && await _userManager.CheckPasswordAsync(user, model.Password))
             {
+                if (user.IsAdmin==false && user?.Status == Status.Progress) { return NotFound("El usuario aún no ha sido aprobado"); }
+
                 var userRoles = await _userManager.GetRolesAsync(user);
 
                 var authClaims = new List<Claim>
@@ -64,7 +67,7 @@ namespace WebApplication1.Controllers
                     
                 });
             }
-            return Unauthorized();
+            return Unauthorized("Ha ocurrido un error de inicio de sesión. Por favor, verifique sus credenciales e intente de nuevo.");
         }
 
         [HttpPost]

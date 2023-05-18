@@ -1,10 +1,10 @@
 <main id="main" class="main">
   <div class="pagetitle">
-    <h1>Dashboard</h1>
+    <h1>Panel</h1>
     <nav>
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
-        <li class="breadcrumb-item active">Dashboard</li>
+        <li class="breadcrumb-item active">Panel</li>
       </ol>
     </nav>
   </div>
@@ -95,11 +95,11 @@
                   <thead>
                     <tr>
 
-                      <th scope="col">User</th>
-                      <th scope="col">Date</th>
-                      <th scope="col">DonationInfo</th>
-                      <th scope="col">Amount</th>
-                      <th scope="col">Status</th>
+                      <th scope="col">Usuario</th>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Motivo</th>
+                      <th scope="col">Cantidad</th>
+                      <th scope="col">Estado</th>
                     </tr>
                   </thead>
                   <tbody *ngIf="donations">
@@ -111,7 +111,7 @@
 
                       <td>$ {{dono.amount}}</td>
 
-                      <td><span [ngClass]="{'badge bg-warning': dono.status === 1, 'badge bg-success': dono.status === 0}">{{handleEnum(dono.status)}}</span></td>
+                      <td><span [ngClass]="{'badge bg-warning': dono.status === 0, 'badge bg-success': dono.status === 1}">{{handleEnum(dono.status)}}</span></td>
 
                     </tr>
 

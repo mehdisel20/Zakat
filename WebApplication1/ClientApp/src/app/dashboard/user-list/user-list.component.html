@@ -10,7 +10,7 @@
       <button *ngIf="user.isAdmin && isAllSelected()" style="margin-top:1em" class="button-add-row" mat-button (click)="validateSelectedRows()">Aceptar todo</button>
     </article>
     <mat-form-field class="search-form-field" style="margin-left:2em;margin-top:1em;" >
-      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Search">
+      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Buscar">
     </mat-form-field>
     <table mat-table [dataSource]="dataSource">
       <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
@@ -32,16 +32,16 @@
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
               <button *ngIf="user.isAdmin" mat-button (click)="validateRow(element.id)">
-                Validate
+                Validar
               </button>
               <button *ngIf="user.isAdmin" mat-button
                       class="button-remove"
                       (click)="rejectRow(element.id)">
-                Reject
+                Rechazar
               </button> <button *ngIf="user.isAdmin" mat-button
                                 class="button-remove"
                                 (click)="deleteRow(element.id)">
-                Delete
+                Eliminar
               </button>
             </div>
 

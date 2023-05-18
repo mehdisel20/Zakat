@@ -1,5 +1,5 @@
 <div class="container" style="width:500px; height:100vh;">
-  <h1>User Details</h1>
+  <h1>Detalles de usuario</h1>
   <hr>
   <div style="font-weight:bold">Nombre:</div>
   <div>{{ data.firstName || data.user?.name }} {{ data.lastName }}</div>
@@ -9,21 +9,21 @@
   <div style="font-weight:bold">Apellido:</div>
   <div>{{ data.userInfo.lastName || data.user?.lastName }}</div>
   <div style="font-weight:bold">Fecha de nacimiento:</div>
-  <div>{{ data.userInfo.dataofBirth || data.user?.dateOfBirth }}</div>
+  <div>{{ data.userInfo.dataofBirth || data.user?.dataofBirth }}</div>
   <div style="font-weight:bold">Teléfono:</div>
-  <div>{{ data.userInfo.phone || data.user?.phone }}</div>
+  <div>{{ data.userInfo.phone || data.user?.phoneNumber }}</div>
   <div style="font-weight:bold">Email:</div>
   <div>{{ data.userInfo.email || data.user?.email }}</div>
   <div style="font-weight:bold">Dirección:</div>
   <div>{{ data.userInfo.address || data.user?.address }}</div>
   <div style="font-weight:bold">Localidad:</div>
-  <div>{{ data.userInfo.locality || data.user?.city }}</div>
+  <div>{{ data.userInfo.locality || data.user?.locality }}</div>
   <div style="font-weight:bold">País:</div>
   <div>{{ data.userInfo.country || data.user?.country }}</div>
   <div style="font-weight:bold">Entidad:</div>
   <div>{{ data.userInfo.entity || data.user?.entity }}</div>
-  <div style="font-weight:bold">ID Fiscal:</div>
-  <div>{{ data.userInfo.idFiscal || data.user?.taxId }}</div>
-  <div style="font-weight:bold">ID Fiscal NiDi:</div>
-  <div>{{ data.userInfo.idFiscalNiDi || data.user?.nationalId }}</div>
+  <div style="font-weight:bold">CIF/NIF:</div>
+  <div>{{ data.userInfo.idFiscal || data.user?.idFiscal }}</div>
+  <div style="font-weight:bold">NIE/DNI/Pas:</div>
+  <div>{{ data.userInfo.idFiscalNiDi || data.user?.idFiscalNiDi }}</div>
 </div>

@@ -1,5 +1,5 @@
 export class Userpost{
-  token!: any;
+ // token!: any;
   users!: Array<string>
 
 }

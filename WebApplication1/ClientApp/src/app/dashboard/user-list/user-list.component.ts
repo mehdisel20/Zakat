@@ -15,12 +15,12 @@ const COLUMNS_SCHEMA = [
   {
     key: 'name',
     type: 'text',
-    label: 'Full Name',
+    label: 'Nombre completo',
   },
   {
     key: 'dateCreated',
     type: 'date',
-    label: 'Date of Creation',
+    label: 'Fecha',
 
   },
   {
@@ -29,14 +29,14 @@ const COLUMNS_SCHEMA = [
     label: 'Email',
   },
   {
-    key: 'socialNumber',
+    key: 'idFiscalNiDi',
     type: 'number',
-    label: 'SocialNumber',
+    label: 'Número social',
   },
   {
     key: 'status',
     type: 'enum',
-    label: 'State',
+    label: 'Estado',
   },
   {
     key: 'isEdit',
@@ -68,7 +68,7 @@ export class UserListComponent implements OnInit {
 
   constructor(private userservice: UserService, private jwt: JwtService, public dialog: MatDialog) {
     this.userpost = new Userpost;
-    this.userpost.token = this.jwt.getTokencoop();
+   // this.userpost.token = this.jwt.getTokencoop();
 
     userservice.getCurrentUser().subscribe(
       (user: any) => {

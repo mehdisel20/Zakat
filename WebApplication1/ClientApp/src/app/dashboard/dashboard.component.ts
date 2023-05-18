@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TokenModel } from '../models/token-model';
 import { JwtService } from '../services/jwt.service';
 import { TransactionService } from '../services/transaction-service';
+import { UserService } from '../services/user-service.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,8 +13,15 @@ import { TransactionService } from '../services/transaction-service';
 export class DashboardComponent implements OnInit {
  
   donations: any[]=[];
-  constructor(private router:Router ,private elementRef: ElementRef, private jwt: JwtService, private transactionservice:TransactionService) {
-   
+  constructor(private router: Router, private userservice: UserService ,private elementRef: ElementRef, private jwt: JwtService, private transactionservice:TransactionService) {
+    this.userservice.getCurrentUser().subscribe(
+      (data: any) => {
+        
+      },
+      (err) => {
+        this.jwt.removeToken();
+        this.router.navigateByUrl('/login');
+      });
    
   }
 

@@ -15,36 +15,7 @@ country:string
 
 }
 
-const USER_DATA = [
-  {
-    id: 1,
-    name: 'John Smith',
-    occupation: 'Advisor',
-    dateOfBirth: '1984-05-05',
-    age: 36,
-  },
-  {
-    id: 2,
-    name: 'Muhi Masri',
-    occupation: 'Developer',
-    dateOfBirth: '1992-02-02',
-    age: 28,
-  },
-  {
-    id: 3,
-    name: 'Peter Adams',
-    occupation: 'HR',
-    dateOfBirth: '2000-01-01',
-    age: 20,
-  },
-  {
-    id: 4,
-    name: 'Lora Bay',
-    occupation: 'Marketing',
-    dateOfBirth: '1977-03-03',
-    age: 43,
-  },
-];
+
 const COLUMNS_SCHEMA = [
   {
     key: 'isSelected',
@@ -54,41 +25,41 @@ const COLUMNS_SCHEMA = [
   {
     key: 'dateTransaction',
     type: 'date',
-    label: 'Date ',
+    label: 'Fecha ',
 
   },
   {
     key: 'user',
     type: 'objectname',
-    label: 'Full Name',
+    label: 'Nombre completo',
   },
   {
     key: 'objectsocio',
     type: 'objectsocio',
-    label: 'Socio',
+    label: 'Número social',
   },
   {
     key: 'senderAccount',
     type: 'text',
-    label: 'BankAccount',
+    label: 'Cuenta bancaria',
   },
   
   {
     key: 'projectInfo',
     type: 'text',
-    label: 'Project Name',
+    label: 'Proyecto',
   },
  
   
   {
     key: 'amount',
     type: 'number',
-    label: 'Amount',
+    label: 'Cantidad',
   },
   {
     key: 'status',
     type: 'enum',
-    label: 'State',
+    label: 'Estado',
   },
   {
     key: 'isEdit',
@@ -122,10 +93,12 @@ export class DonationsListComponent {
   constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog, userservice: UserService) {
     this.update = new UpdateDonation();
    // this.update.token = this.jwt.getTokencoop();
-    this.update.token = "";
+   // this.update.token = "";
     userservice.getCurrentUser().subscribe(
       (user: any) => {
         this.user = user;
+        console.log("hereeeee");
+        console.log(this.user);
         if (this.user.isAdmin) {
           this.loadData();
         } else { this.loadUserdata(); }

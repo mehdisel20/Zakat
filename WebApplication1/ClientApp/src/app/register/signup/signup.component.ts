@@ -17,7 +17,8 @@ export class SignupComponent {
   constructor(private authService: AuthentificationService,
     private router: Router,
     private jwt: JwtService) {
-      this.registerModel = new RegisterModel();
+    this.registerModel = new RegisterModel();
+    this.registerModel.name = this.registerModel.FirstName + " " + this.registerModel.LastName;
     this.registerModel.username = "user";
     this.registerModel.socialnumber = "1233";
 
@@ -27,6 +28,8 @@ export class SignupComponent {
 
   }
   onSubmit() {
+    this.registerModel.name = this.registerModel.FirstName + " " + this.registerModel.LastName;
+
     console.log(this.registerModel);
     this.authService.register(this.registerModel).subscribe(
       (res) => {
