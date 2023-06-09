@@ -14,6 +14,11 @@ export class UsersProfileComponent implements OnInit {
   userinfo: UserInfoModel = new UserInfoModel;
   passupdate: PasswordUpdateModel = new PasswordUpdateModel();
   userdetails: any;
+  selectedFile!: File ;
+  profileImage!: string | ArrayBuffer | null;
+
+  imageData: any;
+
   constructor(private userservice: UserService, private jwt: JwtService) {
     
    
@@ -24,11 +29,64 @@ export class UsersProfileComponent implements OnInit {
         console.log(this.userdetails);
         this.passupdate.uid = user.id;
         this.userinfo.uid = user.id;
+        this.userservice.getUserImg(this.userinfo.uid).subscribe((data) => {
+          this.imageData = this.createImageFromBlob(data);
+        },
+          (error) => {
+            if (error.status === 404) {
+              // Handle the case where no image is found (404 response)
+              this.imageData = "assets/img/user.jpg";
+            } else {
+              // Handle other errors
+              console.error(error);
+            }
+          });
       });
   }
 
   ngOnInit(): void {
+    
+    
+  } 
+  createImageFromBlob(image: Blob) {
+    const reader = new FileReader();
+    reader.addEventListener('load', () => {
+      // Convert the blob to base64 string
+      this.imageData = reader.result;
+    }, false);
+    if (image) {
+      reader.readAsDataURL(image);
+    }
   }
+  onFileSelected(event: any) {
+    this.selectedFile = event.target.files[0];
+    if (this.selectedFile) {
+      const reader = new FileReader();
+      reader.readAsDataURL(this.selectedFile);
+      reader.onload = () => {
+        this.profileImage = reader.result;
+      };
+    }
+  }
+
+  uploadImage() {
+    this.userservice.uploadImage("6681e700-62c9-49af-81c9-c72987e416f6", this.selectedFile).subscribe(
+      () => {
+        console.log('Image uploaded successfully.');
+        // Handle success case
+      },
+      (error) => {
+        console.error('Error uploading image:', error);
+        // Handle error case
+      }
+    );
+  }
+
+  removeImage() {
+   
+    this.profileImage = null;
+  }
+
   onSubmit() {
     console.log(this.userinfo);
     this.userservice.updateUserInfo(this.userinfo).subscribe(

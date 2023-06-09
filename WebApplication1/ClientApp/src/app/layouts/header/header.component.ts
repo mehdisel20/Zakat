@@ -11,14 +11,27 @@ import { UserService } from '../../services/user-service.service';
 })
 export class HeaderComponent implements OnInit {
   name: any;
+  Image: any;
   constructor(@Inject(DOCUMENT) private document: Document,
   private router: Router,
     private jwt: JwtService,private userservice:UserService) {
    userservice.getCurrentUser().subscribe(
     (user: any) => {
        this.name = user.name;
-       console.log(user);
+       this.userservice.getUserImg(user.id).subscribe((data) => {
+         this.Image = this.createImageFromBlob(data);
+       },
+         (error) => {
+           if (error.status === 404) {
+             // Handle the case where no image is found (404 response)
+             this.Image = "assets/img/user.jpg";
+           } else {
+             // Handle other errors
+             console.error(error);
+           }
+         });
      });
+    
    
   }
 
@@ -32,7 +45,14 @@ export class HeaderComponent implements OnInit {
   }
   logout(){
     this.jwt.removeToken();
-   
-
+  } createImageFromBlob(image: Blob) {
+    const reader = new FileReader();
+    reader.addEventListener('load', () => {
+      // Convert the blob to base64 string
+      this.Image = reader.result;
+    }, false);
+    if (image) {
+      reader.readAsDataURL(image);
+    }
   }
 }

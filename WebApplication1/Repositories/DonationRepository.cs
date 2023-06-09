@@ -40,6 +40,20 @@ namespace Coopzakat.Repositories
                 else return "Failed";
             } return "Success";
         }
+        public async Task<string> DeleteProjects(int id)
+        {
+          
+                var entityToDelete = await _context.Projects.FindAsync(id);
+                if (entityToDelete != null)
+                {
+                    _context.Projects.Remove(entityToDelete);
+                    await _context.SaveChangesAsync();
+                return "Success";
+            }
+                else return "Failed";
+            
+            
+        }
 
         public async Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter)
         {
@@ -53,7 +67,7 @@ namespace Coopzakat.Repositories
             .Take(validFilter.PageSize)
         .ToListAsync();
             var pagination = new PaginationResponse(validFilter.PageNumber, validFilter.PageSize,
-               await _context.Donations.CountAsync());
+               await _context.Donations.CountAsync(),0);
 
 
             return new { response, pagination };
@@ -71,12 +85,24 @@ namespace Coopzakat.Repositories
             .OrderByDescending(d => d.dateTransaction)
             .Skip((validFilter.PageNumber ) * validFilter.PageSize)
             .Take(validFilter.PageSize).ToListAsync();
-
+            var totaldono = _context.Donations.Where(donation => donation.Status == Status.Approuved)
+                .Sum(donation => donation.Amount);
+            var totalproject = _context.Projects.Sum(project => project.Balance);
+            var total = totaldono - totalproject;
             var pagination = new PaginationResponse(validFilter.PageNumber, validFilter.PageSize,
-                await _context.Donations.CountAsync());
+                await _context.Donations.CountAsync(),total);
 
 
             return new { response, pagination };
+        }
+        public async Task<object> GetProjects()
+        {
+
+            var response = await _context.Projects.ToListAsync();
+
+           
+
+            return response;
         }
 
         public async Task<String> InsertDonation(DonationPost donation)
@@ -128,7 +154,29 @@ namespace Coopzakat.Repositories
            
            
         }
+        public async Task<String> InsertProjects(ProjectPost projectPost)
+        {
+            Project p = new()
+            {
+Name = projectPost.Name,
+Amount=projectPost.Amount,
+Balance= projectPost.Balance,
+Description=projectPost.Description,
 
+
+            };
+           
+            try
+            {
+                _context.Projects.Add(p);
+                await _context.SaveChangesAsync();
+                return "Success";
+            }
+            catch (Exception e) { return null; }
+
+
+
+        }
         public async Task<IEnumerable<object>> SelectBy(string value)
         {
             string key = "";
@@ -193,6 +241,33 @@ namespace Coopzakat.Repositories
 
             }
             if (s != 0) { return true; } else return false;
+        }
+
+        public async Task<string> UpdateProjects(UpdateProjectModel updateProjectModel)
+        {
+            var totaldono = _context.Donations
+                .Where(donation => donation.Status==Status.Approuved)
+                .Sum(donation => donation.Amount);
+            var totalproject=_context.Projects.Sum(project => project.Balance);
+            var total = totaldono - totalproject;
+            if (updateProjectModel.Balance <= total )
+            {
+                Project p = _context.Projects.FirstOrDefault(p => p.Id == updateProjectModel.Id);
+                p.Balance = updateProjectModel.Balance;
+                _context.Projects.Update(p);
+                int result = await _context.SaveChangesAsync();
+            
+
+            if (result > 0)
+            {
+                return "Success";
+            }
+            else
+            {
+                return "Failed";
+            }
+            }
+            else { return "NotAllowed"; }
         }
     }
 }

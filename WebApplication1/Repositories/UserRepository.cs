@@ -159,7 +159,7 @@ namespace WebApplication1.Repositories
             .Take(validFilter.PageSize).ToListAsync();
 
             var pagination = new PaginationResponse(validFilter.PageNumber, validFilter.PageSize,
-                await _context.Users.CountAsync());
+                await _context.Users.CountAsync(),0);
 
 
             return new { response, pagination };

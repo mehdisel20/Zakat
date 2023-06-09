@@ -9,11 +9,13 @@ import { MatTableModule } from '@angular/material/table';
 
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatGridListModule } from '@angular/material/grid-list';
 
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatCardModule } from "@angular/material/card";
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -76,6 +78,8 @@ import { SigninComponent } from './login/signin/signin.component';
 import { SignupComponent } from './register/signup/signup.component';
 import { DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.component';
 import { UserDetailsComponent } from './dashboard/donations-list/user-details/user-details.component';
+import { ProjectaddPopupComponent } from './projectadd-popup/projectadd-popup.component';
+import { RequestComponent } from './request/request.component';
 
 
 
@@ -132,6 +136,8 @@ import { UserDetailsComponent } from './dashboard/donations-list/user-details/us
     UserListComponent,
     DonationAnonymeComponent,
     UserDetailsComponent,
+    ProjectaddPopupComponent,
+    RequestComponent,
    
     
   ],
@@ -141,6 +147,9 @@ import { UserDetailsComponent } from './dashboard/donations-list/user-details/us
     HttpClientModule,
     FormsModule,
     MatDialogModule,
+    MatCardModule, 
+
+    MatGridListModule,
     BrowserAnimationsModule,
     MatToolbarModule,
     MatIconModule,

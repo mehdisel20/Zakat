@@ -55,7 +55,23 @@
     </div>
   </div>-->
           <!--> NUMBER OF USERS  FOR ADMIN -->
-          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-6">
+
+          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4">
+            <div class="card info-card customers-card">
+
+              <div class="card-body">
+                <h5 class="card-title">Saldo Total <span></span></h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-cash"></i></div>
+                  <div class="ps-3">
+                    <h5>{{soldeCount}} €</h5>
+                    <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4">
             <div class="card info-card customers-card">
 
               <div class="card-body">
@@ -63,14 +79,15 @@
                 <div class="d-flex align-items-center">
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-cash"></i></div>
                   <div class="ps-3">
-                    <h6>{{donationsCount}} Donaciones</h6>
+                    <h5>{{donationsCount}} Donaciones</h5>
                     <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-6">
+
+          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4">
             <div class="card info-card customers-card">
 
               <div class="card-body">
@@ -78,13 +95,57 @@
                 <div class="d-flex align-items-center">
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-person"></i></div>
                   <div class="ps-3">
-                    <h6>{{userCount}} usuarios</h6>
+                    <h5>{{userCount}} Usuarios</h5>
                     <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          <!-- component.html -->
+          <div style="margin-top:30px;margin-bottom:20px;">
+            <mat-grid-list [cols]="breakpoint" rowHeight="1:1" gutterSize="1px"  (window:resize)="onResize($event)">
+              <mat-grid-tile *ngFor="let project of projects" >
+                <mat-card class="project-card" >
+                  <mat-card-header>
+                    <mat-card-title>{{ project.name }}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p>{{ project.description }}</p>
+                  </mat-card-content>
+                  <mat-card-footer>
+                    <div class="card-footer-content">
+                      <div class="balance-info">Balance: {{ project.balance }}</div>
+                      <div class="goal-info">Goal: {{ project.amount }}</div>
+                    </div>
+                    <div class="button-container">
+                      <button mat-icon-button color="warn" (click)="deleteProjects(project.id)" class="delete-button">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                      <button mat-icon-button color="primary" class="add-funds-button" (click)="showUpdate(project.id)">
+                        <mat-icon>add_circle</mat-icon>
+                      </button>
+                    </div>
+                    <div *ngIf="showAmountField==project.id" class="amount-field">
+
+                      <button mat-raised-button color="primary" (click)="updateProject(project.id)">Save</button>
+                    </div>
+                  </mat-card-footer>
+                  <mat-form-field *ngIf="showAmountField==project.id" >
+                    <mat-label>Update Amount</mat-label>
+                    <input matInput type="number" [(ngModel)]="uproject.balance">
+                  </mat-form-field>
+
+                </mat-card>
+
+              </mat-grid-tile>
+            </mat-grid-list>
+            <div class="add-button-container">
+              <button (click)="openPopup()" mat-raised-button color="primary" class="add-button">Add</button>
+            </div>
+          </div>
+
+
           <!--->  <div class="col-xxl-4 col-xl-6"> <button>ADD DONATION</button></div> -->
           <div class="col-12">
             <div class="card recent-sales overflow-auto">
@@ -117,14 +178,16 @@
 
                   </tbody>
                 </table>
-
               </div>
+
             </div>
           </div>
+          <div id="AlineChart"></div>
 
         </div>
         </div>
     </div>
 
   </section>
+
 </main>

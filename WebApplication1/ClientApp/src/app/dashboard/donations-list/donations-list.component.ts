@@ -36,7 +36,7 @@ const COLUMNS_SCHEMA = [
   {
     key: 'objectsocio',
     type: 'objectsocio',
-    label: 'Número social',
+    label: 'Número de socio CoopHalal',
   },
   {
     key: 'senderAccount',
@@ -271,6 +271,7 @@ export class DonationsListComponent {
       arrayOfIDs.push(object.id);
     });
     this.update.ids = arrayOfIDs;
+    console.log(this.update);
 
     this.transactionservice.validatedonations(this.update).subscribe(
       (res) => {

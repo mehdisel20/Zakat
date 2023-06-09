@@ -14,9 +14,9 @@ namespace Coopzakat.Data
         public String SenderBankAccountString { get; set; }
         public String ReceiverBankAccountString { get; set; }
 
-        public virtual BankAccount SenderBankAccount { get; set; }
-        public virtual BankAccount ReceiverBankAccount { get; set; }
-        public virtual Donation Donation { get; set; }
+       // public virtual BankAccount SenderBankAccount { get; set; }
+       // public virtual BankAccount ReceiverBankAccount { get; set; }
+       // public virtual Donation Donation { get; set; }
 
 
         [Column(TypeName = "nvarchar(50)")]

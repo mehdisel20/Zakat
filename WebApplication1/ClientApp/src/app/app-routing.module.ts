@@ -39,6 +39,7 @@ import { DonationComponent } from './donation/donation.component';
 import { GlobalComponent } from './dashboard/global/global.component';
 import { UserListComponent } from './dashboard/user-list/user-list.component';
 import {DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.component'
+import { RequestComponent } from './request/request.component';
 
 
 const routes: Routes = [
@@ -54,6 +55,7 @@ const routes: Routes = [
   
   
   { path: 'donation', component: DonationAnonymeComponent },
+  { path: 'request', component: RequestComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'alerts', component: AlertsComponent },

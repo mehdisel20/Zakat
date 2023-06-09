@@ -89,11 +89,29 @@ namespace Coopzakat.Services
         public async Task<Response> ChangeInfo(UserInfoModel model)
         {
             User user = (User)await _userRepository.SelectById(model.Uid);
-            if (model.Name is not null) user.Name = model.Name;
+            if (model.Name is not null) user.Name = model.Name; 
+            if (model.Email is not null) user.Email = model.Email; user.UserName = model.Email;
 
-           if(model.SocialNumber is not null) user.SocialNumber = model.SocialNumber;
+            if (model.SocialNumber is not null) user.SocialNumber = model.SocialNumber;
            if(model.Phone is not null) user.PhoneNumber = model.Phone;
 
+            var result = await _userRepository.UpdateUser(user);
+
+            if (!result.Succeeded)
+            {
+                throw new Exception("Se produjo un error al actualizar al usuario, intente nuevamente más tarde");
+            }
+
+            return new Response
+            {
+                Status = "Success",
+                Message = "La información del usuario se ha cambiado con éxito"
+            };
+        }
+        public async Task<Response> DeleteImage(string userId)
+        {
+            User user = (User)await _userRepository.SelectById(userId);
+            user.ImagePath = null;
             var result = await _userRepository.UpdateUser(user);
 
             if (!result.Succeeded)

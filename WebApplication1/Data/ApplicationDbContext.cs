@@ -12,6 +12,8 @@ namespace WebApplication1.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Transaction> Transactions { get; set; }
         public DbSet<Donation> Donations { get; set; }
+        public DbSet<Project> Projects { get; set; }
+
         public DbSet<BankAccount> BankAccounts { get; set; }
         public DbSet<UserInfo> UserInfos { get; set; }
 
@@ -21,16 +23,7 @@ namespace WebApplication1.Data
         }
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            builder.Entity<Transaction>()
-               .HasOne(d => d.SenderBankAccount)
-               .WithMany(ds => ds.TransactionsSent)
-               .HasForeignKey(ds => ds.SenderBankAccountId);
-
-            builder.Entity<Transaction>()
-                .HasOne(s => s.ReceiverBankAccount)
-                .WithMany(ds => ds.TransactionsReceived)
-                .HasForeignKey(ds => ds.ReceiverBankAccountId);
-
+           
 
             builder.Entity<User>()
                   .HasMany(pt => pt.Donations)

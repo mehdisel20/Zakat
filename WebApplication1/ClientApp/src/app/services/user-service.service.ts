@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment.prod';
 import { EmailUpdateModel } from '../models/email-update-model';
 import { PasswordUpdateModel } from '../models/password-update-model';
+import { RequestModel } from '../models/Request-model';
 import { UserInfoModel } from '../models/user-info-model';
 import { Userpost } from '../models/user-post';
 
@@ -44,12 +45,23 @@ export class UserService {
     return this.http.get<number>(this.baseUrl + `user/progress/list`);
   }
 
-  
+  getUserImg(filename: string): Observable<Blob> {
+    return this.http.get(this.baseUrl + 'user/getimg?userId=' + filename, { responseType: 'blob' });
+  }
 
-  
+  uploadImage(userId: string, file: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('userId', userId);
+
+    // Make the HTTP POST request to upload the image
+    return this.http.post(this.baseUrl + `user/addimg`, formData);
+  }
 
   validateUsers(u: Userpost): Observable<Response> {
     return this.http.post<Response>(this.baseUrl + `user/validate`, u);
+  } sendRequest(request: RequestModel): Observable<Response> {
+    return this.http.post<Response>(this.baseUrl + `user/sendrequest`, request);
   }
 
   rejectUsers(u: Userpost): Observable<Response> {

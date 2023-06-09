@@ -31,7 +31,7 @@ const COLUMNS_SCHEMA = [
   {
     key: 'idFiscalNiDi',
     type: 'number',
-    label: 'Número social',
+    label: 'Número de socio CoopHalal',
   },
   {
     key: 'status',

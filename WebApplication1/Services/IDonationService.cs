@@ -10,12 +10,19 @@ namespace Coopzakat.Services
     {
         Task<Response> UpdateDonation(DonationModel donation);
         Task<Response> AddDonation(DonationPost donation);
-        Task<Response> DeleteDonation(int[] id, string token);
+        Task<Response> DeleteDonation(int[] id);
         Task<IEnumerable<object>> FindBy(string value);
-        Task<Response> ValidateDonations(int[] id, string token);
-        Task<Response> RejectDonations(int[] id, string token);
+        Task<Response> ValidateDonations(int[] id);
+        Task<Response> UpdateProjects(UpdateProjectModel updateProjectModel);
+        Task<Response> RejectDonations(int[] id);
         Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter);
         Task<object> GetAllDonations(PaginationFilter filter);
+        Task<object> GetProjects();
+        Task<Response> AddProjects(ProjectPost projectPost);
+        Task<Response> DeleteProjects(int projectid);
+
+
+
 
     }
 }

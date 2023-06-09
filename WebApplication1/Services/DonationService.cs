@@ -53,8 +53,17 @@ namespace Coopzakat.Services
             }
             else { return new Response() { Message = "Donation Insert Failed", Status = "Failed" }; }
         }
+        public async Task<Response> AddProjects(ProjectPost projectPost)
+        {
+            var u = await _donationRepository.InsertProjects(projectPost);
+            if (u != null)
+            {
+                return new Response() { Message = u, Status = "Success" };
+            }
+            else { return new Response() { Message = "Project Insert Failed", Status = "Failed" }; }
+        }
 
-        public async Task<Response> DeleteDonation(int[] id, string token)
+        public async Task<Response> DeleteDonation(int[] id)
         {
             var u = await _donationRepository.DeleteDonation(id);
             if (u == "Success")
@@ -62,6 +71,15 @@ namespace Coopzakat.Services
                 return new Response() { Message = "Donation Deleted Succesfully", Status = "Success" };
             }
             else { return new Response() { Message = "Donation Delete Failed", Status = "Failed" }; }
+        }
+        public async Task<Response> DeleteProjects(int id)
+        {
+            var u = await _donationRepository.DeleteProjects(id);
+            if (u == "Success")
+            {
+                return new Response() { Message = "Project Deleted Succesfully", Status = "Success" };
+            }
+            else { return new Response() { Message = "Project Delete Failed", Status = "Failed" }; }
         }
 
         public async Task<Response> UpdateDonation(DonationModel donation)
@@ -83,8 +101,14 @@ namespace Coopzakat.Services
 
             return donations;
         }
+        public async Task<object> GetProjects()
+        {
+            var donations = await _donationRepository.GetProjects();
 
-        public async Task<Response> ValidateDonations(int[] id, string token)
+            return donations;
+        }
+
+        public async Task<Response> ValidateDonations(int[] id)
         {
 
             var b = await _donationRepository.ValidateDonations(id);
@@ -94,7 +118,7 @@ namespace Coopzakat.Services
                 return new Response() { Message = "Donation Status Update Failed", Status = "Failed" };
             }
         }
-        public async Task<Response> RejectDonations(int[] id, string token)
+        public async Task<Response> RejectDonations(int[] id)
         {
 
             var b = await _donationRepository.RejectDonations(id);
@@ -105,6 +129,15 @@ namespace Coopzakat.Services
             }
         }
 
-
+        public async Task<Response> UpdateProjects(UpdateProjectModel updateProjectModel)
+        {
+            var result = await  _donationRepository.UpdateProjects(updateProjectModel);
+            if (result == "Success") { return new Response() { Message = "Project Updated ", Status = "Success" }; }
+            else if (result == "Failed")
+            {
+                return new Response() { Message = "Project Update Failed", Status = "Failed" };
+            }
+            else return new Response() { Message = "Debe ingresar una cantidad inferior o igual al pago total", Status = "Failed" };
+        }
     }
 }

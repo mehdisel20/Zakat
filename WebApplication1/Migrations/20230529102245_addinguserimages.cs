@@ -4,23 +4,22 @@
 
 namespace Coopzakat.Migrations
 {
-    public partial class addprojectinfo : Migration
+    public partial class addinguserimages : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
-                name: "ProjectInfo",
-                table: "Donations",
-                type: "longtext",
-                nullable: true)
-                .Annotation("MySql:CharSet", "utf8mb4");
+                name: "ImagePath",
+                table: "AspNetUsers",
+                type: "nvarchar(max)",
+                nullable: true);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "ProjectInfo",
-                table: "Donations");
+                name: "ImagePath",
+                table: "AspNetUsers");
         }
     }
 }

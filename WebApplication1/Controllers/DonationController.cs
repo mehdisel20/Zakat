@@ -37,7 +37,20 @@ namespace Coopzakat.Controllers
         public async Task<ActionResult<Response>> DeleteDonation([FromBody] UpdateDonationModel update)
         {
 
-            var u = await _donationService.DeleteDonation(update.ids, update.token);
+            var u = await _donationService.DeleteDonation(update.ids);
+            if (u.Status == "Success")
+            {
+                return Ok(u);
+            }
+            else { return BadRequest(u); }
+
+        }
+        [HttpPost]
+        [Route("updateprojects")]
+        public async Task<ActionResult<Response>> UpdateProjects(UpdateProjectModel updateProjectModel)
+        {
+
+            var u = await _donationService.UpdateProjects(updateProjectModel);
             if (u.Status == "Success")
             {
                 return Ok(u);
@@ -51,7 +64,7 @@ namespace Coopzakat.Controllers
         public async Task<ActionResult<Response>> ValidateDonations([FromBody] UpdateDonationModel update)
         {
 
-            var u = await _donationService.ValidateDonations(update.ids, update.token);
+            var u = await _donationService.ValidateDonations(update.ids);
             if (u.Status == "Success")
             {
                 return Ok(u);
@@ -65,7 +78,7 @@ namespace Coopzakat.Controllers
         public async Task<ActionResult<Response>> RejectDonations([FromBody] UpdateDonationModel update)
         {
 
-            var u = await _donationService.RejectDonations(update.ids, update.token);
+            var u = await _donationService.RejectDonations(update.ids);
             if (u.Status == "Success")
             {
                 return Ok(u);
@@ -95,6 +108,40 @@ namespace Coopzakat.Controllers
 
             var u = await _donationService.GetDonationsByUserId(filter);
             return Ok(u);
+
+        }
+        [HttpGet]
+        [Route("projects")]
+        [Authorize(Roles = UserRoles.Admin)]
+        public async Task<ActionResult<object>> GetProjects()
+        {
+
+            var u = await _donationService.GetProjects();
+            return Ok(u);
+
+        }
+        [HttpPost]
+        [Route("addprojects")]
+        [Authorize(Roles = UserRoles.Admin)]
+        public async Task<ActionResult<object>> AddProjects(ProjectPost project)
+        {
+
+            var u = await _donationService.AddProjects(project);
+            return Ok(u);
+
+        }
+        [HttpPost]
+        [Route("deleteprojects")]
+        [Authorize(Roles = UserRoles.Admin)]
+        public async Task<ActionResult<object>> DeleteProjects(int id)
+        {
+
+            var u = await _donationService.DeleteProjects(id);
+            if (u.Status == "Success")
+            {
+                return Ok(u);
+            }
+            else { return BadRequest(u); }
 
         }
 

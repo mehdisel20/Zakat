@@ -11,6 +11,8 @@ namespace Coopzakat.Services
         // Task<Response> GetCurrentUser(User user);
         Task<Response> Reject(UserPostModel userPostModel);
         Task<Response> Delete(UserPostModel userPostModel);
+        Task<Response> DeleteImage(string userId);
+
         Task<Response> ChangeInfo(UserInfoModel model);
         Task<Response> ChangeEmail(EmailUpdateModel model);
         Task<IEnumerable<User>> FindBy(string value);

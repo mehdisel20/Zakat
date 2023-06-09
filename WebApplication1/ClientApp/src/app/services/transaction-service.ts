@@ -4,8 +4,10 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment.prod';
 import { DonationPostModel } from '../models/DonationPost-model';
+import { ProjectPostModel } from '../models/ProjectPost-model';
 import { TransactionPostModel } from '../models/TransactionPost-model';
 import { UpdateDonation } from '../models/UpdateDonation';
+import { UpdateProjectModel } from '../models/updateproject-model';
 
 
 
@@ -31,15 +33,30 @@ export class TransactionService {
 
     return this.http.post(this.baseUrl + 'Donation/add-transaction', donation);
 
+  } updateProject(project: UpdateProjectModel) {
+
+    return this.http.post(this.baseUrl + 'Donation/updateprojects', project);
+
+  } 
+  postProjects(project: ProjectPostModel) {
+
+    return this.http.post(this.baseUrl + 'Donation/addprojects', project);
+
   }
   getAllDonations(pagenumber: number, pagesize: number) {
 
     return this.http.get<any[]>(this.baseUrl + 'Donation/get-transactions?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
 
   }
+  getAllProjects() {
+
+    return this.http.get<any[]>(this.baseUrl + 'Donation/projects');
+
+  }
   validatedonations(u: UpdateDonation) {
     return this.http.post(this.baseUrl + 'Donation/validate', u);
   }
+  
   userdonations(pagenumber: number, pagesize: number) {
     return this.http.get(this.baseUrl + 'Donation/userdonations?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
   }
@@ -48,6 +65,9 @@ export class TransactionService {
   }
   deletedonations(u: UpdateDonation) {
     return this.http.post(this.baseUrl + 'Donation/delete', u);
+  }
+  deleteprojects(id:number) {
+    return this.http.post(this.baseUrl + 'Donation/deleteprojects?id='+id,"");
   }
 
 

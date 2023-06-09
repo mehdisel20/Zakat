@@ -20,7 +20,7 @@ namespace WebApplication1.Data
         [Column(TypeName = "nvarchar(50)")]
         [DefaultValue(Status.Progress)]
         public Status Status { get; set; }
-
+        public  string ImagePath { get; set; }
         public virtual ICollection<Donation> Donations { get; set; }
         public String? FirstName { get; set; }
         public String? LastName { get; set; }

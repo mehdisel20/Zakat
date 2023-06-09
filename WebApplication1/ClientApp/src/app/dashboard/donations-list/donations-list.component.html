@@ -30,7 +30,7 @@
               </mat-checkbox>
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
-              <button *ngIf="user.isAdmin && element.isSelected " mat-button (click)="validateRow(element.id)">
+              <button *ngIf="user.isAdmin  " mat-button (click)="validateRow(element.id)">
                 Validar
               </button>
               <button *ngIf="user.isAdmin && element.isSelected" mat-button
