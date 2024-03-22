@@ -23,16 +23,19 @@
 }
 
 body {
-  height: 160vh;
+  /*height: 160vh;
+   background-image: url("./assets/img/Back_ground_zakat2.jpg") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;*/
 }
 
 app-root {
-  /* min-height: 100vh; */
+  /* min-height: 100vh;*/
   height: 160vh;
 }
 
 app-login {
-  height: max-content;
+ height: max-content;
 }
 
 /* reset */

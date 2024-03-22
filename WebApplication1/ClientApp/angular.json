@@ -32,7 +32,7 @@
           },
           "configurations": {
             "production": {
-              "optimization": { //<= add this 
+              "optimization": { 
                 "scripts": true,
                 "styles": {
                   "minify": true,

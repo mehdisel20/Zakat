@@ -43,13 +43,10 @@ namespace WebApplication1.Controllers
                 if (user.IsAdmin==false && user?.Status == Status.Progress) { return NotFound("El usuario aún no ha sido aprobado"); }
 
                 var userRoles = await _userManager.GetRolesAsync(user);
-
                 var authClaims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, user.UserName),
                     new Claim(ClaimTypes.NameIdentifier, user.Id),
-
-
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 };
 

@@ -8,6 +8,7 @@ namespace Coopzakat.Data
     {
         public int Id { get; set; }
         public double Amount { get; set; }
+
         
         public int? SenderBankAccountId { get; set; }
         public int? ReceiverBankAccountId { get; set; }

@@ -108,8 +108,6 @@ export class DonationsListComponent {
 
   loadData() {
     this.isLoading = true;
-
-
     this.transactionservice.getAllDonations(this.currentPage, this.pageSize).subscribe(
       (data: any) => {
         this.donations = data.response;
@@ -119,9 +117,9 @@ export class DonationsListComponent {
           this.paginator.pageIndex = this.currentPage;
           this.paginator.length = data.pagination.totalRecords;
         });
-
       });
 
+    
     this.isLoading = false;
 
   }
@@ -159,8 +157,6 @@ export class DonationsListComponent {
     if (filterValue == "") { this.loadData(); } else {
       console.log(filterValue);
       this.isLoading = true;
-
-
       this.transactionservice.searchTransaction(filterValue).subscribe(
         (data: any) => {
           this.dataSource.data = data;
@@ -187,7 +183,7 @@ export class DonationsListComponent {
     };
     this.dataSource.data = [newRow, ...this.dataSource.data];
   }
-  deleteRow(id: number) {
+  /*deleteRow(id: number) {
     let arrayOfIDs: number[] = [];
 
     arrayOfIDs.push(id);
@@ -200,8 +196,7 @@ export class DonationsListComponent {
           text: res['message'],
           icon: 'success',
         });
-      },
-
+      }
 
       (err) => {
         Swal.fire({
@@ -212,7 +207,32 @@ export class DonationsListComponent {
       }
     );
 
-  }
+  }*/
+
+  deleteRow(id: number) {
+    // Appeler la méthode deletedonation du service transactionservice avec l'identifiant de la donation à supprimer
+    console.log(id);
+    this.transactionservice.deletedonation(id).subscribe(
+        (res: any) => {
+            // this.loadData(); // Recharger les données après la suppression
+            // Swal.fire({
+            //     title: 'OK!!!',
+            //     text: res.message,
+            //     icon: 'success',
+            // });
+            console.log(res);
+        },
+        (err) => {
+          console.log(err)
+            Swal.fire({
+                title: 'Hay un problema!!!',
+                text: err.message,
+                icon: 'error',
+            });
+        }
+    );
+ }
+
   validateRow(id: number) {
     let arrayOfIDs: number[] = [];
 
@@ -324,7 +344,7 @@ export class DonationsListComponent {
     });
     console.log(this.dataSource.data.filter((u) => u.id == id));
   }
-  }
+}
 
 
 

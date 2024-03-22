@@ -132,7 +132,7 @@
                     </div>
                   </mat-card-footer>
                   <mat-form-field *ngIf="showAmountField==project.id" >
-                    <mat-label>Update Amount</mat-label>
+                    <mat-label>Update Balance</mat-label>
                     <input matInput type="number" [(ngModel)]="uproject.balance">
                   </mat-form-field>
 
@@ -155,7 +155,6 @@
                 <table class="table table-borderless datatable">
                   <thead>
                     <tr>
-
                       <th scope="col">Usuario</th>
                       <th scope="col">Fecha</th>
                       <th scope="col">Motivo</th>
@@ -169,11 +168,8 @@
                       <td>{{dono.user?.name}}</td>
                       <td>{{dono.dateTransaction| date:'yyyy-MM-dd' }}</td>
                       <td>{{dono.donationInfo}}</td>
-
                       <td>$ {{dono.amount}}</td>
-
                       <td><span [ngClass]="{'badge bg-warning': dono.status === 0, 'badge bg-success': dono.status === 1}">{{handleEnum(dono.status)}}</span></td>
-
                     </tr>
 
                   </tbody>

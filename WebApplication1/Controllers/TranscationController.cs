@@ -7,8 +7,6 @@ namespace Coopzakat.Controllers
     public class TranscationController : ControllerBase
     {
         [HttpGet]
-       
-       
         public string Get()
         {
             return "Hello, World!";

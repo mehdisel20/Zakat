@@ -13,7 +13,10 @@ namespace Coopzakat.Services
     public class DonationService : IDonationService
     {
         IDonationRepository _donationRepository { get; set; }
-        public DonationService(IDonationRepository donationRepository) { _donationRepository = donationRepository; }
+        //IArchiveDonationsRepository _archiveDonationsRepository { get; set; }
+        public DonationService(IDonationRepository donationRepository )
+        { _donationRepository = donationRepository;
+        }
         public async Task makeRequestAsync(int[] id, string token, string endpoint)
         {
             HttpClient httpClient = new HttpClient();
@@ -63,21 +66,98 @@ namespace Coopzakat.Services
             else { return new Response() { Message = "Project Insert Failed", Status = "Failed" }; }
         }
 
-        public async Task<Response> DeleteDonation(int[] id)
+        /* public async Task<Response> DeleteDonation(int[] id)
+         {
+             var u = await _donationRepository.DeleteDonation(id);
+             if (u == "Success")
+             {
+                 foreach (var donationId in id)
+                 {
+                     // Ajouter la donation à la table d'archives
+                     await _archiveDonationsRepository.AddArchiveDonation(donationId);
+                 }
+                 return new Response() { Message = "Donation Deleted Successfully", Status = "Success" };
+             }
+             else { return new Response() { Message = "Donation Delete Failed", Status = "Failed" }; }
+         }*/
+
+
+        /*public async Task<Response> DeleteDonation(int[] ids)
         {
-            var u = await _donationRepository.DeleteDonation(id);
-            if (u == "Success")
+            foreach (var donationId in ids)
             {
-                return new Response() { Message = "Donation Deleted Succesfully", Status = "Success" };
+                var donationToDelete = await _donationRepository.GetDonationById(donationId);
+                if (donationToDelete != null)
+                {
+                    // Archiver la donation avant de la supprimer
+                    //await _archiveDonationsRepository.AddArchiveDonation(donationToDelete);
+
+                    // Supprimer la donation de la table principale
+                    await _donationRepository.DeleteDonation(ids);
+                }
+                else
+                {
+                    return new Response() { Message = "Donation not found", Status = "Failed" };
+                }
             }
-            else { return new Response() { Message = "Donation Delete Failed", Status = "Failed" }; }
+
+            return new Response() { Message = "Donation(s) deleted and archived successfully", Status = "Success" };
         }
+        */
+
+        /*public async Task<Response> DeleteDonation(int id)
+        {
+            var response = await _donationRepository.DeleteDonation(id);
+            if (response == "Success")
+            {
+                return new Response { Status = "Success", Message = "Donation deleted successfully" };
+            }
+            else
+            {
+                return new Response { Status = "Failed", Message = "Failed to delete donation" };
+            }
+        }*/
+        /* public async Task<Response> ArchiveDonation(int donationId)
+         {
+             var result = await _donationRepository.ArchiveDonation(donationId);
+
+             if (result == "Success")
+             {
+                 return new Response() { Message = "Donation Archived Successfully", Status = "Success" };
+             }
+             else
+             {
+                 return new Response() { Message = "Failed to Archive Donation", Status = "Failed" };
+             }
+         }
+        */
+
+        public async Task<Response> DeleteAndArchiveDonation(int donationId)
+        {
+            var result =  await _donationRepository.DeleteAndArchiveDonation(donationId);
+            if (result.Equals("Success"))
+            {
+                return new Response() { Message = "Success", Status = "Success" };
+            }
+            else
+            {
+                return new Response() { Message = "Failed to Archive Donation", Status = "Failed" };
+            }
+        }
+
+
+        public async Task<object> GetAllArchivedDonations()
+        {
+            return await _donationRepository.GetAllArchivedDonations();
+        }
+
+
         public async Task<Response> DeleteProjects(int id)
         {
             var u = await _donationRepository.DeleteProjects(id);
             if (u == "Success")
             {
-                return new Response() { Message = "Project Deleted Succesfully", Status = "Success" };
+                return new Response() { Message = "Project Deleted Successfully", Status = "Success" };
             }
             else { return new Response() { Message = "Project Delete Failed", Status = "Failed" }; }
         }
@@ -85,7 +165,7 @@ namespace Coopzakat.Services
         public async Task<Response> UpdateDonation(DonationModel donation)
         {
             //  if(u== "Success") {
-            return new Response() { Message = "Donation Updated Succesfully", Status = "Success" };
+            return new Response() { Message = "Donation Updated Successfully", Status = "Success" };
             //  }else { return new Response() { Message = "Donation Update Failed", Status = "Failed" }; }
         }
 

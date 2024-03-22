@@ -29,9 +29,6 @@ namespace Coopzakat.Controllers
         private readonly IMailService _mailService;
 
 
-
-
-
         public UserController(IMailService mailService,
            UserManager<IdentityUser> userManager, ApplicationDbContext d, IUserService userService
             )
@@ -87,10 +84,8 @@ namespace Coopzakat.Controllers
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> GetAllDonations([FromQuery] PaginationFilter filter)
         {
-
             var u = await _userService.GetAllUsers(filter);
             return Ok(u);
-
         }
         [HttpPost]
         [Route("update-user")]
@@ -159,8 +154,6 @@ namespace Coopzakat.Controllers
         public async Task<IActionResult> GetImage(string userId)
         {
             var user = await _d.Users.FirstOrDefaultAsync(u => u.Id == userId);
-
-           
             var path = user?.ImagePath;
 
             if (path != null)
@@ -181,7 +174,6 @@ namespace Coopzakat.Controllers
         {
             try
             {
-               
                 Response response = await _userService.Validate(userPostModel);
                 return Ok(response);
             }

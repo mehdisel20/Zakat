@@ -551,17 +551,17 @@ h1, h2, h3, h4, h5, h6 {
 	background-color: #aab7cf;
   }
   
-  @media (min-width: 1200px) {
+  @media (min-width: 800px) {
 	#main, #footer {
 	  margin-left: 300px;
 	}
   }
-  @media (max-width: 1199px) {
+  @media (max-width: 799px) {
 	.toggle-sidebar .sidebar {
 	  left: 0;
 	}
   }
-  @media (min-width: 1200px) {
+  @media (min-width: 800px) {
 	.toggle-sidebar #main, .toggle-sidebar #footer {
 	  margin-left: 0;
 	}

@@ -10,7 +10,13 @@ namespace Coopzakat.Services
     {
         Task<Response> UpdateDonation(DonationModel donation);
         Task<Response> AddDonation(DonationPost donation);
-        Task<Response> DeleteDonation(int[] id);
+        // Task<Response> DeleteDonation(int id);
+
+        //Task<Response> ArchiveDonation(int  donationId);
+
+        Task<Response> DeleteAndArchiveDonation(int donationId);
+        Task<object> GetAllArchivedDonations();
+
         Task<IEnumerable<object>> FindBy(string value);
         Task<Response> ValidateDonations(int[] id);
         Task<Response> UpdateProjects(UpdateProjectModel updateProjectModel);
