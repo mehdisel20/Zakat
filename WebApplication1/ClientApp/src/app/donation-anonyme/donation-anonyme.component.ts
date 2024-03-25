@@ -12,7 +12,9 @@ import { TransactionService } from '../services/transaction-service';
 })
 
 export class DonationAnonymeComponent implements OnInit {
-    countries: Countries[] = [
+  idFiscalFilled: boolean = false;
+  cifFilled: boolean = false;
+  countries: Countries[] = [
   { code: "AF", code3: "AFG", name: "Afghanistan", number: "004" },
   { code: "AL", code3: "ALB", name: "Albania", number: "008" },
   { code: "DZ", code3: "DZA", name: "Algeria", number: "012" },
@@ -263,14 +265,23 @@ export class DonationAnonymeComponent implements OnInit {
   { code: "ZW", code3: "ZWE", name: "Zimbabwe", number: "716" },
   { code: "AX", code3: "ALA", name: "Åland Islands", number: "248" }
 ];
+
+ 
   donation: DonationPostModel;
   @ViewChild('donationForm') donationForm!: NgForm ;
-
   constructor(private transactionservice: TransactionService, private jwt: JwtService) {
     this.donation = new DonationPostModel();
 
     this.donation.transaction.dateTransaction = new Date();
     this.donation.SocialNumber = "";
+  }
+
+  onIdFiscalChange() {
+    this.idFiscalFilled = !!this.donation.IdFiscalNiDi;
+  }
+
+  onCifChange() {
+    this.cifFilled = !!this.donation.IdFiscal;
   }
   submitDonation() {
     

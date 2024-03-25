@@ -13,7 +13,7 @@ namespace WebApplication1.Controllers
 {
     [Route("[controller]")]
     [ApiController]
-    public class AuthenticateController : ControllerBase
+    public class AuthenticateController : ControllerBase    
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IAuthentificationService _authservice;

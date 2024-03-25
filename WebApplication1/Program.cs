@@ -19,8 +19,8 @@ ConfigurationManager configuration = builder.Configuration;
 // Add services to the container.
 
 // For Entity Framework
-//builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseMySql(configuration.GetConnectionString("connMSSQL"), ServerVersion.AutoDetect(configuration.GetConnectionString("connMSSQL"))));
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseMySql(configuration.GetConnectionString("connMSSQL"), ServerVersion.AutoDetect(configuration.GetConnectionString("connMSSQL"))));
+//builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
 // For Identity
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()

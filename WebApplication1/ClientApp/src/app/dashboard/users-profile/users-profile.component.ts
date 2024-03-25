@@ -16,6 +16,7 @@ export class UsersProfileComponent implements OnInit {
   userdetails: any;
   selectedFile!: File ;
   profileImage!: string | ArrayBuffer | null;
+  idCurrentUser : string="";
 
   imageData: any;
 
@@ -45,8 +46,22 @@ export class UsersProfileComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    
-    
+    // Récupérer l'ID de l'utilisateur actuel lors du chargement du composant
+    this.userservice.getCurrentUser().subscribe(
+      (data: any) => {
+        // Vérifier si l'ID de l'utilisateur est disponible
+        if (data && data.id) {
+          // Assigner l'ID de l'utilisateur à une propriété du composant
+          this.idCurrentUser = data.id;
+          console.log("Current user ID:", this.idCurrentUser);
+        } else {
+          console.error("User ID not found.");
+        }
+      },
+      (error) => {
+        console.error("Error fetching current user ID:", error);
+      }
+    );
   } 
   createImageFromBlob(image: Blob) {
     const reader = new FileReader();
@@ -70,7 +85,7 @@ export class UsersProfileComponent implements OnInit {
   }
 
   uploadImage() {
-    this.userservice.uploadImage("6681e700-62c9-49af-81c9-c72987e416f6", this.selectedFile).subscribe(
+    this.userservice.uploadImage(this.idCurrentUser, this.selectedFile).subscribe(
       () => {
         console.log('Image uploaded successfully.');
         // Handle success case
@@ -81,11 +96,44 @@ export class UsersProfileComponent implements OnInit {
       }
     );
   }
+  
+
 
   removeImage() {
    
-    this.profileImage = null;
+    this.userservice.deleteImage(this.idCurrentUser).subscribe(
+      () => {
+        console.log('Image deleted successfully.');
+        // Gérer le cas de succès, par exemple, actualiser l'affichage de l'image
+        this.imageData = null; // Réinitialiser les données de l'image dans le composant
+      },
+      (error) => {
+        console.error('Error deleting image:', error);
+        // Gérer le cas d'erreur
+      }
+    );
+
+    //this.profileImage = null;
   }
+
+  /*deleteImage() {
+    const userId = this.jwt.getConnectedUserIdcoop();
+    if (!userId) {
+      console.error('User ID not found.');
+      return;
+    }
+    this.userservice.deleteUserImage(userId).subscribe(
+      () => {
+        console.log('Image deleted successfully.');
+        // Gérer le cas de suppression réussie
+      },
+      (error) => {
+        console.error('Error deleting image:', error);
+        // Gérer le cas d'erreur
+      }
+    );
+  }*/
+  
 
   onSubmit() {
     console.log(this.userinfo);
