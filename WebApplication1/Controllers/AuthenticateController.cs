@@ -40,7 +40,15 @@ namespace WebApplication1.Controllers
             User user = (User)await _userManager.FindByNameAsync(model.Username);
             if (user != null && await _userManager.CheckPasswordAsync(user, model.Password))
             {
-                if (user.IsAdmin==false && user?.Status == Status.Progress) { return NotFound("El usuario aún no ha sido aprobado"); }
+                if (user.IsAdmin==false && user?.Status == Status.Progress)
+                {
+                    return NotFound("El usuario aún no ha sido aprobado");
+                }
+                else if (user.IsAdmin == false && (user?.Status == Status.Canceled || user?.Status == Status.Rejected))
+                {
+                    return NotFound("has sido eliminado");
+                }
+
 
                 var userRoles = await _userManager.GetRolesAsync(user);
                 var authClaims = new List<Claim>

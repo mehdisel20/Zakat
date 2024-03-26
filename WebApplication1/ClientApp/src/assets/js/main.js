@@ -534,7 +534,7 @@ var verticalBarChart = echarts.init(document.querySelector("#verticalBarChart"))
   var lineChart = new ApexCharts(document.querySelector("#AlineChart"), {
     series: [{
       name: "Donaciones",
-      data: [10, 41, 35, 51, 49, 62, 69, 91, 148]
+      data: [10, 41, 35, 51, 49, 62, 69, 91, 148 , 40,10,35]
     }],
     chart: {
       height: 350,
@@ -556,7 +556,7 @@ var verticalBarChart = echarts.init(document.querySelector("#verticalBarChart"))
       },
     },
     xaxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep' , 'Oct' , 'Nov' , 'Dec'],
     }
   }).render();
 

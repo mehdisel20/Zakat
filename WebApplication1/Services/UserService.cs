@@ -17,10 +17,11 @@ namespace Coopzakat.Services
     {
         private readonly IBankAccountRepository _bankRepository;
         private readonly IUserRepository _userRepository;
+        private readonly IMailService _mailService;
 
-        public UserService(IBankAccountRepository bankAccount, IUserRepository userRepository) {
+        public UserService(IBankAccountRepository bankAccount, IUserRepository userRepository, IMailService mailService) {
 
-            _bankRepository = bankAccount; _userRepository = userRepository;
+            _bankRepository = bankAccount; _userRepository = userRepository; _mailService = mailService;
             }
         public async Task makeRequestAsync(List<string> strings, string token, string endpoint)
         {
@@ -160,6 +161,8 @@ namespace Coopzakat.Services
             foreach (string id in userPostModel.Users)
             {
                 User user = (User)await _userRepository.SelectById(id);
+
+ 
                 if (await _bankRepository.HasActivated(id))
                 {
                     throw new Exception(
@@ -176,18 +179,18 @@ namespace Coopzakat.Services
                 var result = await _userRepository.DeleteUser(user);
                 if (result.Succeeded)
                 {
-                  /*  string message = "Desafortunadamente, su cuenta ha sido eliminada";
+                   string message = "Desafortunadamente, su cuenta ha sido eliminada";
                     MailModel mailModel = new MailModel()
                     {
                         Email = user.Email,
-                        Subject = "User Deleted",
+                        Subject = "Cuenta borrada",
                         Body = user.Name + '-' + message,
                     };
                     if (!await _mailService.SendValidationMail(mailModel))
                     {
                         throw new Exception(
                             "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
-                    }*/
+                    }
                 }
                 else
                 {
@@ -226,18 +229,18 @@ namespace Coopzakat.Services
                     temoin = true;
                     if (result.Succeeded)
                     {
-                        /*  string message = "Desafortunadamente, su cuenta ha sido rechazada";
+                         string message = "Desafortunadamente, su cuenta ha sido rechazada";
                           MailModel mailModel = new MailModel()
                           {
                               Email = user.Email,
-                              Subject = "User Rejected",
+                              Subject = "Cuenta rechazada",
                               Body = user.Name + '-' + message,
                           };
                           if (!await _mailService.SendValidationMail(mailModel))
                           {
                               throw new Exception(
                                   "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
-                          }*/
+                          }
                     }
                    
                 }
@@ -285,18 +288,18 @@ namespace Coopzakat.Services
                     var result = await _userRepository.UpdateUser(user);
                     if (result.Succeeded)
                     {
-                        /* string message = "Felicitaciones que su cuenta se ha aprobado con éxito";
+                         string message = "Felicitaciones que su cuenta se ha aprobado con éxito";
                          MailModel mailModel = new MailModel()
                          {
                              Email = user.Email,
-                             Subject = "User Approuved",
+                             Subject = "Cuenta Aprobada",
                              Body = user.Name + '-' + message,
                          };
                          if (!await _mailService.SendValidationMail(mailModel))
                          {
                              throw new Exception(
                                  "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
-                         }*/
+                         }
 
                         BankAccount account = new BankAccount()
                         {

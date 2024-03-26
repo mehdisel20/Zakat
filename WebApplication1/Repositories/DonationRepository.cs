@@ -45,41 +45,55 @@ namespace Coopzakat.Repositories
                  }
                  else return "Failed";
              } return "Success";
-         }*/
+         }
+        */
 
 
+        public async Task<bool> DeleteDonations(int[] ids)
+        {
+            int s = 0;
+            foreach (int i in ids)
+            {
+                var d = await _context.Donations.FindAsync(i);
+                d.isArchived = true;
+                if (d?.Status == Status.Progress || d?.Status == Status.Approuved || d?.Status == Status.Rejected)
+                {
+                    d.Status = Status.Canceled;
+                    int x = await _context.SaveChangesAsync();
+                    s += x;
+                }
+            }
+            if (s != 0) { return true; } else return false;
+        }
 
-        public async Task<string> DeleteAndArchiveDonation(int donationId)
+
+        /*public async Task<string> DeleteAndArchiveDonation(int donationId)
         {
             var donationToDelete = await _context.Donations.FindAsync(donationId);
-
             if (donationToDelete != null)
             {
                 donationToDelete.isArchived = true;
+                donationToDelete.Status = Status.Canceled;
+                _context.Donations.Update(donationToDelete);
+                await _context.SaveChangesAsync();
                 // Create new  instance ArchiveDonation
                 var archiveDonation = new ArchiveDonations
                 {
-                    DateArchive = DateTime.Now,
+                    dateArchive = DateTime.Now,
                     DonationId = donationId,
-                    Donation = donationToDelete
+                    donation = donationToDelete
                 };
 
                 // Add archive  donation to table archives
                 _context.ArchiveDonations.Add(archiveDonation);
-                _context.Donations.Update(donationToDelete);
+                //_context.Donations.Update(donationToDelete);
                 await _context.SaveChangesAsync();
-
-                // delete  donation from donations
-               // _context.Donations.Remove(donationToDelete);
-
-                // save in database
-               // await _context.SaveChangesAsync();
-
                 return "Success";
             }
-
             return "Failed";
         }
+        */
+
 
 
 
@@ -88,9 +102,9 @@ namespace Coopzakat.Repositories
         public async Task<object> GetAllArchivedDonations()
         {
             var response =  await _context.ArchiveDonations
-                .Include(d => d.Donation)
-                .Include (d => d.Donation.userInfo)
-                .Include (d => d.Donation.user)
+                .Include(d => d.donation)
+                .Include (d => d.donation.userInfo)
+                .Include (d => d.donation.user)
                 .ToListAsync();
             //var don = await _context.Donations.Where(Donation => Donation.isArchived == true).ToListAsync();
             return new { response };

@@ -32,14 +32,15 @@
               </mat-checkbox>
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
-              <button *ngIf="user.isAdmin && !element.isArchived " mat-button (click)="validateRow(element.id)">
+              <button *ngIf="user.isAdmin && !element.isArchived && element.status !=2 && element.status !=1" mat-button (click)="validateRow(element.id)">
                 Validar
               </button>
-              <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived" mat-button
+              <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived && element.status !=2 && element.status !=1" mat-button
                       class="button-remove"
                       (click)="rejectRow(element.id)">
                 Rechazar
-              </button> <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived" mat-button
+              </button> 
+              <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived" mat-button
                                 class="button-remove"
                                 (click)="deleteRow(element.id)">
                 Eliminar
@@ -49,7 +50,6 @@
                 Detalles
               </button>
             </div>
-
             <span *ngSwitchCase="'enum'">
               {{ handleEnum(element[col.key]) }}
             </span>

@@ -11,6 +11,7 @@ import { JwtService } from '../../services/jwt.service';
 import { TransactionService } from '../../services/transaction-service';
 import { UserService } from '../../services/user-service.service';
 
+
 @Component({
   selector: 'app-global',
   templateUrl: './global.component.html',
@@ -67,6 +68,8 @@ export class GlobalComponent implements OnInit {
     s.src = "../assets/js/main.js";
     this.elementRef.nativeElement.appendChild(s);
 
+   
+
   }
   loadData() {
     this.transactionservice.getAllProjects().subscribe(
@@ -77,7 +80,9 @@ export class GlobalComponent implements OnInit {
     );
     this.userservice.getAllUsers(1, 10).subscribe(
       (data: any) => {
+        
         this.userCount = data.pagination.totalRecords;
+        console.log("dataaaaa",data);
       }
     );
     this.transactionservice.userdonations(0, 5).subscribe(
@@ -161,10 +166,12 @@ export class GlobalComponent implements OnInit {
     if (n == 0) { return "Progress"; }
     else if (n == 1) {
       return "Approuved";
-
-    } else { return "Rejected"; }
-
+    } else if (n==2)
+    { return "Rejected";
+    } else {return "Canceled";}
   }
+
+
 
 
 }

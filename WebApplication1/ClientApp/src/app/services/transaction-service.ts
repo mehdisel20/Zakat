@@ -70,18 +70,17 @@ export class TransactionService {
   rejectdonations(u: UpdateDonation) {
     return this.http.post(this.baseUrl + 'Donation/reject', u);
   }
-  /*deletedonations(u: UpdateDonation) {
+  deletedonations(u: UpdateDonation) {
     return this.http.post(this.baseUrl + 'Donation/delete', u);
-  }*/
+  }
 
-  deletedonation(id: number):Observable<any> {
+  /*deletedonation(id: number):Observable<any> {
     // const currentdate = new Date();
     // const el:any={id:-1,iddo:-1,date: currentdate,idarch:id}
-    return this.http.post<any>(this.baseUrl + 'Donation/' + id, id);
-  }
+    return this.http.post<any>(this.baseUrl + 'Donation/archived/' + id, id);
+  }*/
   deleteprojects(id:number) {
     return this.http.post(this.baseUrl + 'Donation/deleteprojects?id='+id,"");
   }
-
-
+  
 }

@@ -43,7 +43,7 @@ namespace WebApplication1.Data
             .HasForeignKey<Donation>(u => u.userInfoId);
 
             builder.Entity<ArchiveDonations>()
-            .HasOne(ad => ad.Donation) // ArchiveDonation a une Donation
+            .HasOne(ad => ad.donation) // ArchiveDonation a une Donation
             .WithOne(d => d.ArchiveDonations) // Donation a une ArchiveDonation
             .HasForeignKey<ArchiveDonations>(ad => ad.DonationId); // Clé étrangère dans ArchiveDonation
 

@@ -32,19 +32,20 @@ namespace Coopzakat.Controllers
             _httpContextAccessor = httpContextAccessor;
             _userManager = userManager;
         }
-        /*[HttpPost]
+        [HttpPost]
         [Route("delete")]
         public async Task<ActionResult<Response>> DeleteDonation([FromBody] UpdateDonationModel update)
         {
-
-            var u = await _donationService.DeleteDonation(update.ids);
+            var u = await _donationService.DeleteDonations(update.ids);
             if (u.Status == "Success")
             {
                 return Ok(u);
             }
             else { return BadRequest(u); }
 
-        }*/
+        }
+
+       
         /* [HttpDelete("{id}")]
          public async Task<IActionResult> DeleteDonation(int id)
          {
@@ -61,7 +62,9 @@ namespace Coopzakat.Controllers
              }
 
          }*/
-        [HttpPost("{id}")]
+
+        /*[HttpPost]
+        [Route("archived/{id}")]
         public async Task<IActionResult> DeleteAndArchiveDonation(int id )
         {
             var result = await _donationService.DeleteAndArchiveDonation(id);
@@ -75,7 +78,7 @@ namespace Coopzakat.Controllers
                 return NotFound("Failed to  archive donation.");
             }
         }
-
+        */
 
         [HttpGet]
         [Route("archive")]
@@ -120,7 +123,6 @@ namespace Coopzakat.Controllers
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<Response>> RejectDonations([FromBody] UpdateDonationModel update)
         {
-
             var u = await _donationService.RejectDonations(update.ids);
             if (u.Status == "Success")
             {
@@ -193,10 +195,9 @@ namespace Coopzakat.Controllers
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> GetAllDonations([FromQuery] PaginationFilter filter)
         {
-
             var u = await _donationService.GetAllDonations(filter);
             return Ok(u);
-
+                
         }
         [HttpPost]
         [Route("add-donation")]
@@ -212,7 +213,6 @@ namespace Coopzakat.Controllers
         {
 
             var s = await _donationService.AddDonation(donationPost);
-
 
             if (s.Status == "Success")
             {

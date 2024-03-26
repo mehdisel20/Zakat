@@ -14,13 +14,14 @@ namespace Coopzakat.Services
 
         //Task<Response> ArchiveDonation(int  donationId);
 
-        Task<Response> DeleteAndArchiveDonation(int donationId);
+       // Task<Response> DeleteAndArchiveDonation(int donationId);
         Task<object> GetAllArchivedDonations();
 
         Task<IEnumerable<object>> FindBy(string value);
         Task<Response> ValidateDonations(int[] id);
         Task<Response> UpdateProjects(UpdateProjectModel updateProjectModel);
         Task<Response> RejectDonations(int[] id);
+        Task<Response> DeleteDonations(int[] id);
         Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter);
         Task<object> GetAllDonations(PaginationFilter filter);
         Task<object> GetProjects();

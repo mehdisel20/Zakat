@@ -50,12 +50,12 @@ const COLUMNS_SCHEMA = [
     label: 'Proyecto',
   },
  
-  
   {
     key: 'amount',
     type: 'number',
     label: 'Cantidad',
   },
+
   {
     key: 'status',
     type: 'enum',
@@ -183,7 +183,7 @@ export class DonationsListComponent {
     };
     this.dataSource.data = [newRow, ...this.dataSource.data];
   }
-  /*deleteRow(id: number) {
+  deleteRow(id: number) {
     let arrayOfIDs: number[] = [];
 
     arrayOfIDs.push(id);
@@ -196,9 +196,8 @@ export class DonationsListComponent {
           text: res['message'],
           icon: 'success',
         });
-      }
-
-      (err) => {
+      },
+      (err)=> {
         Swal.fire({
           title: 'Hay un problema!!!',
           text: err['error'],
@@ -206,32 +205,8 @@ export class DonationsListComponent {
         });
       }
     );
+  }
 
-  }*/
-
-  deleteRow(id: number) {
-    // Appeler la méthode deletedonation du service transactionservice avec l'identifiant de la donation à supprimer
-    console.log(id);
-    this.transactionservice.deletedonation(id).subscribe(
-        (res: any) => {
-            // this.loadData(); // Recharger les données après la suppression
-            // Swal.fire({
-            //     title: 'OK!!!',
-            //     text: res.message,
-            //     icon: 'success',
-            // });
-            console.log(res);
-        },
-        (err) => {
-          console.log(err)
-            Swal.fire({
-                title: 'Hay un problema!!!',
-                text: err.message,
-                icon: 'error',
-            });
-        }
-    );
- }
 
   validateRow(id: number) {
     let arrayOfIDs: number[] = [];
@@ -259,23 +234,23 @@ export class DonationsListComponent {
       }
     );
   }
+  
+
   rejectRow(id: number) {
     let arrayOfIDs: number[] = [];
 
-
-
-    this.dataSource.data.filter((u) => u.id !== id).forEach((object) => {
-      arrayOfIDs.push(object.id);
-    });
+    arrayOfIDs.push(id);
     this.update.ids = arrayOfIDs;
-
     this.transactionservice.rejectdonations(this.update).subscribe(
-      (res) => {
-
-        console.log(res);
-
+      (res: any) => {
+        this.loadData();
+        Swal.fire({
+          title: 'OK!!!',
+          text: res['message'],
+          icon: 'success',
+        });
       },
-      (err) => {
+      (err)=> {
         Swal.fire({
           title: 'Hay un problema!!!',
           text: err['error'],
@@ -284,6 +259,8 @@ export class DonationsListComponent {
       }
     );
   }
+
+
   validateSelectedRows() {
     let arrayOfIDs: number[] = [];
 
@@ -330,11 +307,13 @@ export class DonationsListComponent {
     }));
   }
   handleEnum(n: number): String {
-    if (n == 0) { return "Progress"; }
+    if (n == 0) { return "Progreso"; }
     else if (n == 1) {
-      return "Approuved";
+      return "Aprobado";
 
-    } else { return "Rejected"; }
+    } else if (n==2)
+    { return "Rechazado";
+    } else {return "Cancelado";}
 
   }
   openDialog(id: string) {

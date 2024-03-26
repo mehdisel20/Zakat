@@ -33,7 +33,7 @@ namespace Coopzakat.Data
         public bool isArchived { get; set; }
        
         //public String? ArchiveDonationsId {  get; set; }
-        public ArchiveDonations ArchiveDonations { get; set; }
+        public ArchiveDonations? ArchiveDonations { get; set; }
         
     }
 }

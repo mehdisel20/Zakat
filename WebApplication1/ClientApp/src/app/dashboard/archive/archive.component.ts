@@ -215,7 +215,7 @@ export class ArchiveComponent implements OnInit {
   }
 
 
-  deleteRow(id: number) {
+  /*deleteRow(id: number) {
     
     this.transactionservice.deletedonation(id).subscribe(
         (res: any) => {
@@ -234,7 +234,7 @@ export class ArchiveComponent implements OnInit {
             });
         }
     );
- }
+ }*/
 
 
 

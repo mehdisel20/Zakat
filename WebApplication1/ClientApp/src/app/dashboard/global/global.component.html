@@ -141,7 +141,7 @@
               </mat-grid-tile>
             </mat-grid-list>
             <div class="add-button-container">
-              <button (click)="openPopup()" mat-raised-button color="primary" class="add-button">Add</button>
+              <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">Add</button>
             </div>
           </div>
 
@@ -164,26 +164,20 @@
                   </thead>
                   <tbody *ngIf="donations">
                     <tr *ngFor="let dono of donations">
-
                       <td>{{dono.user?.name}}</td>
                       <td>{{dono.dateTransaction| date:'yyyy-MM-dd' }}</td>
                       <td>{{dono.donationInfo}}</td>
                       <td>$ {{dono.amount}}</td>
-                      <td><span [ngClass]="{'badge bg-warning': dono.status === 0, 'badge bg-success': dono.status === 1}">{{handleEnum(dono.status)}}</span></td>
+                      <td><span [ngClass]="{'badge bg-warning': dono.status === 0, 'badge  bg-success': dono.status === 1 , 'badge  bg-danger': dono.status === 2, 'badge bg-secondary': dono.status === 3}">{{handleEnum(dono.status)}}</span></td>
                     </tr>
-
                   </tbody>
                 </table>
               </div>
-
             </div>
           </div>
-          <div id="AlineChart"></div>
-
+          <div id="AlineChart"></div> 
         </div>
         </div>
     </div>
-
   </section>
-
 </main>

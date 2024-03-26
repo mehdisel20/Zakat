@@ -155,7 +155,6 @@ namespace Coopzakat.Controllers
         {
             var user = await _d.Users.FirstOrDefaultAsync(u => u.Id == userId);
             var path = user?.ImagePath;
-
             if (path != null)
             {
                 // Read the file bytes

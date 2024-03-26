@@ -7,10 +7,10 @@ namespace Coopzakat.Data
         public int Id { get; set; }
         //public DateTime DateDonation { get; set; }
 
-        public DateTime DateArchive {  get; set; }
+        public DateTime dateArchive {  get; set; }
 
         public int DonationId { get; set; }
-        public Donation Donation { get; set; }
+        public Donation donation { get; set; }
 
 
     }
