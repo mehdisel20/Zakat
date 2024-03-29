@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using System.Data;
+using System.Globalization;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -45,7 +46,7 @@ namespace Coopzakat.Controllers
 
         }
 
-       
+
         /* [HttpDelete("{id}")]
          public async Task<IActionResult> DeleteDonation(int id)
          {
@@ -197,7 +198,7 @@ namespace Coopzakat.Controllers
         {
             var u = await _donationService.GetAllDonations(filter);
             return Ok(u);
-                
+
         }
         [HttpPost]
         [Route("add-donation")]
@@ -220,5 +221,48 @@ namespace Coopzakat.Controllers
             }
             else { return BadRequest(s); }
         }
+
+        /*
+        [HttpGet]
+        [Route("donations-by-date")]
+        // [Authorize(Roles = UserRoles.Admin)] 
+        public async Task<ActionResult<object>> GetDonationsByDate(DateTime date)
+        {
+            try
+            {
+                var donations = await _donationService.GetDonationsByDate(date);
+                return Ok(donations);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        */
+        
+        
+        [HttpGet]
+        [Route("ByMonth")]
+        public async Task<ActionResult<object>> getNumberOfDonationsByTime()
+        {
+            var res = await _donationService.getNumberOfDonationsByMonth();
+            return Ok(res);
+        }
+
+        [HttpGet]
+        [Route("ByYear")]
+        public async Task<ActionResult<object>> getNumberOfDonationsByYear()
+        {
+            var res = await _donationService.getNumberOfDonationsByYear();
+            return Ok(res);
+        }
+
+
+
+
+
+
+
+
     }
 }

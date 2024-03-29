@@ -8,7 +8,7 @@ namespace Coopzakat.Repositories
 {
     public interface IDonationRepository
     {
-        //Donations : 
+        //********************Donations : *******************
         Task<String> InsertDonation(DonationPost donation);
         Task<String> UpdateDonation(DonationModel donation);
         //Task<String> DeleteDonation(int id);
@@ -21,13 +21,16 @@ namespace Coopzakat.Repositories
         Task<IEnumerable<object>> SelectBy(string value);
         //Task<string> ArchiveDonation(int donationId);
 
-       // Task<string> DeleteAndArchiveDonation(int donationId);
+        // Task<string> DeleteAndArchiveDonation(int donationId);
+       
+        Task<object> getNumberOfDonationsByMonth();
+        Task<object> getNumberOfDonationsByYear();
 
         Task<object> GetAllArchivedDonations();
 
        // Task<string> SaveArchivedDonations();
 
-        //Projets : 
+        //********************Projets : *********************
         Task<String> DeleteProjects(int id);
         Task<String> UpdateProjects(UpdateProjectModel updateProjectModel);
         Task<String> InsertProjects(ProjectPost projectPost);

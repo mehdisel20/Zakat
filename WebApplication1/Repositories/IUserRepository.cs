@@ -36,5 +36,6 @@ namespace WebApplication1.Repositories
          Task<IdentityResult> DeleteUser(User user);
         Task<IEnumerable<User>> SelectBy(string value);
         Task<object> GetAllUsers(PaginationFilter filter);
+        Task<int> GetApprouvedUsers();
     }
 }

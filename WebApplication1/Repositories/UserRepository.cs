@@ -161,9 +161,16 @@ namespace WebApplication1.Repositories
 
             var pagination = new PaginationResponse(validFilter.PageNumber, validFilter.PageSize,
                 await _context.Users.CountAsync(),0);
-
-
             return new { response, pagination };
+        }
+
+        public async Task<int> GetApprouvedUsers()
+        {
+            var res = await _context.Users
+                .Where(u => u.Status == Status.Approuved)
+                .CountAsync();
+
+            return res;
         }
         Task<User> IUserRepository.SelectUser(LoginModel model)
         {

@@ -560,6 +560,18 @@ var verticalBarChart = echarts.init(document.querySelector("#verticalBarChart"))
     }
   }).render();
 
+ /* var chart = new Chart(document.querySelector("#AlineChart"), {
+    type : 'line',
+    data: {
+      labels:  ['10', '41', '35', '51', '49', '62'],
+      datasets: [{
+        label: 'donations',
+        data: [12, 19, 3, 5, 2, 3],
+        borderWidth: 1
+      }]
+    },
+  }); */
+
   const series = {
     "monthDataSeries1": {
       "prices": [

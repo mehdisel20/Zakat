@@ -165,5 +165,21 @@ namespace Coopzakat.Services
             }
             else return new Response() { Message = "Debe ingresar una cantidad inferior o igual al pago total", Status = "Failed" };
         }
+
+
+
+        public async Task<object> getNumberOfDonationsByMonth()
+        {
+            var donationByMonth = await _donationRepository.getNumberOfDonationsByMonth();
+
+            return donationByMonth;
+        }
+
+        public async Task<object> getNumberOfDonationsByYear()
+        {
+            var donationByYear = await _donationRepository.getNumberOfDonationsByYear();
+
+            return donationByYear;
+        }
     }
 }

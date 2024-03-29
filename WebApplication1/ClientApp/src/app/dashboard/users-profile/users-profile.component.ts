@@ -82,6 +82,7 @@ export class UsersProfileComponent implements OnInit {
     );
   }
 
+  
   removeImage() {
    
     this.profileImage = null;

@@ -531,7 +531,7 @@ var verticalBarChart = echarts.init(document.querySelector("#verticalBarChart"))
     }
   }).render();
   //ApexCharts
-  var lineChart = new ApexCharts(document.querySelector("#AlineChart"), {
+ var lineChart = new ApexCharts(document.querySelector("#AlineChart"), {
     series: [{
       name: "Donaciones",
       data: [10, 41, 35, 51, 49, 62, 69, 91, 148 , 40,10,35]
@@ -559,6 +559,51 @@ var verticalBarChart = echarts.init(document.querySelector("#verticalBarChart"))
       categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep' , 'Oct' , 'Nov' , 'Dec'],
     }
   }).render();
+
+ /* function drawChart(dates) {
+    var lineChart = new ApexCharts(document.querySelector("#AlineChart"), {
+        series: [{
+            name: "Donaciones",
+            data: dates // Utiliser les dates reçues ici
+        }],
+        chart: {
+            height: 350,
+            type: 'line',
+            zoom: {
+                enabled: false
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            curve: 'straight'
+        },
+        grid: {
+            row: {
+                colors: ['#f3f3f3', 'transparent'],
+                opacity: 0.5
+            },
+        },
+        xaxis: {
+            categories: dates // Utiliser les dates reçues ici
+        }
+    });
+    lineChart.render();
+}*/
+
+
+  /*var chart = new Chart(document.querySelector("#AlineChart"), {
+    type : 'line',
+    data: {
+      labels:  ['10', '41', '35', '51', '49', '62'],
+      datasets: [{
+        label: 'donations',
+        data: [12, 19, 3, 5, 2, 3],
+        borderWidth: 1
+      }]
+    },
+  }); */
 
   const series = {
     "monthDataSeries1": {

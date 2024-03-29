@@ -215,6 +215,12 @@ namespace Coopzakat.Services
 
             return users;
         }
+
+        public async Task<int> GetApprouvedUsers()
+        {
+            var users = await _userRepository.GetApprouvedUsers();
+            return users;
+        }
         public async Task<Response> Reject(UserPostModel userPostModel)
         {
            // this.makeRequestAsync(userPostModel.Users, userPostModel.Token, "reject");

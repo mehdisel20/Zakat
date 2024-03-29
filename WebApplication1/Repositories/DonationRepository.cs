@@ -96,9 +96,6 @@ namespace Coopzakat.Repositories
 
 
 
-
-
-
         public async Task<object> GetAllArchivedDonations()
         {
             var response =  await _context.ArchiveDonations
@@ -262,8 +259,43 @@ namespace Coopzakat.Repositories
             if (s != 0) { return true; } else return false;
         }
 
+        /* public async Task<IEnumerable<Donation>> GetDonationsByDate(DateTime startDate, DateTime endDate)
+         {
+             var donations = await _context.Donations
+                 .Where(d => d.dateTransaction >= startDate && d.dateTransaction <= endDate ).ToListAsync();
+             return donations;   
+         }*/
 
-       
+        public async Task<object> getNumberOfDonationsByMonth()
+        {
+            var result = await _context.Donations
+                .GroupBy(d => d.dateTransaction.Month)
+                .Select(g => new
+                {
+                    Month = g.Key,
+                    Number = g.Count()
+                }).ToListAsync();
+            return result;
+        }
+
+        public async Task<object> getNumberOfDonationsByYear()
+        {
+            var result = await _context.Donations
+                .GroupBy(d => d.dateTransaction.Year)
+                .Select(g => new
+                {
+                    Year = g.Key,
+                    Number = g.Count()
+                }).ToListAsync();
+            return result;
+        }
+        
+
+
+
+
+
+
 
 
         //*************************************  Projets : **********************************************
@@ -335,5 +367,7 @@ namespace Coopzakat.Repositories
             }
             else { return "NotAllowed"; }
         }
+
+       
     }
 }

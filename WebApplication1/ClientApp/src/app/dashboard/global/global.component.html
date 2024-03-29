@@ -175,7 +175,23 @@
               </div>
             </div>
           </div>
-          <div id="AlineChart"></div> 
+         <!-- <div id="AlineChart"></div> 
+
+         <button mat-raised-button color="primary" (click)="toggleFilterMode()">Filtrer par {{ filterMode }}</button> -->
+         <div class="dropdown">
+          <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+            Filtrer par {{ filterMode }}
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">Filtrer par mois</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">Filtrer par année</a></li>
+          </ul>
+        </div>
+        
+         <div>
+          <canvas id="canvas">{{chart}}</canvas>
+        <!--  <canvas id="canvas2">{{chart}}</canvas>-->
+        </div>
         </div>
         </div>
     </div>

@@ -76,6 +76,9 @@ export class UserService {
     return this.http.get<any[]>(this.baseUrl + 'User/get-users?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
 
   }
+  GetApprouvedUsers (){
+    return this.http.get<any>(this.baseUrl+ 'User/ApprouvedUsers');
+  }
   updateUserInfo(userInfo: UserInfoModel): Observable<Response> {
     return this.http.put<Response>(this.baseUrl + `user/update/info`, userInfo);
   }

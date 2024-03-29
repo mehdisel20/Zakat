@@ -79,6 +79,16 @@ namespace Coopzakat.Controllers
             }
         }
 
+
+
+        [HttpGet]
+        [Route("ApprouvedUsers")]
+        public async Task<ActionResult<int>> GetApprouvedUsers()
+        {
+            var users = await _userService.GetApprouvedUsers();
+            return Ok(users);
+        }
+
         [HttpGet]
         [Route("get-users")]
         [Authorize(Roles = UserRoles.Admin)]

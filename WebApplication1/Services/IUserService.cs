@@ -18,5 +18,6 @@ namespace Coopzakat.Services
         Task<IEnumerable<User>> FindBy(string value);
         Task<Response> ChangePassword(PasswordUpdateModel model);
         Task<object> GetAllUsers(PaginationFilter filter);
+        Task<int> GetApprouvedUsers();
     }
 }
