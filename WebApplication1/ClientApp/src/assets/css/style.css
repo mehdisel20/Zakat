@@ -1,6 +1,8 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
+@import url("https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css");
+
 
 :root {
 	scroll-behavior: smooth;
@@ -417,6 +419,81 @@ h1, h2, h3, h4, h5, h6 {
   /*--------------------------------------------------------------
   # Header Nav
   --------------------------------------------------------------*/
+
+
+.dropdown-lang ul {
+	display: block;
+	position: absolute;
+	top: calc(100% + 10px);
+	margin: 0;
+	padding: 10px 0;
+	z-index: 99;
+	opacity: 0;
+	visibility: hidden;
+	background: #fff;
+	box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
+	transition: 0.3s;
+	border-radius: 4px;
+  }
+  
+  .dropdown-lang:hover > ul {
+	opacity: 1;
+	visibility: visible;
+	top: 100%;
+  }
+  
+  .dropdown-lang ul li {
+	min-width: 200px;
+  }
+  
+  .dropdown-lang ul a {
+	display: flex;
+	align-items: center;
+	padding: 10px 20px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #01036f;
+  }
+  
+  .dropdown-lang ul a i {
+	font-size: 12px;
+  }
+  
+  .dropdown-lang:hover > ul {
+	opacity: 1;
+	top: 100%;
+	visibility: visible;
+  }
+  
+  .dropdown-lang .dropdown-lang ul {
+	top: 0;
+	left: 100%;
+	visibility: hidden;
+  }
+  
+  .dropdown-lang .dropdown-lang:hover > ul {
+	opacity: 1;
+	top: 0;
+	left: 100%;
+	visibility: visible;
+  }
+  
+  @media (max-width: 1366px) {
+	.dropdown-lang .dropdown-lang ul {
+	  left: -90%;
+	}
+	.dropdown-lang .dropdown-lang:hover > ul {
+	  left: -100%;
+	}
+  }
+  
+  /* Style pour les éléments du menu de sélection de langue */
+  .dropdown-lang ul li:hover {
+	background-color: #f6f9ff;
+	cursor: pointer;
+  }
+  
+
   .header-nav ul {
 	list-style: none;
   }

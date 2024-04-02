@@ -3,8 +3,8 @@
     <h1>Panel</h1>
     <nav>
       <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
-        <li class="breadcrumb-item active">Panel</li>
+        <li class="breadcrumb-item"><a routerLink="/">{{'Home' | translate}}</a></li>
+        <li class="breadcrumb-item active">{{'Panel' | translate}}</li>
       </ol>
     </nav>
   </div>
@@ -60,7 +60,7 @@
             <div class="card info-card customers-card">
 
               <div class="card-body">
-                <h5 class="card-title">Saldo Total <span></span></h5>
+                <h5 class="card-title">{{'Saldo Total' | translate}} <span></span></h5>
                 <div class="d-flex align-items-center">
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-cash"></i></div>
                   <div class="ps-3">
@@ -75,11 +75,11 @@
             <div class="card info-card customers-card">
 
               <div class="card-body">
-                <h5 class="card-title">Número de donaciones <span></span></h5>
+                <h5 class="card-title">{{'Número de donaciones' | translate}} <span></span></h5>
                 <div class="d-flex align-items-center">
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-cash"></i></div>
                   <div class="ps-3">
-                    <h5>{{donationsCount}} Donaciones</h5>
+                    <h5>{{donationsCount}} {{'Donaciones' | translate}}</h5>
                     <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
                   </div>
                 </div>
@@ -91,11 +91,11 @@
             <div class="card info-card customers-card">
 
               <div class="card-body">
-                <h5 class="card-title">Número de usarios <span></span></h5>
+                <h5 class="card-title">{{'Número de usarios' | translate }}<span></span></h5>
                 <div class="d-flex align-items-center">
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-person"></i></div>
                   <div class="ps-3">
-                    <h5>{{userCount}} Usuarios</h5>
+                    <h5>{{userCount}} {{'Usuario' | translate }}</h5>
                     <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
                   </div>
                 </div>
@@ -115,8 +115,8 @@
                   </mat-card-content>
                   <mat-card-footer>
                     <div class="card-footer-content">
-                      <div class="balance-info">Balance: {{ project.balance }}</div>
-                      <div class="goal-info">Goal: {{ project.amount }}</div>
+                      <div class="balance-info">{{'Balance' | translate}}: {{ project.balance }}</div>
+                      <div class="goal-info">{{'Goal' | translate}}: {{ project.amount }}</div>
                     </div>
                     <div class="button-container">
                       <button mat-icon-button color="warn" (click)="deleteProjects(project.id)" class="delete-button">
@@ -128,11 +128,11 @@
                     </div>
                     <div *ngIf="showAmountField==project.id" class="amount-field">
 
-                      <button mat-raised-button color="primary" (click)="updateProject(project.id)">Save</button>
+                      <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
                     </div>
                   </mat-card-footer>
                   <mat-form-field *ngIf="showAmountField==project.id" >
-                    <mat-label>Update Balance</mat-label>
+                    <mat-label>{{'Update Balance' | translate}}</mat-label>
                     <input matInput type="number" [(ngModel)]="uproject.balance">
                   </mat-form-field>
 
@@ -141,7 +141,7 @@
               </mat-grid-tile>
             </mat-grid-list>
             <div class="add-button-container">
-              <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">Add</button>
+              <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">{{'Add' | translate}}</button>
             </div>
           </div>
 
@@ -151,15 +151,15 @@
             <div class="card recent-sales overflow-auto">
 
               <div class="card-body">
-                <h5 class="card-title">Recent Dono </h5>
+                <h5 class="card-title">{{'Recent Dono' |translate}} </h5>
                 <table class="table table-borderless datatable">
                   <thead>
                     <tr>
-                      <th scope="col">Usuario</th>
-                      <th scope="col">Fecha</th>
-                      <th scope="col">Motivo</th>
-                      <th scope="col">Cantidad</th>
-                      <th scope="col">Estado</th>
+                      <th scope="col">{{'Usuario' | translate}}</th>
+                      <th scope="col">{{'Fecha' | translate}}</th>
+                      <th scope="col">{{'Motivo' | translate}}</th>
+                      <th scope="col">{{'Cantidad' | translate}}</th>
+                      <th scope="col">{{'Estado' | translate}}</th>
                     </tr>
                   </thead>
                   <tbody *ngIf="donations">
@@ -180,11 +180,11 @@
          <button mat-raised-button color="primary" (click)="toggleFilterMode()">Filtrer par {{ filterMode }}</button> -->
          <div class="dropdown">
           <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-            Filtrer par {{ filterMode }}
+           {{'Filtrer par' | translate}} {{ filterMode }}
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">Filtrer par mois</a></li>
-            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">Filtrer par année</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">{{'Filtrer par Mois' | translate}}</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">{{'Filtrer par Annee' | translate}}</a></li>
           </ul>
         </div>
         

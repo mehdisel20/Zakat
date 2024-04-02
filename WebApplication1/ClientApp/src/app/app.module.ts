@@ -53,7 +53,7 @@ import { PagesBlankComponent } from './pages/pages-blank/pages-blank.component';
 import { DonationsListComponent } from './dashboard/donations-list/donations-list.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TokenInterceptorService } from './services/token-interceptor.service';
@@ -75,7 +75,12 @@ import { ProjectaddPopupComponent } from './projectadd-popup/projectadd-popup.co
 import { RequestComponent } from './request/request.component';
 import { ArchiveComponent } from './dashboard/archive/archive.component';
 
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http);
+}
 
 
 @NgModule({
@@ -157,7 +162,16 @@ import { ArchiveComponent } from './dashboard/archive/archive.component';
     MatDatepickerModule,
     MatNativeDateModule,
     MatSidenavModule,
-    MatButtonModule
+    MatButtonModule,
+
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    })
+
   ],
   providers: [{
       provide: HTTP_INTERCEPTORS,

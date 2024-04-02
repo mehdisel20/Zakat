@@ -13,6 +13,7 @@ import { UserService } from '../../services/user-service.service';
 //import { Chart } from 'chart.js';
 import * as ApexCharts from 'apexcharts';
 import Chart from 'chart.js/auto';
+import { TranslateService } from '@ngx-translate/core';
 
 
 
@@ -52,7 +53,8 @@ export class GlobalComponent implements OnInit {
 
 
  
-  constructor(private dialog: MatDialog,private router: Router, private bankservice: BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService) {
+  constructor(private dialog: MatDialog,private router: Router, private bankservice: BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService , private translateService: TranslateService) {
+
     this.userId = jwt.getConnectedUserIdcoop();
     this.userservice.getCurrentUser().subscribe(
       (data: any) => {
@@ -69,7 +71,13 @@ export class GlobalComponent implements OnInit {
       }
     );*/
     this.loadData();
+    this.updateFilterMode();
    
+    }
+
+    updateFilterMode() {
+      const translationKey = this.filterMode === 'Mois' ? 'Mois' : 'Annee';
+      this.filterMode = this.translateService.instant(translationKey);
     }
  
 
@@ -222,8 +230,6 @@ updateChart() {
           icon: 'error',
         });
       });
-    
-
   }
   showUpdate(id:number) {
     this.showAmountField = id;
