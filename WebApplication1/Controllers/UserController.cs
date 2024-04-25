@@ -79,16 +79,6 @@ namespace Coopzakat.Controllers
             }
         }
 
-
-
-        [HttpGet]
-        [Route("ApprouvedUsers")]
-        public async Task<ActionResult<int>> GetApprouvedUsers()
-        {
-            var users = await _userService.GetApprouvedUsers();
-            return Ok(users);
-        }
-
         [HttpGet]
         [Route("get-users")]
         [Authorize(Roles = UserRoles.Admin)]
@@ -139,14 +129,14 @@ namespace Coopzakat.Controllers
 
             // Choose the directory to save the uploaded images
             var uploadDirectory = "./Uploads";
+            //var uploadDirectory = "./ClientApp/src/assets/img";
 
             // Create the directory if it doesn't exist
-            Directory.CreateDirectory(uploadDirectory);
+            //Directory.CreateDirectory(uploadDirectory);
 
             // Generate a unique filename for the uploaded image
             var fileName = $"{Guid.NewGuid()}{Path.GetExtension(filePost.file.FileName)}";
-            //var filePath = uploadDirectory + "/" + fileName;
-            var filePath = Path.Combine(uploadDirectory, fileName);
+            var filePath = uploadDirectory + "/" + fileName;
 
             // Save the uploaded image to the server
             using (var stream = new FileStream(filePath, FileMode.Create))
@@ -155,7 +145,7 @@ namespace Coopzakat.Controllers
             }
 
             // Update the user's image path in the database
-           user.ImagePath = filePath;
+            user.ImagePath = filePath;
             await _d.SaveChangesAsync();
 
             return Ok(new { message = "Image uploaded successfully." });
@@ -175,7 +165,7 @@ namespace Coopzakat.Controllers
                 // Return the image file with the appropriate content type
                 return File(fileBytes, contentType);
             }
-           else return NotFound("No image found.");
+            else return NotFound("No image found.");
         }
 
         [HttpPost]
@@ -192,7 +182,10 @@ namespace Coopzakat.Controllers
                 return BadRequest(ex.Message);
             }
         }
-        [HttpPost]
+
+
+
+        /*[HttpPost]
         [Route("deleteimg")]
         public async Task<ActionResult<Response>> DeleteImage(string userId)
         {
@@ -206,7 +199,26 @@ namespace Coopzakat.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }*/
+
+        [HttpDelete]
+        [Route("deleteimg/{userId}")]
+        public async Task<ActionResult<Response>> DeleteImage(string userId)
+        {
+            try
+            {
+                Response response = await _userService.DeleteImage(userId);
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
+
+
+
         [HttpPost("reject")]
         [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<Response>> RejectUsers([FromBody] UserPostModel userPostModel)

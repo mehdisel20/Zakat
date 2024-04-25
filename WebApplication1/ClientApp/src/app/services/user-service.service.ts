@@ -21,7 +21,7 @@ export class UserService {
   readonly baseUrl = environment.apiUrl;
   readonly baseUrl_Coop = environment.apiUrlCoop;
   progressNumber : number;
-  jwt: any;
+  //jwt: any;
 
   constructor(private http: HttpClient) {
     this.progressNumber = 0;
@@ -56,24 +56,30 @@ export class UserService {
     return this.http.get<number>(this.baseUrl + `user/progress/list`);
   }
 
-  getUserImg(filename: string): Observable<Blob> {
+  /*getUserImg(filename: string): Observable<Blob> {
     return this.http.get(this.baseUrl + 'user/getimg?userId=' + filename, { responseType: 'blob' });
+  }*/
+
+  getUserImg(userId: string): Observable<Blob> {
+    return this.http.get(`http://localhost:45855/user/getimg?userId=${userId}`, { responseType: 'blob' });
   }
+
 
   uploadImage(userId: string, file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('userId', userId);
 
-    //return this.http.post(this.baseUrl + `user/addimg`, formData);
     return this.http.post<any>('http://localhost:45855/user/addimg', formData);
+    //return this.http.post<any>(`${this.baseUrl}/addimg`, formData, { headers: headers });
     
   }
   
   deleteImage(userId: string): Observable<any> {
     //return this.http.post<any>(`${this.baseUrl}/user/deleteimg?userId=${userId}`, null);
     console.log('Méthode deleteImage appelée avec userId:', userId);
-    return this.http.post<any>(`${this.baseUrl}user/deleteimg`, { userId });
+    return this.http.delete(`${this.baseUrl}User/deleteimg/`+ userId );
+    // return this.http.post<any>("http://localhost:45855/User/deleteimg?userId=",userId);
   }
   
 

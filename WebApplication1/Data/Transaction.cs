@@ -10,14 +10,15 @@ namespace Coopzakat.Data
         public double Amount { get; set; }
 
         
-        public int? SenderBankAccountId { get; set; }
-        public int? ReceiverBankAccountId { get; set; }
-        public String SenderBankAccountString { get; set; }
-        public String ReceiverBankAccountString { get; set; }
+        //public int? SenderBankAccountId { get; set; }
+        //public int? ReceiverBankAccountId { get; set; }
+        //public String SenderBankAccountString { get; set; }
+        //public String ReceiverBankAccountString { get; set; }
+        //public string title { get; set; }
 
-       // public virtual BankAccount SenderBankAccount { get; set; }
-       // public virtual BankAccount ReceiverBankAccount { get; set; }
-       // public virtual Donation Donation { get; set; }
+        // public virtual BankAccount SenderBankAccount { get; set; }
+        // public virtual BankAccount ReceiverBankAccount { get; set; }
+        // public virtual Donation Donation { get; set; }
 
 
         [Column(TypeName = "nvarchar(50)")]

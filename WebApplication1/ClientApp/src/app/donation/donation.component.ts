@@ -1,9 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild ,  EventEmitter, Output  } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { TransactionService } from 'src/app/services/transaction-service';
 import { DonationPostModel } from '../models/DonationPost-model';
 import { TransactionPostModel } from '../models/TransactionPost-model';
 import { JwtService } from '../services/jwt.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { PopupLoginComponent } from './popup-login/popup-login.component';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -20,43 +21,36 @@ import Swal from 'sweetalert2';
   styleUrls: ['./donation.component.css']
 })
 export class DonationComponent implements OnInit {
+
+  showPaymentForm: boolean = false; 
+  
+  
   @ViewChild(PopupLoginComponent)popupLoginComponent: PopupLoginComponent | undefined;
-  donation: DonationPostModel;
+  donation!: DonationPostModel;
   
-  constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog ) {
-    this.donation = new DonationPostModel();
+  constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog, private router: Router) {
+    
   
-    this.donation.transaction.dateTransaction = new Date();
-    this.donation.SocialNumber = "";
+    
+    
   }
   submitDonation() {
-    console.log(this.donation)
-    this.transactionservice.postTransaction(this.donation).subscribe(
-      (res) => {
-        Swal.fire({
-          title: '¡Operación exitosa!',
-          text: "Exitoso",
-          icon: 'success',
-        });
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text:"error" ,
-          icon: 'error',
-        });
-      });
-}
+    const amount = this.donation.transaction.amount;
+    this.showPaymentForm = true;
 
-  ngOnInit(): void {
-  }
+
+   }
   
+  ngOnInit(): void {
+    this.donation = new DonationPostModel();
+    this.donation.SocialNumber = "";
+    this.donation.transaction.dateTransaction = new Date();
+    console.log("myDate = "+this.donation.transaction.dateTransaction)
+  }
 
   openDialog() {
     this.dialog.open(PopupLoginComponent);
     
   }
-  
-
 
 }

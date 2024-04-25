@@ -170,11 +170,12 @@ namespace Coopzakat.Repositories
             {
                 dateTransaction = donation.transaction.dateTransaction,
                 Amount = donation.transaction.Amount,
-                ProjectInfo = donation.ProjectInfo,
+              //  ProjectInfo = donation.ProjectInfo,
                 DonationInfo = "s",
                 userInfo = userInfo,
-                ReceiverAccount = donation.transaction.ReceiverBankAccountNumber,
-                SenderAccount = donation.transaction.SenderBankAccountNumber
+                //ReceiverAccount = donation.transaction.ReceiverBankAccountNumber,
+                //SenderAccount = donation.transaction.SenderBankAccountNumber,
+               // title = donation.transaction.title
 
             };
             var uid = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -200,7 +201,8 @@ namespace Coopzakat.Repositories
             if (value.Contains('!')) { key = value.Replace('!', '/'); }
             else { key = value; }
             return await _context.Donations.Where(u =>
-                      u.ReceiverAccount.Contains(key) || u.SenderAccount.Contains(key) || u.ProjectInfo.Contains(key) || u.userInfo.FirstName.Contains(key)).ToListAsync();
+                       u.ProjectInfo.Contains(key) || u.userInfo.FirstName.Contains(key)).ToListAsync();
+            //u.ReceiverAccount.Contains(key) || u.SenderAccount.Contains(key) ||
         }
 
 
@@ -211,7 +213,8 @@ namespace Coopzakat.Repositories
                 Status = donation.Status,
                 DonationInfo = donation.DonationInfo,
                 dateTransaction = donation.dateDonation,
-                Amount = donation.Amount
+                Amount = donation.Amount,
+                //title = donation.title
             };
             _context.Donations.Update(d);
             int result = await _context.SaveChangesAsync();

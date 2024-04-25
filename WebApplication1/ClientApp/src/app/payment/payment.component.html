@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayPal</title>
+  <link rel="stylesheet" href="payment.component.css">
+</head>
+<body>
+  <div class="form-container">
+    <form class="mt-4">
+      <div class="paypal-container">
+        <div id="myPaypalButtons" class="mb-3 paypal-button-style"></div>
+        <div class="amount-label">{{'Amount' | translate}}: {{donation.transaction.amount}} $</div>
+        <div #paymentRef></div>
+        <div class="bank-transfer-option">
+          <button type="button" (click)="toggleBankTransfer()" [ngClass]="{'active': bankTransferEnabled}">
+            {{'Transfer Bank' | translate}}
+          </button>
+        </div>
+        <div *ngIf="bankTransferEnabled" class="bank-transfer-container">
+          <h3>{{'Bank Transfer Instructions' | translate}}</h3>
+          <p><strong>{{'Please transfer the amount to the following bank account' | translate}}:</strong></p>
+          <p><strong> Number : </strong> 123456789</p>
+          <p><strong>{{'Reference' | translate}} : </strong> {{'Donation' | translate}}</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

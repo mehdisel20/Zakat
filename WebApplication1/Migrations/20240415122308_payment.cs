@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Coopzakat.Migrations
 {
-    public partial class Archivesetup2 : Migration
+    public partial class payment : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -321,9 +321,7 @@ namespace Coopzakat.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ProjectInfo = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    SenderAccount = table.Column<string>(type: "longtext", nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    ReceiverAccount = table.Column<string>(type: "longtext", nullable: true)
+                    title = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<string>(type: "nvarchar(50)", nullable: false),
                     dateTransaction = table.Column<DateTime>(type: "datetime(6)", nullable: false),
@@ -355,9 +353,7 @@ namespace Coopzakat.Migrations
                     Amount = table.Column<double>(type: "double", nullable: false),
                     SenderBankAccountId = table.Column<int>(type: "int", nullable: true),
                     ReceiverBankAccountId = table.Column<int>(type: "int", nullable: true),
-                    SenderBankAccountString = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    ReceiverBankAccountString = table.Column<string>(type: "longtext", nullable: false)
+                    title = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<string>(type: "nvarchar(50)", nullable: false),
                     dateTransaction = table.Column<DateTime>(type: "datetime(6)", nullable: false),
@@ -386,7 +382,7 @@ namespace Coopzakat.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    DateArchive = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    dateArchive = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     DonationId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>

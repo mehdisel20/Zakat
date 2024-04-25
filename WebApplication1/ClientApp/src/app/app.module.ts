@@ -77,6 +77,8 @@ import { ArchiveComponent } from './dashboard/archive/archive.component';
 
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { PaymentComponent } from './payment/payment.component';
+import { ProjectsComponent } from './dashboard/projects/projects.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -139,6 +141,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ProjectaddPopupComponent,
     RequestComponent,
     ArchiveComponent,
+    PaymentComponent,
+    ProjectsComponent,
    
     
   ],

@@ -15,10 +15,9 @@ namespace Coopzakat.Data
         public int? userInfoId { get; set; }
         public String DonationInfo { get; set; }
         public String? ProjectInfo { get; set; }
-        public String? SenderAccount { get; set; }
-        public String? ReceiverAccount { get; set; }
-       
-
+        //public String? SenderAccount { get; set; }
+        //public String? ReceiverAccount { get; set; }
+        //public String? title { get; set; }
         public User? user { get; set; }
         public UserInfo? userInfo { get; set; }
 

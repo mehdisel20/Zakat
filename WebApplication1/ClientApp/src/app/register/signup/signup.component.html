@@ -1,78 +1,78 @@
 <div id="body-signup-section">
-  <h3 class="login-section-title">Inscribirse</h3>
-  <p id="title-description">¡Gracias por elegir nuestro banco! Configure su cuenta a continuación.</p>
+  <h3 class="login-section-title">{{'Inscribirse' | translate}}</h3>
+  <p id="title-description">{{'¡Gracias por elegir nuestro banco! Configure su cuenta a continuación.' | translate}}</p>
   <form action="#" class="login-form">
     <!-- name inputs -->
     <div id="name-input-container">
       <span class="name-inputs">
-        <label for="first" class="labels">Nombre de pila</label>
+        <label for="first" class="labels">{{'Nombre de pila' | translate}}</label>
         <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.FirstName">
       </span>
       <span class="name-inputs">
-        <label for="last" class="labels">Apellido</label>
+        <label for="last" class="labels">{{'Apellido' | translate}}</label>
         <input type="text" id="last" placeholder="" name="lastname" class="login-input small-text" [(ngModel)]="this.registerModel.LastName">
       </span>
     </div>
     <div id="name-input-container">
       <span class="name-inputs">
-        <label for="first" class="labels">NIE/DNI/Pas</label>
+        <label for="first" class="labels">{{'NIE/DNI/Pas' | translate}}</label>
         <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.IdFiscalNiDi">
       </span>
       <span class="name-inputs">
-        <label for="last" class="labels">País</label>
+        <label for="last" class="labels">{{'País' | translate}}</label>
         <input type="text" id="last" placeholder="" name="country" class="login-input small-text" [(ngModel)]="this.registerModel.Country">
       </span>
     </div>
     <div id="name-input-container">
       <span class="name-inputs">
-        <label for="first" class="labels">Dirección</label>
+        <label for="first" class="labels">{{'Dirección' | translate}}</label>
         <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.Address">
       </span>
       <span class="name-inputs">
-        <label for="last" class="labels">Localidad</label>
+        <label for="last" class="labels">{{'Localidad' | translate}}</label>
         <input type="text" id="last" placeholder="" class="login-input small-text" name="locality" [(ngModel)]="this.registerModel.Locality">
       </span>
     </div>
     <div id="name-input-container">
       <span class="name-inputs">
-        <label for="first" class="labels">Entidad</label>
+        <label for="first" class="labels">{{'Entidad' | translate}}</label>
         <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.Entity">
       </span>
       <span class="name-inputs">
-        <label for="last" class="labels">CIF/NIF</label>
+        <label for="last" class="labels">{{'CIF/NIF' | translate}}</label>
         <input type="text" id="last" placeholder="" name="Idfiscal" class="login-input small-text" [(ngModel)]="this.registerModel.IdFiscal" >
       </span>
     </div>
     <div class="input-form-container">
-      <label for="date">Fecha de Nacimiento</label>
+      <label for="date">{{'Fecha de Nacimiento' | translate}}</label>
       <input type="date" id="date" placeholder=""  class="login-input small-text"  name="date" [(ngModel)]="this.registerModel.DataofBirth"  >
 
     </div>
     <!-- telephone number -->
     <div class="input-form-container">
-      <label for="phone">Teléfono</label>
+      <label for="phone">{{'Teléfono' | translate}}</label>
       <input type="text" id="phone" placeholder="" name="telephone" class="login-input small-text" [(ngModel)]="this.registerModel.phone">
     </div>
     <!-- Title -->
-    <h3 id="account-section-title">Información de la cuenta</h3>
+    <h3 id="account-section-title">{{'Información de la cuenta' | translate}}</h3>
     <!-- email input -->
     <div class="input-form-container">
-      <label for="email">Email</label>
+      <label for="email">{{'Email' | translate}}</label>
       <input type="email" id="email" name="email" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.Email">
     </div>
     <!-- password input -->
     <div id="password-input-container">
       <span class="password-inputs">
-        <label for="first" class="labels">Contraseña</label>
+        <label for="first" class="labels">{{'Contraseña' | translate}}</label>
         <input type="text" id="first" name="password" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.password">
       </span>
       <span class="password-inputs">
-        <label for="last" class="labels">Confirmar</label>
+        <label for="last" class="labels">{{'Confirmar' | translate}}</label>
         <input type="text" id="last" placeholder="" name="passconfirm" class="login-input small-text" [(ngModel)]="this.registerModel.confirmPassword">
       </span>
     </div>
     <!-- button here -->
-    <button (click)="onSubmit()" class="submit-button btns" type="submit">Inscribirse</button>
+    <button (click)="onSubmit()" class="submit-button btns" type="submit">{{'Inscribirse' | translate}}</button>
   </form>
-  <p class="register-link small-text">¿Ya tienes una cuenta? <a href="">Iniciar sesión</a></p>
+  <p class="register-link small-text">{{'¿Ya tienes una cuenta?' | translate}} <a href="">{{'Iniciar sesión' | translate}}</a></p>
 </div>

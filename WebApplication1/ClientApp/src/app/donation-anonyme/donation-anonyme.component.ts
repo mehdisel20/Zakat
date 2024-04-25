@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import { DonationPostModel } from '../models/DonationPost-model';
 import { JwtService } from '../services/jwt.service';
 import { TransactionService } from '../services/transaction-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-donation-anonyme',
@@ -268,8 +269,9 @@ export class DonationAnonymeComponent implements OnInit {
 
  
   donation: DonationPostModel;
+  showPaymentForm: boolean = false; 
   @ViewChild('donationForm') donationForm!: NgForm ;
-  constructor(private transactionservice: TransactionService, private jwt: JwtService) {
+  constructor(private transactionservice: TransactionService, private jwt: JwtService, private router: Router) {
     this.donation = new DonationPostModel();
 
     this.donation.transaction.dateTransaction = new Date();
@@ -284,23 +286,27 @@ export class DonationAnonymeComponent implements OnInit {
     this.cifFilled = !!this.donation.IdFiscal;
   }
   submitDonation() {
+
+    const amount = this.donation.transaction.amount;
+    this.showPaymentForm = true;
     
-    console.log(this.donation)
-    this.transactionservice.postTransaction(this.donation).subscribe(
-      (res) => {
-        Swal.fire({
-          title: '¡Operación exitosa!',
-          text: "Exitoso",
-          icon: 'success',
-        });
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: "error",
-          icon: 'error',
-        });
-      });
+    // console.log(this.donation)
+    // this.transactionservice.postTransaction(this.donation).subscribe(
+    //   (res) => {
+    //     Swal.fire({
+    //       title: '¡Operación exitosa!',
+    //       text: "Exitoso",
+    //       icon: 'success',
+    //     });
+    //     //this.router.navigate(['/payment'], { state:{amount: this.donation.transaction.amount}});
+    //   },
+    //   (err) => {
+    //     Swal.fire({
+    //       title: 'Hay un problema!!!',
+    //       text: "error",
+    //       icon: 'error',
+    //     });
+    //   });
   }
 
   ngOnInit(): void {

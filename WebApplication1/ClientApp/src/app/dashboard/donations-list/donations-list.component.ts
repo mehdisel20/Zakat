@@ -38,7 +38,7 @@ const COLUMNS_SCHEMA = [
     type: 'objectsocio',
     label: 'Número de socio CoopHalal',
   },
-  {
+  /*{
     key: 'senderAccount',
     type: 'text',
     label: 'Cuenta bancaria',
@@ -48,7 +48,7 @@ const COLUMNS_SCHEMA = [
     key: 'projectInfo',
     type: 'text',
     label: 'Proyecto',
-  },
+  },*/
  
   {
     key: 'amount',

@@ -1,7 +1,8 @@
 export class TransactionPostModel {
   amount!: number;
-  senderBankAccountNumber!: string;
-  receiverBankAccountNumber!: string;
+  //senderBankAccountNumber!: string;
+  //receiverBankAccountNumber!: string;
+  title!: string;
 
   dateTransaction!: Date;
   }
