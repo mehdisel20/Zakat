@@ -19,6 +19,26 @@ namespace Coopzakat.Migrations
                 .HasAnnotation("ProductVersion", "6.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
+            modelBuilder.Entity("Coopzakat.Data.ArchiveDonations", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("DonationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("dateArchive")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DonationId")
+                        .IsUnique();
+
+                    b.ToTable("ArchiveDonations");
+                });
+
             modelBuilder.Entity("Coopzakat.Data.BankAccount", b =>
                 {
                     b.Property<int>("Id")
@@ -66,12 +86,6 @@ namespace Coopzakat.Migrations
                     b.Property<string>("ProjectInfo")
                         .HasColumnType("longtext");
 
-                    b.Property<string>("ReceiverAccount")
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("SenderAccount")
-                        .HasColumnType("longtext");
-
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(50)");
@@ -81,6 +95,12 @@ namespace Coopzakat.Migrations
 
                     b.Property<DateTime>("dateTransaction")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("isArchived")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("title")
+                        .HasColumnType("longtext");
 
                     b.Property<int?>("userInfoId")
                         .HasColumnType("int");
@@ -138,16 +158,8 @@ namespace Coopzakat.Migrations
                     b.Property<int?>("ReceiverBankAccountId")
                         .HasColumnType("int");
 
-                    b.Property<string>("ReceiverBankAccountString")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
                     b.Property<int?>("SenderBankAccountId")
                         .HasColumnType("int");
-
-                    b.Property<string>("SenderBankAccountString")
-                        .IsRequired()
-                        .HasColumnType("longtext");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -155,6 +167,10 @@ namespace Coopzakat.Migrations
 
                     b.Property<DateTime>("dateTransaction")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
@@ -470,6 +486,17 @@ namespace Coopzakat.Migrations
                     b.HasDiscriminator().HasValue("User");
                 });
 
+            modelBuilder.Entity("Coopzakat.Data.ArchiveDonations", b =>
+                {
+                    b.HasOne("Coopzakat.Data.Donation", "donation")
+                        .WithOne("ArchiveDonations")
+                        .HasForeignKey("Coopzakat.Data.ArchiveDonations", "DonationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("donation");
+                });
+
             modelBuilder.Entity("Coopzakat.Data.BankAccount", b =>
                 {
                     b.HasOne("WebApplication1.Data.User", "User")
@@ -564,6 +591,11 @@ namespace Coopzakat.Migrations
                     b.Navigation("TransactionsReceived");
 
                     b.Navigation("TransactionsSent");
+                });
+
+            modelBuilder.Entity("Coopzakat.Data.Donation", b =>
+                {
+                    b.Navigation("ArchiveDonations");
                 });
 
             modelBuilder.Entity("Coopzakat.Data.UserInfo", b =>

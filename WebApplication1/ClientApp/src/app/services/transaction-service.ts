@@ -44,10 +44,22 @@ export class TransactionService {
 
   }
   getAllDonations(pagenumber: number, pagesize: number) {
-
     return this.http.get<any[]>(this.baseUrl + 'Donation/get-transactions?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
-
   }
+
+  getDonationsByMonth(){
+    return this.http.get<any[]>(this.baseUrl + 'Donation/ByMonth');
+  }
+  getDonationsByYear(){
+    return this.http.get<any[]>(this.baseUrl + 'Donation/ByYear');
+  };
+
+
+  GetAllArchivedDonations():Observable<any[]>{
+    return this.http.get<any[]>(this.baseUrl + 'Donation/archive');
+  }
+
+
   getAllProjects() {
 
     return this.http.get<any[]>(this.baseUrl + 'Donation/projects');
@@ -66,9 +78,15 @@ export class TransactionService {
   deletedonations(u: UpdateDonation) {
     return this.http.post(this.baseUrl + 'Donation/delete', u);
   }
+
+
+  /*deletedonation(id: number):Observable<any> {
+    // const currentdate = new Date();
+    // const el:any={id:-1,iddo:-1,date: currentdate,idarch:id}
+    return this.http.post<any>(this.baseUrl + 'Donation/archived/' + id, id);
+  }*/
   deleteprojects(id:number) {
     return this.http.post(this.baseUrl + 'Donation/deleteprojects?id='+id,"");
   }
-
-
+  
 }

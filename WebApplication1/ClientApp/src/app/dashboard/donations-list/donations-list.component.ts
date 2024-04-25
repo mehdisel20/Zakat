@@ -50,12 +50,12 @@ const COLUMNS_SCHEMA = [
     label: 'Proyecto',
   },
  
-  
   {
     key: 'amount',
     type: 'number',
     label: 'Cantidad',
   },
+
   {
     key: 'status',
     type: 'enum',
@@ -108,8 +108,6 @@ export class DonationsListComponent {
 
   loadData() {
     this.isLoading = true;
-
-
     this.transactionservice.getAllDonations(this.currentPage, this.pageSize).subscribe(
       (data: any) => {
         this.donations = data.response;
@@ -119,9 +117,9 @@ export class DonationsListComponent {
           this.paginator.pageIndex = this.currentPage;
           this.paginator.length = data.pagination.totalRecords;
         });
-
       });
 
+    
     this.isLoading = false;
 
   }
@@ -159,8 +157,6 @@ export class DonationsListComponent {
     if (filterValue == "") { this.loadData(); } else {
       console.log(filterValue);
       this.isLoading = true;
-
-
       this.transactionservice.searchTransaction(filterValue).subscribe(
         (data: any) => {
           this.dataSource.data = data;
@@ -201,9 +197,7 @@ export class DonationsListComponent {
           icon: 'success',
         });
       },
-
-
-      (err) => {
+      (err)=> {
         Swal.fire({
           title: 'Hay un problema!!!',
           text: err['error'],
@@ -211,8 +205,9 @@ export class DonationsListComponent {
         });
       }
     );
-
   }
+
+
   validateRow(id: number) {
     let arrayOfIDs: number[] = [];
 
@@ -239,23 +234,23 @@ export class DonationsListComponent {
       }
     );
   }
+  
+
   rejectRow(id: number) {
     let arrayOfIDs: number[] = [];
 
-
-
-    this.dataSource.data.filter((u) => u.id !== id).forEach((object) => {
-      arrayOfIDs.push(object.id);
-    });
+    arrayOfIDs.push(id);
     this.update.ids = arrayOfIDs;
-
     this.transactionservice.rejectdonations(this.update).subscribe(
-      (res) => {
-
-        console.log(res);
-
+      (res: any) => {
+        this.loadData();
+        Swal.fire({
+          title: 'OK!!!',
+          text: res['message'],
+          icon: 'success',
+        });
       },
-      (err) => {
+      (err)=> {
         Swal.fire({
           title: 'Hay un problema!!!',
           text: err['error'],
@@ -264,6 +259,8 @@ export class DonationsListComponent {
       }
     );
   }
+
+
   validateSelectedRows() {
     let arrayOfIDs: number[] = [];
 
@@ -310,11 +307,13 @@ export class DonationsListComponent {
     }));
   }
   handleEnum(n: number): String {
-    if (n == 0) { return "Progress"; }
+    if (n == 0) { return "Progreso"; }
     else if (n == 1) {
-      return "Approuved";
+      return "Aprobado";
 
-    } else { return "Rejected"; }
+    } else if (n==2)
+    { return "Rechazado";
+    } else {return "Cancelado";}
 
   }
   openDialog(id: string) {
@@ -324,7 +323,7 @@ export class DonationsListComponent {
     });
     console.log(this.dataSource.data.filter((u) => u.id == id));
   }
-  }
+}
 
 
 

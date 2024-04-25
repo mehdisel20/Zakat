@@ -7,7 +7,6 @@ namespace Coopzakat.Data
     public class BankAccount
     {
 
-
         public int Id { get; set; }
 
         [ForeignKey("User")]

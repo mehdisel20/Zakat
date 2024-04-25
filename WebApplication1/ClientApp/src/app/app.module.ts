@@ -4,24 +4,19 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-
 import { MatTableModule } from '@angular/material/table';
-
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatGridListModule } from '@angular/material/grid-list';
-
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatCardModule } from "@angular/material/card";
-
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './layouts/header/header.component';
 import { FooterComponent } from './layouts/footer/footer.component';
+import { FooterComponent as FooterItem } from './layouts/footer/footer.component';
 import { SidebarComponent } from './layouts/sidebar/sidebar.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AlertsComponent } from './components/alerts/alerts.component';
@@ -58,10 +53,8 @@ import { PagesBlankComponent } from './pages/pages-blank/pages-blank.component';
 import { DonationsListComponent } from './dashboard/donations-list/donations-list.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-
-
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TokenInterceptorService } from './services/token-interceptor.service';
 import { DonationComponent } from './donation/donation.component';
@@ -80,8 +73,14 @@ import { DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.co
 import { UserDetailsComponent } from './dashboard/donations-list/user-details/user-details.component';
 import { ProjectaddPopupComponent } from './projectadd-popup/projectadd-popup.component';
 import { RequestComponent } from './request/request.component';
+import { ArchiveComponent } from './dashboard/archive/archive.component';
 
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http);
+}
 
 
 @NgModule({
@@ -93,7 +92,8 @@ import { RequestComponent } from './request/request.component';
     SigninComponent,
     NavbarComponent,
     SignupComponent,
-   NavItem,
+    NavItem,
+    FooterItem,
     SidebarComponent,
     DashboardComponent,
     AlertsComponent,
@@ -138,6 +138,7 @@ import { RequestComponent } from './request/request.component';
     UserDetailsComponent,
     ProjectaddPopupComponent,
     RequestComponent,
+    ArchiveComponent,
    
     
   ],
@@ -148,7 +149,6 @@ import { RequestComponent } from './request/request.component';
     FormsModule,
     MatDialogModule,
     MatCardModule, 
-
     MatGridListModule,
     BrowserAnimationsModule,
     MatToolbarModule,
@@ -161,11 +161,17 @@ import { RequestComponent } from './request/request.component';
     MatCheckboxModule,
     MatDatepickerModule,
     MatNativeDateModule,
-
-    
-  
     MatSidenavModule,
-    MatButtonModule
+    MatButtonModule,
+
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    })
+
   ],
   providers: [{
       provide: HTTP_INTERCEPTORS,

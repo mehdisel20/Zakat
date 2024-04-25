@@ -43,7 +43,7 @@ namespace Coopzakat.Services
             SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
 
             //IMPORANT:  Your smtp login email MUST be same as your FROM address. 
-            NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
+            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "nxbi mggi vcee yykf");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
             smtp.Send(mail);
@@ -112,12 +112,12 @@ namespace Coopzakat.Services
         public async Task<bool> SendRequestMail(RequestModel requestModel)
         {
             SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
-            NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
+            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "nxbi mggi vcee yykf");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
             mail.IsBodyHtml = true;
             mail.From = new MailAddress("info@coophalal.eu");
-            mail.To.Add("oussamaseomaniak@gmail.com");
+            mail.To.Add("nahariseomaniak@gmail.com");
             mail.Subject = "Peticion del Usuario";
             var builder = new BodyBuilder();
             using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/RequestMail.cshtml"))
@@ -172,12 +172,10 @@ namespace Coopzakat.Services
         {
 
             SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
-            NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
+            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "nxbi mggi vcee yykf");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
             mail.IsBodyHtml = true;
-
-
 
             mail.From = new MailAddress("info@coophalal.eu");
             mail.To.Add(mailer.Email);
@@ -201,6 +199,5 @@ namespace Coopzakat.Services
         }
 
     }
-    
     
 }

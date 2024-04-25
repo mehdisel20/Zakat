@@ -36,7 +36,6 @@ export class LoginComponent implements OnInit {
         let tokenModel = new TokenModel(res);
         console.log(tokenModel);
         if (this.jwt.saveToken(tokenModel) && this.jwt.isConnected()) {
-
           this.router.navigateByUrl('/dashboard/global');
         }
       },

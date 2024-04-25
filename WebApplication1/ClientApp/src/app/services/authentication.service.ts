@@ -56,6 +56,10 @@ export class AuthentificationService {
     );
   }
 
+  IsLoggedIn() {
+    return localStorage.getItem('token') != null;
+  }
+
   /*forgetPassword(forgetModel: ForgetPasswordModel): Observable<Response> {
     return this.http.post<Response>(
       this.baseUrl + 'authentification/forget-password',

@@ -23,16 +23,16 @@
 }
 
 body {
-  /*height: 160vh;*/
+  height: 160vh;
 }
 
 app-root {
-  /* min-height: 100vh; */
+  /* min-height: 100vh;*/
   height: 160vh;
 }
 
 app-login {
-  height: max-content;
+ height: max-content;
 }
 
 /* reset */

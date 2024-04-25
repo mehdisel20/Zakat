@@ -40,3 +40,7 @@ h2 {
 ::ng-deep .mat-form-field-infix {
   width: 100% !important;
 }
+.archived-row {
+  background-color: #f2f2f2; /* Gris clair */
+  color: #777; /* Couleur de texte grise */
+}

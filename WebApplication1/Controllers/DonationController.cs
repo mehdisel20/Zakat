@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using System.Data;
+using System.Globalization;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -19,7 +20,7 @@ namespace Coopzakat.Controllers
 {
     [Route("[controller]")]
     [ApiController]
-    [Authorize(Roles = UserRoles.User)]
+    //[Authorize(Roles = UserRoles.User)]
     public class DonationController : ControllerBase
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
@@ -36,8 +37,7 @@ namespace Coopzakat.Controllers
         [Route("delete")]
         public async Task<ActionResult<Response>> DeleteDonation([FromBody] UpdateDonationModel update)
         {
-
-            var u = await _donationService.DeleteDonation(update.ids);
+            var u = await _donationService.DeleteDonations(update.ids);
             if (u.Status == "Success")
             {
                 return Ok(u);
@@ -45,6 +45,53 @@ namespace Coopzakat.Controllers
             else { return BadRequest(u); }
 
         }
+
+
+        /* [HttpDelete("{id}")]
+         public async Task<IActionResult> DeleteDonation(int id)
+         {
+
+             var archiveResponse = await _donationService.ArchiveDonation(id);
+             if (archiveResponse.Status == "Success")
+             {
+                 return Ok("archived successfuly");
+             }
+             else
+             {
+                 // Si l'archivage de la donation échoue, renvoyer un message d'erreur
+                 return BadRequest("Failed to archive donation");
+             }
+
+         }*/
+
+        /*[HttpPost]
+        [Route("archived/{id}")]
+        public async Task<IActionResult> DeleteAndArchiveDonation(int id )
+        {
+            var result = await _donationService.DeleteAndArchiveDonation(id);
+
+            if (result.Status == "Success")
+            {
+                return Ok("Donation archived successfully.");
+            }
+            else
+            {
+                return NotFound("Failed to  archive donation.");
+            }
+        }
+        */
+
+        [HttpGet]
+        [Route("archive")]
+        //[Authorize(Roles = UserRoles.Admin)]
+        public async Task<ActionResult<object>> GetAllArchivedDonations()
+        {
+
+            var u = await _donationService.GetAllArchivedDonations();
+            return Ok(u);
+
+        }
+
         [HttpPost]
         [Route("updateprojects")]
         public async Task<ActionResult<Response>> UpdateProjects(UpdateProjectModel updateProjectModel)
@@ -77,7 +124,6 @@ namespace Coopzakat.Controllers
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<Response>> RejectDonations([FromBody] UpdateDonationModel update)
         {
-
             var u = await _donationService.RejectDonations(update.ids);
             if (u.Status == "Success")
             {
@@ -150,7 +196,6 @@ namespace Coopzakat.Controllers
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> GetAllDonations([FromQuery] PaginationFilter filter)
         {
-
             var u = await _donationService.GetAllDonations(filter);
             return Ok(u);
 
@@ -170,12 +215,54 @@ namespace Coopzakat.Controllers
 
             var s = await _donationService.AddDonation(donationPost);
 
-
             if (s.Status == "Success")
             {
                 return Ok(s);
             }
             else { return BadRequest(s); }
         }
+
+        /*
+        [HttpGet]
+        [Route("donations-by-date")]
+        // [Authorize(Roles = UserRoles.Admin)] 
+        public async Task<ActionResult<object>> GetDonationsByDate(DateTime date)
+        {
+            try
+            {
+                var donations = await _donationService.GetDonationsByDate(date);
+                return Ok(donations);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        */
+        
+        
+        [HttpGet]
+        [Route("ByMonth")]
+        public async Task<ActionResult<object>> getNumberOfDonationsByTime()
+        {
+            var res = await _donationService.getNumberOfDonationsByMonth();
+            return Ok(res);
+        }
+
+        [HttpGet]
+        [Route("ByYear")]
+        public async Task<ActionResult<object>> getNumberOfDonationsByYear()
+        {
+            var res = await _donationService.getNumberOfDonationsByYear();
+            return Ok(res);
+        }
+
+
+
+
+
+
+
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿
+using Coopzakat.Data;
 using Coopzakat.Model;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -34,11 +35,7 @@ namespace WebApplication1.Repositories
         {
             var useridentity = await _userManager.FindByEmailAsync(email);
             var id = useridentity?.Id;
-
-
-            
-                return await _context.Users.FindAsync(id);
-            
+               return await _context.Users.FindAsync(id);
             
         }
 
@@ -127,10 +124,6 @@ namespace WebApplication1.Repositories
         }
 
 
-
-
-
-
         public async Task<bool> EmailExists(string email)
         {
             int count = await _userManager.Users.Where(u => u.Email == email)
@@ -145,7 +138,15 @@ namespace WebApplication1.Repositories
 
         public async Task<IdentityResult> DeleteUser(User user)
         {
-            return await _userManager.DeleteAsync(user);
+            var u = await _context.Users.FindAsync(user.Id);
+            if (u?.Status == Status.Progress || u?.Status == Status.Approuved || u?.Status == Status.Rejected)
+            {
+                u.Status = Status.Canceled;
+            }
+           int res =  await _context.SaveChangesAsync();
+            //return await _userManager.DeleteAsync(user);
+             return await _userManager.UpdateAsync(user); 
+            
         }
         public async Task<object> GetAllUsers(PaginationFilter filter)
         {
@@ -160,9 +161,16 @@ namespace WebApplication1.Repositories
 
             var pagination = new PaginationResponse(validFilter.PageNumber, validFilter.PageSize,
                 await _context.Users.CountAsync(),0);
-
-
             return new { response, pagination };
+        }
+
+        public async Task<int> GetApprouvedUsers()
+        {
+            var res = await _context.Users
+                .Where(u => u.Status == Status.Approuved)
+                .CountAsync();
+
+            return res;
         }
         Task<User> IUserRepository.SelectUser(LoginModel model)
         {

@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
@@ -10,6 +10,13 @@ import { BankAccountService } from '../../services/bankaccount-service';
 import { JwtService } from '../../services/jwt.service';
 import { TransactionService } from '../../services/transaction-service';
 import { UserService } from '../../services/user-service.service';
+//import { Chart } from 'chart.js';
+import * as ApexCharts from 'apexcharts';
+import Chart from 'chart.js/auto';
+import { TranslateService } from '@ngx-translate/core';
+
+
+
 
 @Component({
   selector: 'app-global',
@@ -36,7 +43,18 @@ export class GlobalComponent implements OnInit {
   userCount: any;
   bankaccount!: BankAccountModel;
   showAmountField !: any;
-  constructor(private dialog: MatDialog,private router: Router, private bankservice: BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService) {
+// ********** Chart ****************
+  dateTransaction : any[] = []; 
+  donationsByMonth : any[] = [];
+  
+  chart : any ;
+  title = 'ng-chart';
+  filterMode: string = 'Mois';
+
+
+ 
+  constructor(private dialog: MatDialog,private router: Router, private bankservice: BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService , private translateService: TranslateService) {
+
     this.userId = jwt.getConnectedUserIdcoop();
     this.userservice.getCurrentUser().subscribe(
       (data: any) => {
@@ -53,21 +71,101 @@ export class GlobalComponent implements OnInit {
       }
     );*/
     this.loadData();
+    this.updateFilterMode();
    
+    }
+
+    updateFilterMode() {
+      const translationKey = this.filterMode === 'Mois' ? 'Mois' : 'Annee';
+      this.filterMode = this.translateService.instant(translationKey);
     }
  
 
   ngOnInit(): void {
     this.breakpoint = (window.innerWidth <= 1060) ? 2 : 3; 
     this.breakpoint = (window.innerWidth <= 740) ? 1 : this.breakpoint;
-
-
-    var s = document.createElement("script");
+   
+   /* var s = document.createElement("script");
     s.type = "text/javascript";
     s.src = "../assets/js/main.js";
-    this.elementRef.nativeElement.appendChild(s);
-
+    this.elementRef.nativeElement.appendChild(s);*/
+    this.initChart();
+    this.updateChart();
   }
+
+  initChart() {
+    this.chart = new Chart('canvas', {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: 'donations',
+            data: [],
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        scales: {
+          x: {
+            grid: {
+              display: false
+            }
+          },
+          y: {
+            grid: {
+              display: true
+            },
+            beginAtZero: true,
+          },
+        },
+      },
+    });
+  }
+
+
+
+
+  setFilterMode(mode: string) {
+    this.filterMode = mode;
+    this.updateChart();
+  }
+
+
+updateChart() {
+  if (this.filterMode === 'Mois') {
+    this.transactionservice.getDonationsByMonth().subscribe((dons: any[]) => {
+      this.updateGraphData(dons);
+    });
+  } else if (this.filterMode === 'Annee') {
+    this.transactionservice.getDonationsByYear().subscribe((dons: any[]) => {
+      this.updateGraphData(dons);
+    });
+  }
+}
+
+  updateGraphData(data: any[]) {
+    const labels = [];
+    const donations = [];
+
+    if (this.filterMode === 'Mois') {
+      labels.push(...data.map(d => {
+        const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+        return monthNames[d.month - 1];
+      }));
+    } else if (this.filterMode === 'Annee') {
+      labels.push(...data.map(d => d.year));
+    }
+
+    donations.push(...data.map(d => d.number));
+
+    this.chart.data.labels = labels;
+    this.chart.data.datasets[0].data = donations;
+    this.chart.update();
+  }
+   
+
   loadData() {
     this.transactionservice.getAllProjects().subscribe(
       (data: any) => {
@@ -75,11 +173,18 @@ export class GlobalComponent implements OnInit {
         console.log(data);
       }
     );
-    this.userservice.getAllUsers(1, 10).subscribe(
+   /*this.userservice.getAllUsers(1, 10).subscribe(
       (data: any) => {
-        this.userCount = data.pagination.totalRecords;
+        
+        //this.userCount = data.pagination.totalRecords;
+        
       }
-    );
+    );*/
+    this.userservice.GetApprouvedUsers().subscribe(
+      (data : any) => {
+        this.userCount = data;
+      }
+    )
     this.transactionservice.userdonations(0, 5).subscribe(
       (dono: any) => {
         this.donations = dono.response;
@@ -89,14 +194,16 @@ export class GlobalComponent implements OnInit {
       (dono: any) => {
         this.donationsCount = dono.pagination.totalRecords;
         this.soldeCount = dono.pagination.soldeTotal;
-
-
-      }); }
+      }); 
+    
+    
+    }
   onResize(event: any) {
     this.breakpoint = (window.innerWidth <= 1060) ? 2 : 3; 
     this.breakpoint = (window.innerWidth <= 740) ? 1 : this.breakpoint;
-
  }
+
+
   deleteProjects(id: number) {
     this.transactionservice.deleteprojects(id).subscribe(
       (res: any) => {
@@ -123,8 +230,6 @@ export class GlobalComponent implements OnInit {
           icon: 'error',
         });
       });
-    
-
   }
   showUpdate(id:number) {
     this.showAmountField = id;
@@ -145,14 +250,11 @@ export class GlobalComponent implements OnInit {
         this.projectpost.Balance = result.balance;
         this.projectpost.Description = result.description;
 
-
-
         this.transactionservice.postProjects(this.projectpost).subscribe(
           (res: any) => {
             this.loadData();
           }
         );
-       
       }
     });
   }
@@ -161,9 +263,9 @@ export class GlobalComponent implements OnInit {
     if (n == 0) { return "Progress"; }
     else if (n == 1) {
       return "Approuved";
-
-    } else { return "Rejected"; }
-
+    } else if (n==2)
+    { return "Rejected";
+    } else {return "Canceled";}
   }
 
 

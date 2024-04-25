@@ -1,0 +1,59 @@
+{
+    "CoopHalal": "CoopHalal",
+    "selectlanguage": "selectlanguage",
+    "English": "English",
+    "French": "French",
+    "Spanish": "Spanish",
+    "You have 4 new notifications": "You have 4 new notifications",
+    "View all": "View all",
+    "Lorem Ipsum": "Lorem Ipsum",
+    "Atque rerum nesciunt": "Atque rerum nesciunt",
+    "Sit rerum fuga": "Sit rerum fuga",
+    "Dicta reprehenderit": "Dicta reprehenderit",
+    "Show all notifications": "Show all notifications",
+    "Mi perfil": "My profile",
+    "Ayuda": "Help",
+    "Desconectar": "Disconnect",
+    "Panel": "Panel",
+
+
+    
+  "Home": "Home",
+  "Saldo Total": "Total balance",
+  "Número de donaciones": "Number of donations",
+  "Número de usarios": "Number of users",
+  "Add" : "Add",
+  "Balance": "Balance",
+  "Goal": "Goal",
+  "ADD": "ADD",
+  "Donaciones" : "donations",
+  "Recent Dono": "Recent Donation",
+  "Usuario": "User",
+  "Fecha": "Date",
+  "Motivo": "Reason",
+  "Cantidad": "Amount",
+  "Estado": "Status",
+  "Filtrer par": "Filter by",
+  "Filtrer par Mois" : "Filter by Month",
+  "Filtrer par Annee" : "Filter by year",
+  "Mois": "Month",
+  "Annee": "Year" , 
+
+
+
+  "Usuarios": "Users",
+  "Añadir donación": "Add donation",
+
+
+
+  "Buscar": "Search",
+  "Reject All": "Reject All",
+  "Accept All": "Accept All",
+  "Validar": "Validate",
+  "Rechazar": "Reject",
+  "Eliminar": "Delete",
+  "Detalles": "Details",
+  "Anónimo": "Anonymous",
+  "Done": "Done"
+  }
+  

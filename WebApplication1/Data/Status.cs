@@ -5,7 +5,8 @@
         {
             Progress,
             Approuved,
-            Rejected
+            Rejected,
+            Canceled
         }
     
 }

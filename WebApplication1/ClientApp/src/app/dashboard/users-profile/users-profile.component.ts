@@ -99,6 +99,7 @@ export class UsersProfileComponent implements OnInit {
   
 
 
+  
   removeImage() {
    
     this.userservice.deleteImage(this.idCurrentUser).subscribe(

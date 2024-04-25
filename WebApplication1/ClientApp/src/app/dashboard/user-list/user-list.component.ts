@@ -92,7 +92,6 @@ export class UserListComponent implements OnInit {
           this.paginator.pageIndex = this.currentPage;
           this.paginator.length = data.pagination.totalRecords;
         });
-
       });
 
     this.isLoading = false;
@@ -318,12 +317,12 @@ export class UserListComponent implements OnInit {
     }));
   }
   handleEnum(n: number): String {
-    if (n == 0) { return "Progress"; }
+    if (n == 0) { return "Progreso"; }
     else if (n == 1) {
-      return "Approuved";
-
-    } else { return "Rejected"; }
-
+      return "Aprobado";
+    } else if (n==2)
+    { return "Rechazado";
+    } else {return "Cancelado";}
   }
 
 }
