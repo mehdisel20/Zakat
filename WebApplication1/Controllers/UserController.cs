@@ -150,7 +150,8 @@ namespace Coopzakat.Controllers
 
             // Generate a unique filename for the uploaded image
             var fileName = $"{Guid.NewGuid()}{Path.GetExtension(filePost.file.FileName)}";
-            var filePath = uploadDirectory + "/" + fileName;
+            //var filePath = uploadDirectory + "/" + fileName;
+            var filePath = Path.Combine(uploadDirectory, fileName);
 
             // Save the uploaded image to the server
             using (var stream = new FileStream(filePath, FileMode.Create))

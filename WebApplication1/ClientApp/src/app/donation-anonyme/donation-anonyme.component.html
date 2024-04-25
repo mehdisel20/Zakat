@@ -122,16 +122,15 @@
                     <div *ngIf="donationForm.controls['accounts'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Se requiere el Numero de la cuenta bancaria' | translate}}</div>
                   </div>
                 </div>
-              </div>
-              <!--<div class="row">
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label for="form_cif">Numero de la cuenta bancaria de destino :</label>
-                    <input type="text" class="form-control" id="account" name="accountr" [(ngModel)]="this.donation.transaction.receiverBankAccountNumber" required>
-                    <div *ngIf="donationForm.controls['accountr'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el Numero de la cuenta bancaria de destino</div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="form_cif">Numero de la cuenta bancaria de destino :</label>
+                      <input type="text" class="form-control" id="account" name="accountr" [(ngModel)]="this.donation.transaction.receiverBankAccountNumber" required>
+                      <div *ngIf="donationForm.controls['accountr'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el Numero de la cuenta bancaria de destino</div>
 
+                    </div>
                   </div>
-                </div>
 
               </div>  -->
               <div class="row">
@@ -152,5 +151,7 @@
       </div>
     </div>
   </div>
-</section>
-<app-footer></app-footer>
+
+</main>
+<p>Footer comes here</p>
+

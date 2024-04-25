@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Coopzakat.Migrations
 {
-    public partial class PrjArch : Migration
+    public partial class LastMigration : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -109,10 +109,7 @@ namespace Coopzakat.Migrations
                     Description = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Balance = table.Column<double>(type: "double", nullable: false),
-                    Amount = table.Column<double>(type: "double", nullable: false),
-                    DateCreation = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    DateUpdateBalance = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    isArchived = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                    Amount = table.Column<double>(type: "double", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -311,29 +308,6 @@ namespace Coopzakat.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Notifications",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Message = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Timestamp = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    UserId = table.Column<string>(type: "varchar(255)", nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Notifications", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Notifications_AspNetUsers_UserId",
-                        column: x => x.UserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id");
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
                 name: "Donations",
                 columns: table => new
                 {
@@ -352,8 +326,7 @@ namespace Coopzakat.Migrations
                     ReceiverAccount = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<string>(type: "nvarchar(50)", nullable: false),
-                    dateTransaction = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    isArchived = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                    dateTransaction = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -460,11 +433,6 @@ namespace Coopzakat.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Notifications_UserId",
-                table: "Notifications",
-                column: "UserId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Transactions_BankAccountId",
                 table: "Transactions",
                 column: "BankAccountId");
@@ -494,9 +462,6 @@ namespace Coopzakat.Migrations
 
             migrationBuilder.DropTable(
                 name: "Donations");
-
-            migrationBuilder.DropTable(
-                name: "Notifications");
 
             migrationBuilder.DropTable(
                 name: "Projects");

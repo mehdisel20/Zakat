@@ -23,10 +23,7 @@
 }
 
 body {
-  /*height: 160vh;
-   background-image: url("./assets/img/Back_ground_zakat2.jpg") !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;*/
+  height: 160vh;
 }
 
 app-root {

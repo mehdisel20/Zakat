@@ -1,7 +1,7 @@
 import {HttpClient, HttpUrlEncodingCodec} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { environment } from 'src/environments/environment.prod';
 import { EmailUpdateModel } from '../models/email-update-model';
 import { PasswordUpdateModel } from '../models/password-update-model';
@@ -12,18 +12,29 @@ import { Userpost } from '../models/user-post';
 
 
 
+
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
+  //baseApiUrl: string = "http://localhost:45855";
   readonly baseUrl = environment.apiUrl;
   readonly baseUrl_Coop = environment.apiUrlCoop;
   progressNumber : number;
+  jwt: any;
 
   constructor(private http: HttpClient) {
     this.progressNumber = 0;
   }
-  getCurrentUser() { return this.http.get(this.baseUrl + 'User/current-user'); }
+
+  ///////////////////////////////////////////
+  
+
+
+  getCurrentUser():Observable<any>{ 
+    return this.http.get<any>(this.baseUrl + 'User/current-user'); 
+  }
+
   setProgressNumber(count: number)
   {
     this.progressNumber = count;
@@ -54,9 +65,17 @@ export class UserService {
     formData.append('file', file);
     formData.append('userId', userId);
 
-    // Make the HTTP POST request to upload the image
-    return this.http.post(this.baseUrl + `user/addimg`, formData);
+    //return this.http.post(this.baseUrl + `user/addimg`, formData);
+    return this.http.post<any>('http://localhost:45855/user/addimg', formData);
+    
   }
+  
+  deleteImage(userId: string): Observable<any> {
+    //return this.http.post<any>(`${this.baseUrl}/user/deleteimg?userId=${userId}`, null);
+    console.log('Méthode deleteImage appelée avec userId:', userId);
+    return this.http.post<any>(`${this.baseUrl}user/deleteimg`, { userId });
+  }
+  
 
   validateUsers(u: Userpost): Observable<Response> {
     return this.http.post<Response>(this.baseUrl + `user/validate`, u);
