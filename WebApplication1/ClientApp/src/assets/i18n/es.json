@@ -15,6 +15,7 @@
     "Ayuda": "Ayuda",
     "Desconectar": "Desconectar", 
 
+    "Add Project" : "Agregar proyecto",
 
 
     "Panel": "Panel",
@@ -51,6 +52,114 @@
     "Eliminar": "Eliminar",
     "Detalles": "Detalles",
     "Anónimo": "Anónimo",
-    "Done": "Hecho"
-  }
+    "Done": "Hecho", 
+    "Progress": "Progreso",
+    "Approved": "Aprobado",
+    "Rejected": "Rechazado",
+    "Cancelled": "Cancelado",
+    "Progreso": "Progreso",
+    "Aprobado": "Aprobado",
+    "Rechazado": "Rechazado",
+    "Cancelado": "Cancelado",
+
+    "Cuenta bancaria": "Cuenta bancaria",
+    "Número de socio CoopHalal":"Número de socio CoopHalal",
+
+    "Detalles de usuario": "Détails de l'utilisateur",
+    "Nombre:": "Nom :",
+    "Primer Nombre:": "Prénom :",
+    "Apellido:": "Nom de famille :",
+    "Fecha de nacimiento:": "Date de naissance :",
+    "Teléfono:": "Téléphone :",
+    "Email:": "Email :",
+    "Dirección:": "Adresse :",
+    "Localidad:": "Localité :",
+    "País:": "Pays :",
+    "Entidad:": "Entité :",
+    "CIF/NIF:": "CIF/NIF :",
+    "NIE/DNI/Pas:": "NIE/DNI/Passeport :",
+
+
+    "Rechazar todo": "Rechazar todo",
+    "Aceptar todo": "Aceptar todo",
+    
+    
+    "Profile": "Perfil",
+  "Perfil": "Perfil",
+  "General": "General",
+  "Editar Perfil": "Editar perfil",
+  "Cambiar la contraseña": "Cambiar contraseña",
+  "Detalles del perfil": "Detalles del perfil",
+  "Nombre completo": "Nombre completo",
+  "Número social": "Número social",
+  "Email": "Email",
+  "Teléfono": "Teléfono",
+  "Profile Image": "Imagen de perfil",
+  "Upload new profile image": "Subir nueva imagen de perfil",
+  "Remove my profile image": "Eliminar mi imagen de perfil",
+  "Full Name": "Nombre completo",
+  "Phone": "Teléfono",
+  "Save Changes": "Guardar cambios",
+  "Email Notifications": "Notificaciones por correo electrónico",
+  "Changes made to your account": "Cambios realizados en su cuenta",
+  "Information on new products and services": "Información sobre nuevos productos y servicios",
+  "Marketing and promo offers": "Ofertas de marketing y promoción",
+  "Security alerts": "Alertas de seguridad",
+  "Current Password": "Contraseña actual",
+  "New Password": "Nueva contraseña",
+  "Confirm New Password": "Confirmar nueva contraseña",
+  "Change Password": "Cambiar contraseña",
+  "La contraseña ingresada debe contener al menos un carácter especial, un número, una letra minúscula, una letra mayúscula y tiene una longitud de al menos 8 caracteres." : "La contraseña debe contener al menos un carácter especial, un número, una letra minúscula, una letra mayúscula y tener una longitud mínima de 8 caracteres.",
+  "Contraseña actual" :"Contraseña actual" ,
+  "Nueva contraseña" : "Nueva contraseña",
+  "Volver a ingresar nueva contraseña" : "Volver a ingresar nueva contraseña",
+
+
+
+  "Numero de la cuenta bancaria :": "Número de cuenta bancaria:",
+  "Numero de la cuenta bancaria de destino :": "Número de cuenta bancaria de destino:",
+  "Proyecto": "Proyecto",
+  "Cantidad a aportar": "Cantidad a aportar",
+  "Enviar": "Enviar",
+  "especificar si algun proyecto en concreto te interesa": "Especifique si está interesado en algún proyecto específico",
+  "Please, leave us a message.": "Por favor, déjanos un mensaje.",
+
+
+  "Name": "Nombre",
+  "Save": "Guardar",
+
+
+  "Iniciar sesión o hacer una donación ahora": "Iniciar sesión o hacer una donación ahora",
+  "Nombre de pila": "Nombre de pila",
+  "Apellido": "Apellido",
+  "NIE/DNI/Pas": "NIE/DNI/Passeport",
+  "Fecha de Nacimiento": "Fecha de Nacimiento",
+  "País": "País",
+  "Teléfonos": "Teléfonos",
+  "Dirección": "Dirección",
+  "Localidad": "Localidad",
+  "Entidad": "Entidad",
+  "CIF/NIF": "CIF/NIF",
+  "Numero de la cuenta bancaria": "Numero de la cuenta bancaria",
+
+
+
+  "Coop Halal Servicio en línea": "Coop Halal Servicio en línea",
+  "Nuestro uso de cookies": "Nuestro uso de cookies",
+  "Ubícanos": "Ubícanos",
+  "Contacta con nosotros": "Contacta con nosotros",
+  "Política de privacidad": "Política de privacidad",
+  "Inscribirse": "Inscribirse",
+  "Iniciar sesión": "Iniciar sesión",
+  "Acceso": "Acceso",
+  "Contraseña": "Contraseña",
+  "¿Recuperar contraseña?": "¿Olvidaste tu contraseña?",
+  "Crear una nueva cuenta": "Crear una nueva cuenta",
+
+  "Diseñado por": "Diseñado por",
+  "Objectif Atteint": "Objetivo alcanzado",
+  "Update" :"Actualizar"
+
+
+}
   

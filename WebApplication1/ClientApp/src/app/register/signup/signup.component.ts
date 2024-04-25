@@ -13,6 +13,9 @@ import { JwtService } from '../../services/jwt.service';
 })
 export class SignupComponent {
   registerModel: RegisterModel;
+  idFiscalFilled: boolean = false;
+  cifFilled: boolean = false;
+  EntidadFilled : boolean = false;
 
   constructor(private authService: AuthentificationService,
     private router: Router,
@@ -68,6 +71,18 @@ export class SignupComponent {
         });
       }
     );
+  }
+
+  onIdFiscalChange() {
+    this.idFiscalFilled = !!this.registerModel.IdFiscalNiDi;
+  }
+
+  onCifChange() {
+    this.cifFilled = !!this.registerModel.IdFiscal;
+  }
+
+  onEntidadChange() {
+    this.EntidadFilled = !!this.registerModel.Entity;
   }
 
 }

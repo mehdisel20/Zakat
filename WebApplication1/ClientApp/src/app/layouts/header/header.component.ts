@@ -4,6 +4,7 @@ import { JwtService } from 'src/app/services/jwt.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-service.service';
 import { TranslateService } from '@ngx-translate/core';
+import { NotificationService } from 'src/app/services/notification.service';
 
 @Component({
   selector: 'app-header',
@@ -15,39 +16,58 @@ export class HeaderComponent implements OnInit {
   Image: any;
   lang: any;
   public selectedLanguage: string | undefined;
-
+  //public notifications: any[] = [];
+  notifications: string[] = [];
   public languages = [
     { name: 'English', code: 'en', flag: 'us' },
     { name: 'French', code: 'fr', flag: 'fr' },
     { name: 'German', code: 'de', flag: 'de' },
     { name: 'Spanish', code: 'es', flag: 'es' }
   ];
+
+  isAdmin: any;
+
   constructor(@Inject(DOCUMENT) private document: Document,
   private router: Router,
-    private jwt: JwtService,private userservice:UserService , private translateService:TranslateService) {
-   userservice.getCurrentUser().subscribe(
+    private jwt: JwtService,
+    private userservice:UserService,
+    private translateService:TranslateService,
+    private notificationService: NotificationService,
+) {
+  userservice.getCurrentUser().subscribe(
     (user: any) => {
-       this.name = user.name;
-       this.userservice.getUserImg(user.id).subscribe((data) => {
-         this.Image = this.createImageFromBlob(data);
-       },
-         (error) => {
-           if (error.status === 404) {
-             // Handle the case where no image is found (404 response)
-             this.Image = "assets/img/user.jpg";
-           } else {
-             // Handle other errors
-             console.error(error);
-           }
-         });
-     });
-    
-   
+      this.isAdmin = user.isAdmin;
+    });
   }
-
+ 
+ 
   ngOnInit(): void {
     this.lang = localStorage.getItem('lang') || 'en';
+   
+    this.notificationService.getNotifications().subscribe(notification => {
+
+      this.notifications.push(notification);
+     console.log("notiiif ", this.notifications);
+    });
   }
+  loadNotifications(): void {
+    this.userservice.getCurrentUser().subscribe(
+      (user: any) => {
+        this.name = user.name;
+        this.userservice.getUserImg(user.id).subscribe((data) => {
+          this.Image = this.createImageFromBlob(data);
+        },
+        (error) => {
+          if (error.status === 404) {
+            this.Image = "assets/img/user.jpg";
+          } else {
+            console.error(error);
+          }
+        });
+      });
+  }  
+
+
   sidebarToggle()
   {
     //toggle sidebar function
@@ -81,54 +101,15 @@ export class HeaderComponent implements OnInit {
     window.location.reload();
 
    // window.location.pathname=localStorage.getItem('path')?.toString() ?? " ";
-
   }
+
+  goToDonationsList(){
+    this.router.navigate(['/dashboard/donations']);
+  }
+
+  goToUsersList(){
+    this.router.navigate(['/dashboard/users']);
+  }
+
+
 }
-
-
-/*
-import { Component, OnInit } from '@angular/core';
-import { AuthentificationService } from 'src/app/services/authentication.service';
-
-export interface DialogData {
-  animal: string;
-}
-
-@Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
-})
-export class HeaderComponent implements OnInit {
-  lang: any;
-  public selectedLanguage: string | undefined;
-
-  public languages = [
-    { name: 'English', code: 'en', flag: 'us' },
-    { name: 'French', code: 'fr', flag: 'fr' },
-    { name: 'German', code: 'de', flag: 'de' },
-    { name: 'Spanish', code: 'es', flag: 'es' }
-  ];
-  constructor( private authentificationService: AuthentificationService) {
-  }
-  ngOnInit() {
-    this.lang = localStorage.getItem('lang') || 'en';
-  }
-  onEdit() {
-    window.scrollTo(0, 0);
-  }
-
-  isLoggedIn(): boolean {
-    return this.authentificationService.IsLoggedIn();
-  }
-  public selectLanguage(language: string): void {
-    this.selectedLanguage = language;
-    // You can perform additional actions when a language is selected
-    console.log('Selected language:', language);
-  }
-  changeLanguage(lang: any) {
-    localStorage.setItem('lang', lang);
-    window.location.reload();
-  }
-}
-*/

@@ -103,7 +103,7 @@
             </div>
           </div>
           <!-- component.html -->
-          <div style="margin-top:30px;margin-bottom:20px;">
+          <!-- <div style="margin-top:30px;margin-bottom:20px;">
             <mat-grid-list [cols]="breakpoint" rowHeight="1:1" gutterSize="1px"  (window:resize)="onResize($event)">
               <mat-grid-tile *ngFor="let project of projects" >
                 <mat-card class="project-card" >
@@ -113,7 +113,7 @@
                   <mat-card-content>
                     <p>{{ project.description }}</p>
                   </mat-card-content>
-                  <mat-card-footer>
+                  <mat-card-footer *ngIf="isAdmin">
                     <div class="card-footer-content">
                       <div class="balance-info">{{'Balance' | translate}}: {{ project.balance }}</div>
                       <div class="goal-info">{{'Goal' | translate}}: {{ project.amount }}</div>
@@ -141,13 +141,91 @@
               </mat-grid-tile>
             </mat-grid-list>
             <div class="add-button-container">
-              <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">{{'Add' | translate}}</button>
+              <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">{{'Add Project' | translate}}</button>
             </div>
+          </div> -->
+        <div class="col-12" >
+          <div class="card recent-sales overflow-auto">
+            <div class="card-body">
+              <h5 class="card-title">{{'Projects' | translate}}</h5>
+              <div class="table-responsive">
+                
+                <table class="table table-borderless datatable" >
+                  <thead>
+                    <tr>
+                      <th>{{'Project Name' | translate}}</th>
+                      <th>{{'Description' | translate}}</th>
+                      <th *ngIf="isAdmin">{{'Balance' | translate}}</th>
+                      <th *ngIf="isAdmin">{{'Goal' | translate}}</th>
+                      <th *ngIf="isAdmin">{{'Update' | translate}}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let project of projects" [ngClass]="{'archived-row':project.isArchived}" >
+                      <td>{{ project.name }}</td>
+                      <td>{{ project.description }}</td>
+                      <td *ngIf="isAdmin">{{ project.balance }}</td>
+                      <td *ngIf="isAdmin">{{ project.amount }}</td>
+                     <!-- <td *ngIf="isAdmin">
+                        <ng-container *ngIf="!project.isArchived; else archivedProject">
+                            <button mat-icon-button color="warn" (click)="deleteProjects(project.id)" class="delete-button">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                            <button mat-icon-button color="primary" class="edit-funds-button" (click)="showUpdate(project.id)">
+                              <mat-icon>edit_circle</mat-icon>
+                            </button>
+                            <div *ngIf="showAmountField==project.id" class="amount-field">
+                              <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
+                            </div>
+                            <mat-form-field *ngIf="showAmountField==project.id" >
+                              <mat-label>{{'Update Balance' | translate}}</mat-label>
+                              <input matInput type="number" [(ngModel)]="uproject.balance">
+                            </mat-form-field>
+                          </ng-container>
+                          <ng-template #archivedProject>
+        
+                            <span>Ce projet a été supprimé</span>
+                          </ng-template>
+                      </td>-->
+                      <td *ngIf="isAdmin">
+                        <ng-container *ngIf="!project.isArchived; else archivedProject">
+                          <button mat-icon-button color="primary" class="edit-funds-button" (click)="showUpdate(project.id)">
+                            <mat-icon>edit_circle</mat-icon>
+                          </button>
+                          <div *ngIf="showAmountField==project.id" class="amount-field">
+                            <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
+                          </div>
+                          <mat-form-field *ngIf="showAmountField==project.id" >
+                            <mat-label>{{'Update Balance' | translate}}</mat-label>
+                            <input matInput type="number" [(ngModel)]="uproject.balance">
+                          </mat-form-field>
+                      
+                        </ng-container>
+                        <ng-template #archivedProject>
+                          <span>{{'Objectif Atteint' | translate}}</span>
+                        </ng-template>
+                      </td>
+                      
+                    </tr>
+                  </tbody>
+                </table>
+                <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                   [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page">
+                </mat-paginator>                
+              </div>
+              
           </div>
+        </div>
+        <div class="add-button-container">
+          <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">{{'Add Project' | translate}}</button>
+        </div>
+          </div>
+          
+          
 
 
           <!--->  <div class="col-xxl-4 col-xl-6"> <button>ADD DONATION</button></div> -->
-          <div class="col-12">
+           <div class="col-12" *ngIf="!user.isAdmin">
             <div class="card recent-sales overflow-auto">
 
               <div class="card-body">
@@ -174,24 +252,44 @@
                 </table>
               </div>
             </div>
-          </div>
+          </div> 
          <!-- <div id="AlineChart"></div> 
 
          <button mat-raised-button color="primary" (click)="toggleFilterMode()">Filtrer par {{ filterMode }}</button> -->
-         <div class="dropdown">
-          <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-           {{'Filtrer par' | translate}} {{ filterMode }}
-          </button>
-          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">{{'Filtrer par Mois' | translate}}</a></li>
-            <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">{{'Filtrer par Annee' | translate}}</a></li>
-          </ul>
-        </div>
+         <div *ngIf="user.isAdmin" class="haha">
+            <div class="dropdown">
+              <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+              {{'Filtrer par' | translate}} {{ filterMode }}
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">{{'Filtrer par Mois' | translate}}</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">{{'Filtrer par Annee' | translate}}</a></li>
+              </ul>
+            </div>
+        <!-- *****************************date Time picker **************************************-->
+
+       
+            <div *ngIf="filtrerParMois">
+              <mat-form-field appearance="fill">
+                <mat-label>Enter a date range</mat-label>
+                <mat-date-range-input [rangePicker]="picker" (dateChange)="updateDates()">
+                  <input matStartDate placeholder="Start date" [(ngModel)]="startDate" (ngModelChange)="updateDates()">
+                  <input matEndDate placeholder="End date" [(ngModel)]="endDate" (ngModelChange)="updateDates()">
+                </mat-date-range-input>
+                <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker></mat-date-range-picker>
+              </mat-form-field>
+          </div>
         
+        <!-- ***************************************************************************-->
          <div>
           <canvas id="canvas">{{chart}}</canvas>
-        <!--  <canvas id="canvas2">{{chart}}</canvas>-->
         </div>
+        </div>
+        
+      
+
         </div>
         </div>
     </div>

@@ -29,9 +29,11 @@ namespace Coopzakat.Controllers
         private readonly IMailService _mailService;
 
 
-        public UserController(IMailService mailService,
-           UserManager<IdentityUser> userManager, ApplicationDbContext d, IUserService userService
-            )
+        public UserController(
+            IMailService mailService,
+           UserManager<IdentityUser> userManager,
+           ApplicationDbContext d,
+           IUserService userService )
         {
             _userManager = userManager;
             _d = d;
@@ -39,6 +41,7 @@ namespace Coopzakat.Controllers
             _mailService = mailService;
 
         }
+
         [HttpGet("search/{value}")]
         [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<IEnumerable<User>>> GetBy(string value)
@@ -53,9 +56,10 @@ namespace Coopzakat.Controllers
                 return NotFound(ex.Message);
             }
         }
+
+
         [HttpGet]
         [Route("current-user")]
-
         public async Task<IActionResult> GetCurrentUserAsync()
         {
             // Get the current user identity from the JWT token
@@ -93,7 +97,7 @@ namespace Coopzakat.Controllers
         [Route("get-users")]
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> GetAllDonations([FromQuery] PaginationFilter filter)
-        {
+        { 
             var u = await _userService.GetAllUsers(filter);
             return Ok(u);
         }
@@ -109,6 +113,8 @@ namespace Coopzakat.Controllers
             }
             else return BadRequest();
         }
+
+
         [HttpPost]
         [Route("sendrequest")]
         [AllowAnonymous]
@@ -121,6 +127,8 @@ namespace Coopzakat.Controllers
             }
             else return BadRequest("problem sending message");
         }
+
+
         [HttpPost]
         [Route("addimg")]
         public async Task<IActionResult> UploadImage([FromForm] FilePost filePost)
@@ -129,14 +137,11 @@ namespace Coopzakat.Controllers
             {
                 return BadRequest("No file uploaded.");
             }
-
             var user = await _d.Users.FirstOrDefaultAsync(u => u.Id == filePost.userId);
-
             if (user == null)
             {
                 return NotFound("User not found.");
             }
-
             // Choose the directory to save the uploaded images
             var uploadDirectory = "./Uploads";
 
@@ -159,6 +164,8 @@ namespace Coopzakat.Controllers
 
             return Ok(new { message = "Image uploaded successfully." });
         }
+
+
         [HttpGet]
         [Route("getimg")]
         public async Task<IActionResult> GetImage(string userId)
@@ -191,6 +198,7 @@ namespace Coopzakat.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
         [HttpPost]
         [Route("deleteimg")]
         public async Task<ActionResult<Response>> DeleteImage(string userId)
@@ -206,6 +214,8 @@ namespace Coopzakat.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+
         [HttpPost("reject")]
         [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<Response>> RejectUsers([FromBody] UserPostModel userPostModel)
@@ -235,6 +245,8 @@ namespace Coopzakat.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+
         [HttpPut("update/password")]
         public async Task<ActionResult<Response>> ChangeUserPassword([FromBody] PasswordUpdateModel model)
         {
@@ -248,6 +260,8 @@ namespace Coopzakat.Controllers
                 return BadRequest(ex.Data);
             }
         }
+
+
         [HttpPut("update/email")]
         public async Task<ActionResult<Response>> ChangeUserEmail([FromBody] EmailUpdateModel model)
         {
@@ -261,6 +275,8 @@ namespace Coopzakat.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+
         [HttpPut("update/info")]
         public async Task<ActionResult<Response>> ChangeUserInfo([FromBody] UserInfoModel model)
         {
@@ -291,7 +307,6 @@ namespace Coopzakat.Controllers
                     return "application/octet-stream"; // Default content type for unknown file types
             }
         }
-
 
     }
 }

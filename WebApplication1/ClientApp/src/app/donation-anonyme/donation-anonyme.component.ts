@@ -14,6 +14,7 @@ import { TransactionService } from '../services/transaction-service';
 export class DonationAnonymeComponent implements OnInit {
   idFiscalFilled: boolean = false;
   cifFilled: boolean = false;
+  EntidadFilled : boolean = false;
   countries: Countries[] = [
   { code: "AF", code3: "AFG", name: "Afghanistan", number: "004" },
   { code: "AL", code3: "ALB", name: "Albania", number: "008" },
@@ -283,6 +284,11 @@ export class DonationAnonymeComponent implements OnInit {
   onCifChange() {
     this.cifFilled = !!this.donation.IdFiscal;
   }
+
+  onEntidadChange() {
+    this.EntidadFilled = !!this.donation.Entity;
+  }
+  
   submitDonation() {
     
     console.log(this.donation)

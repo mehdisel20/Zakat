@@ -154,7 +154,7 @@ namespace WebApplication1.Repositories
 
             var response = await _context.Users
 
-
+            .Where(u => !u.IsAdmin)
             .OrderByDescending(d => d.DateCreated)
             .Skip((validFilter.PageNumber) * validFilter.PageSize)
             .Take(validFilter.PageSize).ToListAsync();

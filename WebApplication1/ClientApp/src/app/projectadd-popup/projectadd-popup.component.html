@@ -1,7 +1,7 @@
 <h2>Add Project</h2>
 <form id="project-form-control" #f="ngForm" name="formp" novalidate (submit)="saveForm()">
   <mat-form-field>
-    <input name="projectname" matInput placeholder="Name" [(ngModel)]="name">
+    <input name="projectname" matInput placeholder="{{'Name' | translate}}" [(ngModel)]="name">
   </mat-form-field>
 
   <mat-form-field>

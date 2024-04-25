@@ -1,4 +1,5 @@
 
+using Coopzakat.Hubs;
 using Coopzakat.Repositories;
 using Coopzakat.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -35,6 +36,7 @@ builder.Services.AddAuthentication(options =>
     options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
 })
 
+
 // Adding Jwt Bearer
 .AddJwtBearer(options =>
 {
@@ -58,12 +60,18 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IDonationRepository, DonationRepository>();
 builder.Services.AddScoped<IDonationService, DonationService>();
 builder.Services.AddScoped<IMailService, MailService>();
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
+
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     options.JsonSerializerOptions.WriteIndented = true;
 });
+
+
+builder.Services.AddSignalR();
 // Swagger/OpenAPI 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -81,10 +89,20 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles();
 
 app.UseRouting();
+
 app.UseAuthentication();
 app.UseAuthorization();
+
+/*app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllers();
+    endpoints.MapHub<NotificationHub>("/notificationHub");
+   // endpoints.MapHub<NotificationHub>("/notificationHub/negotiate");
+});*/
+app.MapHub<NotificationHub>("/notificationHub");
 
 app.MapControllers();
 
 app.MapFallbackToFile("index.html");
+
 app.Run();

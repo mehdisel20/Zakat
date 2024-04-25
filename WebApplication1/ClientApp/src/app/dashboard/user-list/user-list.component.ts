@@ -6,6 +6,7 @@ import Swal from 'sweetalert2';
 import { Userpost } from '../../models/user-post';
 import { JwtService } from '../../services/jwt.service';
 import { UserService } from '../../services/user-service.service';
+import { TranslateService } from '@ngx-translate/core';
 const COLUMNS_SCHEMA = [
   {
     key: 'isSelected',
@@ -66,7 +67,7 @@ export class UserListComponent implements OnInit {
   user: any;
   userpost: Userpost;
 
-  constructor(private userservice: UserService, private jwt: JwtService, public dialog: MatDialog) {
+  constructor(private userservice: UserService, private jwt: JwtService, public dialog: MatDialog, private translateService: TranslateService) {
     this.userpost = new Userpost;
    // this.userpost.token = this.jwt.getTokencoop();
 
@@ -78,6 +79,7 @@ export class UserListComponent implements OnInit {
         } else {  }
       });
 
+      
   }
 
   loadData() {
@@ -93,6 +95,7 @@ export class UserListComponent implements OnInit {
           this.paginator.length = data.pagination.totalRecords;
         });
       });
+
 
     this.isLoading = false;
 
@@ -317,12 +320,12 @@ export class UserListComponent implements OnInit {
     }));
   }
   handleEnum(n: number): String {
-    if (n == 0) { return "Progreso"; }
+    if (n == 0) { return this.translateService.instant('Progreso');}
     else if (n == 1) {
-      return "Aprobado";
+      return  this.translateService.instant('Aprobado');
     } else if (n==2)
-    { return "Rechazado";
-    } else {return "Cancelado";}
+    { return this.translateService.instant('Rechazado');
+    } else {return this.translateService.instant('Cancelado');}
   }
 
 }

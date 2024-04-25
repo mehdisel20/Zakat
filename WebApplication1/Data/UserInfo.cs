@@ -3,7 +3,7 @@
     public class UserInfo
     {
         public int Id { get; set; }
-public Donation Donation { get; set; }
+        public Donation Donation { get; set; }
         public String? FirstName { get; set; }
         public String? LastName { get; set; }
         public String? DataofBirth { get; set; }

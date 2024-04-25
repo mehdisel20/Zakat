@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
@@ -14,6 +14,12 @@ import { UserService } from '../../services/user-service.service';
 import * as ApexCharts from 'apexcharts';
 import Chart from 'chart.js/auto';
 import { TranslateService } from '@ngx-translate/core';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
+
+
+
 
 
 
@@ -24,6 +30,8 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./global.component.css']
 })
 export class GlobalComponent implements OnInit {
+
+ 
   cards = [
     { title: 'Card 1', content: 'Content 1' },
     { title: 'Card 2', content: 'Content 2' },
@@ -49,8 +57,22 @@ export class GlobalComponent implements OnInit {
   
   chart : any ;
   title = 'ng-chart';
-  filterMode: string = 'Mois';
+  filterMode: string = 'Annee';
+  filtrerParMois: boolean = false;
+  startDate: Date = new Date();
+  endDate: Date = new Date();
 
+  isAdmin: any;
+  @ViewChild(MatPaginator)paginator!: MatPaginator;
+  isLoading = false;
+  totalRows = 0;
+  pageSize = 5;
+  currentPage = 0;
+  pageSizeOptions: number[] = [5, 10, 25, 100];
+  dataSource: MatTableDataSource<any> = new MatTableDataSource();
+
+
+  
 
  
   constructor(private dialog: MatDialog,private router: Router, private bankservice: BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService , private translateService: TranslateService) {
@@ -70,29 +92,74 @@ export class GlobalComponent implements OnInit {
         this.bankaccount = data;
       }
     );*/
+    userservice.getCurrentUser().subscribe(
+      (user: any) => {
+        this.isAdmin = user.isAdmin;
+      });
+      
     this.loadData();
     this.updateFilterMode();
    
     }
 
-    updateFilterMode() {
-      const translationKey = this.filterMode === 'Mois' ? 'Mois' : 'Annee';
-      this.filterMode = this.translateService.instant(translationKey);
-    }
- 
+    
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     this.breakpoint = (window.innerWidth <= 1060) ? 2 : 3; 
     this.breakpoint = (window.innerWidth <= 740) ? 1 : this.breakpoint;
-   
-   /* var s = document.createElement("script");
-    s.type = "text/javascript";
-    s.src = "../assets/js/main.js";
-    this.elementRef.nativeElement.appendChild(s);*/
+
+    /*this.signalRService.startConnection();
+    console.log('coneeeeeeeeeeeeexion done');
+    this.signalRService.addNotificationListener((user: string, message: string) => {
+      console.log("notifffffffffff",`${user}: ${message}`);
+    });*/
+    /*this.signalRService.startConnection();
+    console.log('coneeeeeeeeeeeeexion done');
+    var notification;
+    this.signalRService.addNotificationListener((user: string, message: string) => {
+      notification= `${user}: ${message}`;
+      console.log(`${user}: ${message}`);
+    });
+    console.log('after notiiiiif', notification);
+*/
+
+
+
+    const userData = await this.userservice.getCurrentUser().toPromise();
+    this.user = userData;
+    console.log("current user !!!!!!!");
+    console.log(this.user);
+
+
+    /*this.dataSource.paginator = this.paginator;
+    this.loadData();*/
+
     this.initChart();
     this.updateChart();
+    
+    
   }
 
+  
+ 
+  updateFilterMode() {
+    const translationKey = this.filterMode === 'Mois' ? 'Mois' : 'Annee';
+    this.filterMode = this.translateService.instant(translationKey);
+  }
+
+  updateDates(): void {
+    this.updateChart();
+  }
+  
+
+  formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0'); 
+    const day = date.getDate().toString().padStart(2, '0'); 
+    return `${year}-${month}-${day}`;
+  }
+
+  
   initChart() {
     this.chart = new Chart('canvas', {
       type: 'line',
@@ -103,7 +170,17 @@ export class GlobalComponent implements OnInit {
             label: 'donations',
             data: [],
             borderWidth: 1,
+            borderColor : 'green',
+            backgroundColor : 'green',
           },
+          {
+            label: 'Solde ',
+            data: [],
+            borderWidth: 1,
+            borderColor : '#F33810',
+            backgroundColor: 'rgb(205, 92, 92)',
+            
+          }
         ],
       },
       options: {
@@ -122,34 +199,56 @@ export class GlobalComponent implements OnInit {
         },
       },
     });
+
   }
-
-
 
 
   setFilterMode(mode: string) {
     this.filterMode = mode;
     this.updateChart();
+    if (mode === 'Mois') {
+      this.filtrerParMois = true;
+    } else {
+      this.filtrerParMois = false;
+    }
   }
 
 
 updateChart() {
-  if (this.filterMode === 'Mois') {
-    this.transactionservice.getDonationsByMonth().subscribe((dons: any[]) => {
-      this.updateGraphData(dons);
-    });
+  if (this.filterMode === 'Mois' && this.startDate && this.endDate) {
+      this.transactionservice.GetNumberOfDonationsByMonth(this.formatDate(this.startDate), this.formatDate(this.endDate)).subscribe(
+        (dons: any[]) => {
+          this.updateGraphData(dons);
+        },
+        (error) => {
+          console.error('Erreur lors de la récupération des données :', error);
+        }
+      );
+    /*this.transactionservice.getSoldeByMonth(this.formatDate(this.startDate), this.formatDate(this.endDate)).subscribe((solde: any[]) => {
+      this.updateGraphSolde(solde);
+    }); */
+    
+    this.transactionservice.getBalanceByMonth(this.formatDate(this.startDate), this.formatDate(this.endDate)).subscribe((soldeBalance: any[]) => {
+      this.updateGraphSoldeBalance(soldeBalance);
+    }); 
+    
   } else if (this.filterMode === 'Annee') {
     this.transactionservice.getDonationsByYear().subscribe((dons: any[]) => {
       this.updateGraphData(dons);
     });
+    this.transactionservice.getBalanceByYear().subscribe((solde: any[]) => {
+      this.updateGraphSoldeBalance(solde);
+    });
   }
 }
+
+
 
   updateGraphData(data: any[]) {
     const labels = [];
     const donations = [];
 
-    if (this.filterMode === 'Mois') {
+    if (this.filterMode === 'Mois' ) {
       labels.push(...data.map(d => {
         const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
         return monthNames[d.month - 1];
@@ -164,22 +263,48 @@ updateChart() {
     this.chart.data.datasets[0].data = donations;
     this.chart.update();
   }
-   
+
+  /*updateGraphSolde(data: any[]) {
+    const solde = [];
+    if (this.filterMode === 'Annee') {
+      solde.push(...data.map(d => d.solde));
+    }
+  
+    this.chart.data.datasets[1].data = solde;
+    this.chart.update();
+  }
+*/
+ 
+  
+  updateGraphSoldeBalance(data: any[]) {
+    const balance = [];
+  
+    if (this.filterMode === 'Mois') {
+      balance.push(...data.map(d => d.balance));
+    } else if (this.filterMode === 'Annee') {
+      balance.push(...data.map(d => d.balance));
+    }
+  
+    this.chart.data.datasets[1].data = balance;
+    this.chart.update();
+  }
 
   loadData() {
-    this.transactionservice.getAllProjects().subscribe(
+    this.isLoading = true;
+    /*this.transactionservice.getAllProjects().subscribe(
       (data: any) => {
         this.projects = data;
         console.log(data);
       }
-    );
-   /*this.userservice.getAllUsers(1, 10).subscribe(
+    );*/
+  /* this.userservice.getAllUsers(1, 10).subscribe(
       (data: any) => {
         
         //this.userCount = data.pagination.totalRecords;
         
       }
     );*/
+   
     this.userservice.GetApprouvedUsers().subscribe(
       (data : any) => {
         this.userCount = data;
@@ -195,8 +320,26 @@ updateChart() {
         this.donationsCount = dono.pagination.totalRecords;
         this.soldeCount = dono.pagination.soldeTotal;
       }); 
+
+    this.transactionservice.getAllProjects(this.currentPage, this.pageSize).subscribe(
+      (data:any) => {
+        //this.dataSource.data = data.response;
+        console.log("dataaaaaa",data);
+        this.projects = data.response;
+        this.totalRows= data.pagination.totalRecords;
+        console.log(this.projects);
+       
+      }
+    );
     
+    this.isLoading = false;
     
+    }
+    pageChanged(event: PageEvent) {
+      console.log({ event });
+      this.pageSize = event.pageSize;
+      this.currentPage = event.pageIndex;
+      this.loadData();
     }
   onResize(event: any) {
     this.breakpoint = (window.innerWidth <= 1060) ? 2 : 3; 
@@ -204,7 +347,7 @@ updateChart() {
  }
 
 
-  deleteProjects(id: number) {
+ /* deleteProjects(id: number) {
     this.transactionservice.deleteprojects(id).subscribe(
       (res: any) => {
         this.loadData();
@@ -215,21 +358,87 @@ updateChart() {
           icon: 'error',
         });
       });
-}
-  updateProject(id: number) {
-    this.uproject.id = id;
-    this.transactionservice.updateProject(this.uproject).subscribe(
+  }*/ 
+ /* deleteProjects(id: number) {
+    this.transactionservice.deleteprojects(id).subscribe(
       (res: any) => {
+        const deletedProjectIndex = this.projects.findIndex(project => project.id === id);
+        if (deletedProjectIndex !== -1) {
+          this.projects[deletedProjectIndex].isArchived = true; // Marquer le projet comme supprimé
+        }
         this.loadData();
-
       }, (err) => {
-        console.log(err);
         Swal.fire({
           title: 'Hay un problema!!!',
           text: err.error['message'],
           icon: 'error',
         });
       });
+  }*/
+
+  deleteProjects(id: number) {
+    // Afficher une boîte de dialogue de confirmation
+    Swal.fire({
+      title: 'Êtes-vous sûr de vouloir supprimer ce projet ?',
+      text: "Cette action est irréversible !",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Oui, supprimer !',
+      cancelButtonText: 'Annuler'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Si l'utilisateur clique sur "Oui, supprimer", effectuer la suppression
+        this.transactionservice.deleteprojects(id).subscribe(
+          (res: any) => {
+            const deletedProjectIndex = this.projects.findIndex(project => project.id === id);
+            if (deletedProjectIndex !== -1) {
+              this.projects[deletedProjectIndex].isArchived = true; // Marquer le projet comme supprimé
+            }
+            this.loadData();
+            Swal.fire(
+              'Projet supprimé !',
+              'Le projet a été supprimé avec succès.',
+              'success'
+            );
+          }, (err) => {
+            // En cas d'erreur lors de la suppression, afficher un message d'erreur
+            Swal.fire({
+              title: 'Erreur',
+              text: err.error['message'],
+              icon: 'error',
+            });
+          }
+        );
+      }
+    });
+  }
+  
+  updateProject(id: number) {
+    this.uproject.id = id;
+    const difference = this.uproject.balance - this.projects.find(p => p.id === id)?.balance;
+
+    if (this.soldeCount !== undefined  && ((this.soldeCount> difference) || (this.soldeCount == difference))) {
+      this.transactionservice.updateProject(this.uproject).subscribe(
+        (res: any) => {
+          this.loadData();
+
+        }, (err) => {
+          console.log(err);
+          Swal.fire({
+            title: 'Hay un problema!!!',
+            text: err.error['message'],
+            icon: 'error',
+          });
+        });
+    }else{
+      Swal.fire({
+        title: 'Solde insuffisant',
+        text: 'Votre solde est insuffisant pour effectuer cette opération.',
+        icon: 'error',
+      });
+    }
   }
   showUpdate(id:number) {
     this.showAmountField = id;
@@ -250,11 +459,28 @@ updateChart() {
         this.projectpost.Balance = result.balance;
         this.projectpost.Description = result.description;
 
-        this.transactionservice.postProjects(this.projectpost).subscribe(
-          (res: any) => {
-            this.loadData();
-          }
-        );
+        if (this.soldeCount !== undefined && ((this.soldeCount >this.projectpost.Balance )|| (this.soldeCount == this.projectpost.Balance) )) {
+          // Si le solde est suffisant, effectuez l'appel API pour ajouter le projet
+          this.transactionservice.postProjects(this.projectpost).subscribe(
+            (res: any) => {
+              this.loadData();
+            },
+            (err) => {
+              console.error(err);
+              Swal.fire({
+                title: 'Erreur',
+                text: err.error['message'],
+                icon: 'error',
+              });
+            }
+          );
+        } else {
+          Swal.fire({
+            title: 'Solde insuffisant',
+            text: 'Votre solde est insuffisant pour effectuer cette opération.',
+            icon: 'error',
+          });
+        }
       }
     });
   }
@@ -267,6 +493,8 @@ updateChart() {
     { return "Rejected";
     } else {return "Canceled";}
   }
+
+  
 
 
 }

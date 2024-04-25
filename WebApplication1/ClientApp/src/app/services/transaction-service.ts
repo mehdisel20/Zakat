@@ -50,21 +50,38 @@ export class TransactionService {
   getDonationsByMonth(){
     return this.http.get<any[]>(this.baseUrl + 'Donation/ByMonth');
   }
+
+  GetNumberOfDonationsByMonth(startDate : String, endDate : String){
+    return this.http.get<any[]>(this.baseUrl + 'Donation/ByMonth?startDate=' + startDate + '&endDate=' + endDate);
+  }
   getDonationsByYear(){
     return this.http.get<any[]>(this.baseUrl + 'Donation/ByYear');
   };
+  getBalanceByYear(){
+    return this.http.get<any[]>(this.baseUrl + 'Donation/BalanceByYear' );
+  }
 
+  getSoldeByMonth(startDate : String, endDate : String){
+    return this.http.get<any[]>(this.baseUrl+ 'Donation/SoldeByMonth?startDate=' + startDate + '&endDate=' +endDate);
+  }
+  
+  getBalanceByMonth(startDate : String, endDate : String){
+    return this.http.get<any[]>(this.baseUrl+ 'Donation/BalanceByMonth?startDate=' + startDate + '&endDate=' +endDate);
+  }
 
   GetAllArchivedDonations():Observable<any[]>{
     return this.http.get<any[]>(this.baseUrl + 'Donation/archive');
   }
 
 
-  getAllProjects() {
-
+  /*getAllProjects() {
     return this.http.get<any[]>(this.baseUrl + 'Donation/projects');
-
+  }*/
+ 
+  getAllProjects(pagenumber: number, pagesize: number) {
+    return this.http.get<any[]>(this.baseUrl + 'Donation/get-projects?PageNumber=' + pagenumber + '&PageSize=' + pagesize);
   }
+  
   validatedonations(u: UpdateDonation) {
     return this.http.post(this.baseUrl + 'Donation/validate', u);
   }

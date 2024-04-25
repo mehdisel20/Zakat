@@ -12,11 +12,11 @@ namespace WebApplication1.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Transaction> Transactions { get; set; }
         public DbSet<Donation> Donations { get; set; }
-        public DbSet <ArchiveDonations> ArchiveDonations { get; set; }
         public DbSet<Project> Projects { get; set; }
 
         public DbSet<BankAccount> BankAccounts { get; set; }
         public DbSet<UserInfo> UserInfos { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
 
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
@@ -42,11 +42,7 @@ namespace WebApplication1.Data
             .WithOne(b=>b.userInfo)
             .HasForeignKey<Donation>(u => u.userInfoId);
 
-            builder.Entity<ArchiveDonations>()
-            .HasOne(ad => ad.donation) // ArchiveDonation a une Donation
-            .WithOne(d => d.ArchiveDonations) // Donation a une ArchiveDonation
-            .HasForeignKey<ArchiveDonations>(ad => ad.DonationId); // Clé étrangère dans ArchiveDonation
-
+           
 
             base.OnModelCreating(builder);
             

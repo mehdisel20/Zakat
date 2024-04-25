@@ -14,7 +14,8 @@
     "Mi perfil": "Mon profil",
     "Ayuda": "Aide",
     "Desconectar": "Déconnexion" ,
-
+    
+    "Add Project" : "Ajouter Projet",
 
 
     "Panel": "Panel",
@@ -51,7 +52,117 @@
     "Eliminar": "Supprimer",
     "Detalles": "Détails",
     "Anónimo": "Anonyme",
-    "Done": "Terminé"
+    "Done": "Terminé",
+    "Progress": "Progrès",
+    "Approved": "Approuvé",
+    "Rejected": "Rejeté",
+    "Cancelled": "Annulé",
+
+    "Progreso": "Progrès",
+    "Aprobado": "Approuvé",
+    "Rechazado": "Rejeté",
+    "Cancelado": "Annulé",
+
+    "Cuenta bancaria": "Compte bancaire",
+    "Número de socio CoopHalal":"Numéro de membre CoopHalal",
+
+  "Detalles de usuario": "Détails de l'utilisateur",
+  "Nombre:": "Nom :",
+  "Primer Nombre:": "Prénom :",
+  "Apellido:": "Nom de famille :",
+  "Fecha de nacimiento:": "Date de naissance :",
+  "Teléfono:": "Téléphone :",
+  "Email:": "Email :",
+  "Dirección:": "Adresse :",
+  "Localidad:": "Localité :",
+  "País:": "Pays :",
+  "Entidad:": "Entité :",
+  "CIF/NIF:": "CIF/NIF :",
+  "NIE/DNI/Pas:": "NIE/DNI/Passeport :",
+
+
+  "Rechazar todo": "Rejeter tout",
+  "Aceptar todo": "Accepter tout", 
+
+
+
+  "Profile": "Profil",
+  "Perfil": "Profil",
+  "General": "Général",
+  "Editar Perfil": "Modifier le profil",
+  "Cambiar la contraseña": "Changer le mot de passe",
+  "Detalles del perfil": "Détails du profil",
+  "Nombre completo": "Nom complet",
+  "Número social": "Numéro social",
+  "Email": "Email",
+  "Teléfono": "Téléphone",
+  "Profile Image": "Image de profil",
+  "Upload new profile image": "Télécharger une nouvelle image de profil",
+  "Remove my profile image": "Supprimer mon image de profil",
+  "Full Name": "Nom complet",
+  "Phone": "Téléphone",
+  "Email Notifications": "Notifications par email",
+  "Changes made to your account": "Modifications apportées à votre compte",
+  "Information on new products and services": "Informations sur les nouveaux produits et services",
+  "Marketing and promo offers": "Offres marketing et promotionnelles",
+  "Security alerts": "Alertes de sécurité",
+  "Save Changes": "Sauvegarder les modifications",
+  "Current Password": "Mot de passe actuel",
+  "New Password": "Nouveau mot de passe",
+  "Confirm New Password": "Confirmer le nouveau mot de passe",
+  "Change Password": "Changer le mot de passe",
+  "La contraseña ingresada debe contener al menos un carácter especial, un número, una letra minúscula, una letra mayúscula y tiene una longitud de al menos 8 caracteres." : "Le mot de passe doit contenir au moins un caractère spécial, un chiffre, une lettre minuscule, une lettre majuscule et avoir une longueur minimale de 8 caractères.",
+  "Contraseña actual" :"Mot de passe actuel" ,
+  "Nueva contraseña" : "Nouveau mot de passe",
+  "Volver a ingresar nueva contraseña" : "Retapez le nouveau mot de passe", 
+
+
+  "Numero de la cuenta bancaria :": "Numéro de compte bancaire :",
+  "Numero de la cuenta bancaria de destino :": "Numéro de compte bancaire de destination :",
+  "Proyecto": "Projet",
+  "Cantidad a aportar": "Montant à contribuer",
+  "Enviar": "Envoyer",
+  "especificar si algun proyecto en concreto te interesa": "Spécifiez si vous êtes intéressé par un projet spécifique",
+  "Please, leave us a message.": "Veuillez nous laisser un message.",
+
+
+  "Name": "Nom",
+  "Save": "Enregistrer",
+
+
+
+  "Iniciar sesión o hacer una donación ahora": "Connectez-vous ou faites un don maintenant",
+  "Nombre de pila": "Prénom",
+  "Apellido": "Nom de famille",
+  "NIE/DNI/Pas": "NIE/DNI/Passeport",
+  "Fecha de Nacimiento": "Date de naissance",
+  "País": "Pays",
+  "Teléfonos": "Téléphone",
+  "Dirección": "Adresse",
+  "Localidad": "Localité",
+  "Entidad": "Entité",
+  "CIF/NIF": "CIF/NIF",
+  "Numero de la cuenta bancaria": "Numéro de compte bancaire",
+
+
+
+  "Coop Halal Servicio en línea": "Service en ligne Coop Halal",
+  "Nuestro uso de cookies": "Notre utilisation des cookies",
+  "Ubícanos": "Localisez-nous",
+  "Contacta con nosotros": "Contactez-nous",
+  "Política de privacidad": "Politique de confidentialité",
+  "Inscribirse": "S'inscrire",
+  "Iniciar sesión": "Se connecter",
+
+  "Acceso": "Accès",
+  "Contraseña": "Mot de passe",
+  "¿Recuperar contraseña?": "Mot de passe oublié ?",
+  "Crear una nueva cuenta": "Créer un nouveau compte",
+
+  "Diseñado por": "Conçu par",
+  "Objectif Atteint": "Objectif Atteint",
+  "Update" :"Mise à jour"
+
 
   }
   

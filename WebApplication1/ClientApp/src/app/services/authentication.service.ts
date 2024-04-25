@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import {Injectable} from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 
 import {environment} from 'src/environments/environment.prod';
 
@@ -9,6 +9,7 @@ import { LoginModel2 } from '../models/login-model2';
 import {RegisterModel} from '../models/register-model';
 
 import {TokenModel} from '../models/token-model';
+import { NotificationService } from './notification.service';
 
 @Injectable({
   providedIn: 'root',
@@ -17,7 +18,7 @@ export class AuthentificationService {
   readonly baseUrl = environment.apiUrl;
   readonly baseUrl2 = "http://localhost:33124/";
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient , private notificationService: NotificationService) {
   }
   register(registerModel: RegisterModel): Observable<Response> {
     return this.http.post<Response>(

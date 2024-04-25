@@ -10,5 +10,7 @@ namespace Coopzakat.Model
         public double Balance { get; set; }
       
         public double Amount { get; set; }
+        public DateTime DateCreation { get; set; } = DateTime.Now;
+        public DateTime DateUpdateBalance { get; set; } = DateTime.Now;
     }
 }

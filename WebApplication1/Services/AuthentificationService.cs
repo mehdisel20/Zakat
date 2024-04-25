@@ -35,7 +35,6 @@ namespace WebApplication1.Services
 
         public async Task<Response> Register(RegisterModel model)
         {
-
             var userExists = await _userRepository.SelectByEmail(model.Email);
             if (userExists != null)
             {

@@ -13,7 +13,7 @@
                   <div class="row">
                     <div class="col-md-12">
                       <div class="form-group">
-                        <label for="form_cif">Numero de la cuenta bancaria :</label>
+                        <label for="form_cif">{{'Numero de la cuenta bancaria' |translate }} :</label>
                         <input type="text" class="form-control" id="account" name="accountbank" [(ngModel)]="this.donation.transaction.senderBankAccountNumber" required>
                       </div>
                     </div>
@@ -22,7 +22,7 @@
                   <div class="row">
                     <div class="col-md-12">
                       <div class="form-group">
-                        <label for="form_cif">Numero de la cuenta bancaria de destino :</label>
+                        <label for="form_cif">{{'Numero de la cuenta bancaria de destino' |translate}} :</label>
                         <input type="text" class="form-control" id="account" name="account" [(ngModel)]="this.donation.transaction.receiverBankAccountNumber" required>
                       </div>
                     </div>
@@ -31,8 +31,8 @@
                   <div class="row">
                     <div class="col-md-12">
                       <div class="form-group">
-                        <label for="form_message">Proyecto</label>
-                        <textarea id="form_message" name="message" class="form-control" placeholder="especificar si algun proyecto en concreto te interesa" rows="4" required="required" data-error="Please, leave us a message." [(ngModel)]="this.donation.projectinfo"></textarea>
+                        <label for="form_message">{{'Proyecto' |translate}}</label>
+                        <textarea id="form_message" name="message" class="form-control" placeholder="{{'especificar si algun proyecto en concreto te interesa' |translate}}" rows="4" required="required" data-error="Please, leave us a message." [(ngModel)]="this.donation.projectinfo"></textarea>
                       </div>
 
                     </div>
@@ -40,8 +40,8 @@
 
                       <div class="col-md-6">
                         <div class="form-group">
-                          <label for="form_amount">Cantidad a aportar</label>
-                          <input id="form_amount" type="number" name="amount" step="0.01" class="form-control" placeholder="Cantidad a aportar" required="required" data-error="required." [(ngModel)]="this.donation.transaction.amount">
+                          <label for="form_amount">{{'Cantidad a aportar' | translate}}</label>
+                          <input id="form_amount" type="number" name="amount" step="0.01" class="form-control" placeholder="{{'Cantidad a aportar' | translate}}" required="required" data-error="required." [(ngModel)]="this.donation.transaction.amount">
                         </div>
                       </div>
                     </div>

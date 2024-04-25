@@ -212,3 +212,11 @@ hr.divider {
 }
 
 
+#MenuButton {
+    border-radius: 43.9px;
+    border: 1px solid #4FD894;
+    border-width: 1px;
+    white-space: nowrap;
+    font-family: "Montserrat", sans-serif;
+    color: #010351;
+  }

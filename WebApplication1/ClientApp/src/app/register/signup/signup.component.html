@@ -16,7 +16,7 @@
     <div id="name-input-container">
       <span class="name-inputs">
         <label for="first" class="labels">NIE/DNI/Pas</label>
-        <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.IdFiscalNiDi">
+        <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.IdFiscalNiDi" (ngModelChange)="onIdFiscalChange()" [disabled]="cifFilled || EntidadFilled">
       </span>
       <span class="name-inputs">
         <label for="last" class="labels">País</label>
@@ -36,11 +36,11 @@
     <div id="name-input-container">
       <span class="name-inputs">
         <label for="first" class="labels">Entidad</label>
-        <input type="text" name="name" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.Entity">
+        <input type="text" name="suname" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled">
       </span>
       <span class="name-inputs">
         <label for="last" class="labels">CIF/NIF</label>
-        <input type="text" id="last" placeholder="" name="Idfiscal" class="login-input small-text" [(ngModel)]="this.registerModel.IdFiscal" >
+        <input type="text" id="last" placeholder="" name="Idfiscal" class="login-input small-text" [(ngModel)]="this.registerModel.IdFiscal" (ngModelChange)="onCifChange()" [disabled]="idFiscalFilled" >
       </span>
     </div>
     <div class="input-form-container">

@@ -1,11 +1,12 @@
-﻿
-using Coopzakat.Data;
+﻿using Coopzakat.Data;
+using Coopzakat.Hubs;
 using Coopzakat.Model;
 using Coopzakat.Repositories;
 using Coopzakat.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Newtonsoft.Json.Linq;
 using System.Data;
 using System.Globalization;
@@ -27,11 +28,16 @@ namespace Coopzakat.Controllers
 
         public IDonationService _donationService;
         private readonly UserManager<IdentityUser> _userManager;
-        public DonationController(IDonationService donationService, IHttpContextAccessor httpContextAccessor, UserManager<IdentityUser> userManager)
+        private readonly INotificationService _notificationService;
+        private readonly IHubContext<NotificationHub> _notificationHubContext;
+        public DonationController(IDonationService donationService, IHttpContextAccessor httpContextAccessor, UserManager<IdentityUser> userManager, INotificationService notificationService,
+             IHubContext<NotificationHub> notificationHubContext)
         {
             _donationService = donationService;
             _httpContextAccessor = httpContextAccessor;
             _userManager = userManager;
+            _notificationService = notificationService;
+            _notificationHubContext = notificationHubContext;
         }
         [HttpPost]
         [Route("delete")]
@@ -47,39 +53,6 @@ namespace Coopzakat.Controllers
         }
 
 
-        /* [HttpDelete("{id}")]
-         public async Task<IActionResult> DeleteDonation(int id)
-         {
-
-             var archiveResponse = await _donationService.ArchiveDonation(id);
-             if (archiveResponse.Status == "Success")
-             {
-                 return Ok("archived successfuly");
-             }
-             else
-             {
-                 // Si l'archivage de la donation échoue, renvoyer un message d'erreur
-                 return BadRequest("Failed to archive donation");
-             }
-
-         }*/
-
-        /*[HttpPost]
-        [Route("archived/{id}")]
-        public async Task<IActionResult> DeleteAndArchiveDonation(int id )
-        {
-            var result = await _donationService.DeleteAndArchiveDonation(id);
-
-            if (result.Status == "Success")
-            {
-                return Ok("Donation archived successfully.");
-            }
-            else
-            {
-                return NotFound("Failed to  archive donation.");
-            }
-        }
-        */
 
         [HttpGet]
         [Route("archive")]
@@ -91,20 +64,8 @@ namespace Coopzakat.Controllers
             return Ok(u);
 
         }
-
-        [HttpPost]
-        [Route("updateprojects")]
-        public async Task<ActionResult<Response>> UpdateProjects(UpdateProjectModel updateProjectModel)
-        {
-
-            var u = await _donationService.UpdateProjects(updateProjectModel);
-            if (u.Status == "Success")
-            {
-                return Ok(u);
-            }
-            else { return BadRequest(u); }
-
-        }
+        
+        
         [HttpPost]
         [Route("validate")]
         [Authorize(Roles = UserRoles.Admin)]
@@ -117,8 +78,9 @@ namespace Coopzakat.Controllers
                 return Ok(u);
             }
             else { return BadRequest(u); }
-
         }
+
+
         [HttpPost]
         [Route("reject")]
         [Authorize(Roles = UserRoles.Admin)]
@@ -132,6 +94,8 @@ namespace Coopzakat.Controllers
             else { return BadRequest(u); }
 
         }
+
+
         [HttpGet("search/{value}")]
         [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<IEnumerable<Donation>>> GetBy(string value)
@@ -146,60 +110,83 @@ namespace Coopzakat.Controllers
                 return NotFound(ex.Message);
             }
         }
+
+
         [HttpGet]
         [Route("userdonations")]
         [Authorize(Roles = UserRoles.User)]
         public async Task<ActionResult<object>> GetDonations([FromQuery] PaginationFilter filter)
         {
-
             var u = await _donationService.GetDonationsByUserId(filter);
             return Ok(u);
-
         }
+
+
         [HttpGet]
         [Route("projects")]
-        [Authorize(Roles = UserRoles.Admin)]
+       // [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> GetProjects()
         {
-
             var u = await _donationService.GetProjects();
             return Ok(u);
-
         }
+
+        [HttpGet]
+        [Route("get-projects")]
+        //[Authorize(Roles = UserRoles.Admin)]
+        public async Task<ActionResult<object>> GetAllProjects([FromQuery] PaginationFilter filter)
+        {
+            var u = await _donationService.GetAllProjects(filter);
+            return Ok(u);
+        }
+        
         [HttpPost]
         [Route("addprojects")]
-        [Authorize(Roles = UserRoles.Admin)]
+        //[Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> AddProjects(ProjectPost project)
         {
-
             var u = await _donationService.AddProjects(project);
-            return Ok(u);
-
+            if (u.Status == "Success")
+            {
+                return Ok(u);
+            }
+            else { return BadRequest("solde insuffisant !"); }
         }
+
+        [HttpPost]
+        [Route("updateprojects")]
+        public async Task<ActionResult<Response>> UpdateProjects(UpdateProjectModel updateProjectModel)
+        {
+            var u = await _donationService.UpdateProjects(updateProjectModel);
+            if (u.Status == "Success")
+            {
+                return Ok(u);
+            }
+            else { return BadRequest("solde insuffisant !"); }
+        }
+
         [HttpPost]
         [Route("deleteprojects")]
         [Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> DeleteProjects(int id)
         {
-
             var u = await _donationService.DeleteProjects(id);
             if (u.Status == "Success")
             {
                 return Ok(u);
             }
             else { return BadRequest(u); }
-
         }
 
         [HttpGet]
         [Route("get-transactions")]
-        [Authorize(Roles = UserRoles.Admin)]
+        //[Authorize(Roles = UserRoles.Admin)]
         public async Task<ActionResult<object>> GetAllDonations([FromQuery] PaginationFilter filter)
         {
             var u = await _donationService.GetAllDonations(filter);
             return Ok(u);
-
         }
+
         [HttpPost]
         [Route("add-donation")]
         [AllowAnonymous]
@@ -207,45 +194,36 @@ namespace Coopzakat.Controllers
         {
             return Ok();
         }
+
+
         [HttpPost]
         [Route("add-transaction")]
         [AllowAnonymous]
         public async Task<ActionResult<Transaction>> AddTransaction(DonationPost donationPost)
         {
-
             var s = await _donationService.AddDonation(donationPost);
-
             if (s.Status == "Success")
             {
-                return Ok(s);
+                var notificationInsertResult = await _notificationService.InsertNewDonationNotification();
+                if (notificationInsertResult.Status == "Success")
+                {
+                    await _notificationHubContext.Clients.All.SendAsync("ReceiveNotificationDonation", "New Donation received " );
+                    return Ok(s);
+                }
+                else
+                {
+                    return BadRequest(new { Message = "Error while inserting notification" });
+                }
             }
             else { return BadRequest(s); }
         }
-
-        /*
-        [HttpGet]
-        [Route("donations-by-date")]
-        // [Authorize(Roles = UserRoles.Admin)] 
-        public async Task<ActionResult<object>> GetDonationsByDate(DateTime date)
-        {
-            try
-            {
-                var donations = await _donationService.GetDonationsByDate(date);
-                return Ok(donations);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-        }
-        */
         
         
         [HttpGet]
         [Route("ByMonth")]
-        public async Task<ActionResult<object>> getNumberOfDonationsByTime()
+        public async Task<ActionResult<object>> getNumberOfDonationsByTime(DateTime startDate, DateTime endDate)
         {
-            var res = await _donationService.getNumberOfDonationsByMonth();
+            var res = await _donationService.GetNumberOfDonationsByMonth( startDate,  endDate);
             return Ok(res);
         }
 
@@ -258,11 +236,32 @@ namespace Coopzakat.Controllers
         }
 
 
+        [HttpGet]
+        [Route("BalanceByMonth")]
+        public async Task<ActionResult<object>> getBalanceByMonth(DateTime startDate, DateTime endDate)
+        {
+            var res = await _donationService.GetBalanceByMonth(startDate, endDate);
+            return Ok(res);
+        }
+
+
+        [HttpGet]
+        [Route("BalanceByYear")]
+        public async Task<ActionResult<object>> getBalanceByYear()
+        {
+            var res = await _donationService.GetBalanceByYear();
+            return Ok(res);
+        }
 
 
 
-
-
+        [HttpGet]
+        [Route("SoldeByMonth")]
+        public async Task<ActionResult<object>> getSoldeByMonth(DateTime startDate, DateTime endDate)
+        {
+            var res = await _donationService.getSoldeByMonth(startDate,endDate);
+            return Ok(res);
+        }
 
     }
 }

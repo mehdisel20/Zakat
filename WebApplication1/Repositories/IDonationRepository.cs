@@ -2,6 +2,7 @@
 using Coopzakat.Model;
 using Microsoft.AspNetCore.Mvc;
 using System.Globalization;
+using System.Threading.Tasks;
 using WebApplication1.Data;
 
 namespace Coopzakat.Repositories
@@ -11,7 +12,6 @@ namespace Coopzakat.Repositories
         //********************Donations : *******************
         Task<String> InsertDonation(DonationPost donation);
         Task<String> UpdateDonation(DonationModel donation);
-        //Task<String> DeleteDonation(int id);
         Task<bool> ValidateDonations(int[] ids);
         Task<bool> RejectDonations(int[] ids);
         Task<bool> DeleteDonations(int[] ids);
@@ -19,24 +19,21 @@ namespace Coopzakat.Repositories
         Task<object> GetAllDonations(PaginationFilter paginationFilter);
         Task<Donation> GetDonationById(int id);
         Task<IEnumerable<object>> SelectBy(string value);
-        //Task<string> ArchiveDonation(int donationId);
-
-        // Task<string> DeleteAndArchiveDonation(int donationId);
-       
-        Task<object> getNumberOfDonationsByMonth();
+        Task<object> GetBalanceByMonth(DateTime startDate, DateTime endDate);
+        Task<object> GetNumberOfDonationsByMonth(DateTime startDate, DateTime endDate);
         Task<object> getNumberOfDonationsByYear();
-
+        Task<object> getSoldeByMonth(DateTime startDate, DateTime endDate);
         Task<object> GetAllArchivedDonations();
-
-       // Task<string> SaveArchivedDonations();
+        Task<object> GetBalanceByYear();
 
         //********************Projets : *********************
         Task<String> DeleteProjects(int id);
         Task<String> UpdateProjects(UpdateProjectModel updateProjectModel);
         Task<String> InsertProjects(ProjectPost projectPost);
         Task<object> GetProjects();
+        Task<object> GetAllProjects(PaginationFilter filter);
 
-        
+
 
 
     }

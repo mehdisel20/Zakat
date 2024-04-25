@@ -1,6 +1,9 @@
 ﻿using Coopzakat.Data;
+using Coopzakat.Hubs;
+using Coopzakat.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -21,17 +24,25 @@ namespace WebApplication1.Controllers
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IConfiguration _configuration;
 
+        private readonly INotificationService _notificationService;
+        private readonly IHubContext<NotificationHub> _notificationHubContext;
+
         public AuthenticateController(
             UserManager<IdentityUser> userManager,
             RoleManager<IdentityRole> roleManager,
             IAuthentificationService authservice,
-            IConfiguration configuration)
+            IConfiguration configuration, 
+            INotificationService notificationService,
+            IHubContext<NotificationHub> notificationHubContext)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _configuration = configuration;
             _authservice = authservice;
+            _notificationService = notificationService;
+            _notificationHubContext = notificationHubContext;
         }
+
 
         [HttpPost]
         [Route("login")]
@@ -48,7 +59,6 @@ namespace WebApplication1.Controllers
                 {
                     return NotFound("has sido eliminado");
                 }
-
 
                 var userRoles = await _userManager.GetRolesAsync(user);
                 var authClaims = new List<Claim>
@@ -78,10 +88,28 @@ namespace WebApplication1.Controllers
         [HttpPost]
         [Route("register")]
         public async Task<IActionResult> Register([FromBody] RegisterModel model)
-        {
+        { 
            var response= await _authservice.Register(model);
-            if (response.Status == "Success") { return Ok(response); }
-            else return BadRequest();
+            if(response != null) {
+                if (response.Status == "Success") {
+                    var notificationInsertResult = await _notificationService.InsertNewUserNotification(model.Name);
+                    if (notificationInsertResult.Status == "Success")
+                    {
+                        await _notificationHubContext.Clients.All.SendAsync("ReceiveNotification", "New user : " + model.Name);
+                        return Ok(response); 
+                    }
+                    else
+                    {
+                        return BadRequest(new { Message = "Error while inserting notification" });
+                    }
+                }
+
+            }
+            else
+            {
+                return BadRequest(new { Message = "Error while registring" });
+            }
+            return BadRequest();
         }
 
         [HttpPost]

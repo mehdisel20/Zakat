@@ -54,6 +54,125 @@
   "Eliminar": "Delete",
   "Detalles": "Details",
   "Anónimo": "Anonymous",
-  "Done": "Done"
-  }
+  "Done": "Done",
+  "Progreso": "Progress",
+  "Aprobado": "Approved",
+  "Rechazado": "Rejected",
+  "Cancelado": "Cancelled",
+
+  "Progress": "Progress",
+  "Approved": "Approuved",
+  "Rejected": "Rejected",
+  "Cancelled": "Cancelled",
+  "Add Project" : "Add Project",
+
+
+
+  "Detalles de usuario": "User Details",
+  "Nombre:": "Name:",
+  "Primer Nombre:": "First Name:",
+  "Apellido:": "Last Name:",
+  "Fecha de nacimiento:": "Date of Birth:",
+  "Teléfono:": "Phone:",
+  "Email:": "Email:",
+  "Dirección:": "Address:",
+  "Localidad:": "Locality:",
+  "País:": "Country:",
+  "Entidad:": "Entity:",
+  "CIF/NIF:": "VAT/Tax ID:",
+  "NIE/DNI/Pas:": "ID Card/Passport:",
+
+
+  
+  "Rechazar todo": "Reject All",
+  "Aceptar todo": "Accept All", 
+
+  "Cuenta bancaria": "Bank Account",
+  "Número de socio CoopHalal":"CoopHalal Member Number",
+
+
+
+  "Profile": "Profile",
+  "Perfil": "Profile",
+  "General": "General",
+  "Editar Perfil": "Edit Profile",
+  "Cambiar la contraseña": "Change Password",
+  "Detalles del perfil": "Profile Details",
+  "Nombre completo": "Full Name",
+  "Número social": "Social Number",
+  "Email": "Email",
+  "Teléfono": "Phone",
+  "Profile Image": "Profile Image",
+  "Upload new profile image": "Upload new profile image",
+  "Remove my profile image": "Remove my profile image",
+  "Full Name": "Full Name",
+  "Phone": "Phone",
+  "Save Changes": "Save Changes",
+  "Email Notifications": "Email Notifications",
+  "Changes made to your account": "Changes made to your account",
+  "Information on new products and services": "Information on new products and services",
+  "Marketing and promo offers": "Marketing and promo offers",
+  "Security alerts": "Security alerts",
+  "Current Password": "Current Password",
+  "New Password": "New Password",
+  "Confirm New Password": "Confirm New Password",
+  "Change Password": "Change Password",
+  "La contraseña ingresada debe contener al menos un carácter especial, un número, una letra minúscula, una letra mayúscula y tiene una longitud de al menos 8 caracteres." : "Password must contain at least one special character, one number, one lowercase letter, one uppercase letter, and have a minimum length of 8 characters.", 
+
+
+  "Contraseña actual" :"Current password" ,
+  "Nueva contraseña" : "New password",
+  "Volver a ingresar nueva contraseña" : "Re-enter new password",
+
+
+
+  "Numero de la cuenta bancaria": "Bank account number",
+  "Numero de la cuenta bancaria de destino": "Destination bank account number",
+  "Proyecto": "Project",
+  "Cantidad a aportar": "Amount to contribute",
+  "Enviar": "Send",
+  "especificar si algun proyecto en concreto te interesa": "Specify if you are interested in any specific project",
+  "Please, leave us a message.": "Please, leave us a message.",
+
+  "Name": "Name",
+  "Save": "Save",
+
+
+  "Iniciar sesión o hacer una donación ahora": "Log in or donate now",
+  "Nombre de pila": "First name",
+  "Apellido": "Last name",
+  "NIE/DNI/Pas": "NIE/DNI/Passport",
+  "Fecha de Nacimiento": "Date of Birth",
+
+  "País": "Country",
+  "Teléfonos": "Phone",
+  "Dirección": "Address",
+  "Localidad": "Locality",
+  "Entidad": "Entity",
+  "CIF/NIF": "VAT/Tax ID",
+
+
+  "Coop Halal Servicio en línea": "Coop Halal Online Service",
+  "Nuestro uso de cookies": "Our use of cookies",
+  "Ubícanos": "Locate us",
+  "Contacta con nosotros": "Contact us",
+  "Política de privacidad": "Privacy Policy",
+  "Inscribirse": "Sign up",
+  "Iniciar sesión": "Log In",
+
+
+
+  "Acceso": "Access",
+  "Contraseña": "Password",
+  "¿Recuperar contraseña?": "Forgot Password?",
+  "Crear una nueva cuenta": "Create a new account", 
+
+
+  "Diseñado por": "Designed by",
+
+  "Objectif Atteint": "Goal achieved",
+  "Update" :"Update"
+
+
+}
   

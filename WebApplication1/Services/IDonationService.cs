@@ -1,6 +1,7 @@
 ﻿using Coopzakat.Data;
 using Coopzakat.Model;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 using WebApplication1.Data;
 using WebApplication1.Model;
 
@@ -18,16 +19,19 @@ namespace Coopzakat.Services
         Task<Response> DeleteDonations(int[] id);
         Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter);
         Task<object> GetAllDonations(PaginationFilter filter);
-        //Task<IEnumerable<Donation>> GetDonationsByDate(DateTime startDate, DateTime endDate);
 
-        Task<object> getNumberOfDonationsByMonth();
+        Task<object> GetNumberOfDonationsByMonth(DateTime startDate, DateTime endDate);
         Task<object> getNumberOfDonationsByYear();
 
+        Task<object> getSoldeByMonth(DateTime startDate, DateTime endDate);
+        Task<object> GetBalanceByMonth(DateTime startDate, DateTime endDate);
+        Task<object> GetBalanceByYear();
 
         // ******************* Projets ******************************
         Task<Response> UpdateProjects(UpdateProjectModel updateProjectModel);
         Task<object> GetProjects();
         Task<Response> AddProjects(ProjectPost projectPost);
+        Task<object> GetAllProjects(PaginationFilter filter);
         Task<Response> DeleteProjects(int projectid);
 
 

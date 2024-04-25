@@ -25,7 +25,7 @@ const COLUMNS_SCHEMA = [
   {
     key: 'dateTransaction',
     type: 'date',
-    label: 'Fecha ',
+    label: 'Fecha',
 
   },
   {

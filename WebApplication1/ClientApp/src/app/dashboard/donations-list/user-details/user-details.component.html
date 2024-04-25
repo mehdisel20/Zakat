@@ -1,29 +1,29 @@
 <div class="container" style="width:500px; height:100vh;">
-  <h1>Detalles de usuario</h1>
+  <h1>{{'Detalles de usuario' | translate}}</h1>
   <hr>
-  <div style="font-weight:bold">Nombre:</div>
+  <div style="font-weight:bold">{{'Nombre:' | translate}}</div>
   <div>{{ data.firstName || data.user?.name }} {{ data.lastName }}</div>
 
-  <div style="font-weight:bold">Primer Nombre:</div>
+  <div style="font-weight:bold">{{'Primer Nombre' | translate}}:</div>
   <div>{{ data.userInfo.firstName || data.user?.firstName }}</div>
-  <div style="font-weight:bold">Apellido:</div>
+  <div style="font-weight:bold">{{'Apellido' | translate}}:</div>
   <div>{{ data.userInfo.lastName || data.user?.lastName }}</div>
-  <div style="font-weight:bold">Fecha de nacimiento:</div>
+  <div style="font-weight:bold">{{'Fecha de nacimiento' | translate}}:</div>
   <div>{{ data.userInfo.dataofBirth || data.user?.dataofBirth }}</div>
-  <div style="font-weight:bold">Teléfono:</div>
+  <div style="font-weight:bold">{{'Teléfono' | translate}}:</div>
   <div>{{ data.userInfo.phone || data.user?.phoneNumber }}</div>
-  <div style="font-weight:bold">Email:</div>
+  <div style="font-weight:bold">{{'Email' | translate}}:</div>
   <div>{{ data.userInfo.email || data.user?.email }}</div>
-  <div style="font-weight:bold">Dirección:</div>
+  <div style="font-weight:bold">{{'Dirección' | translate}}:</div>
   <div>{{ data.userInfo.address || data.user?.address }}</div>
-  <div style="font-weight:bold">Localidad:</div>
+  <div style="font-weight:bold">{{'Localidad' | translate}}:</div>
   <div>{{ data.userInfo.locality || data.user?.locality }}</div>
-  <div style="font-weight:bold">País:</div>
+  <div style="font-weight:bold">{{'País' | translate}}:</div>
   <div>{{ data.userInfo.country || data.user?.country }}</div>
-  <div style="font-weight:bold">Entidad:</div>
+  <div style="font-weight:bold">{{'Entidad' | translate}}:</div>
   <div>{{ data.userInfo.entity || data.user?.entity }}</div>
-  <div style="font-weight:bold">CIF/NIF:</div>
+  <div style="font-weight:bold">{{'CIF/NIF' | translate}}:</div>
   <div>{{ data.userInfo.idFiscal || data.user?.idFiscal }}</div>
-  <div style="font-weight:bold">NIE/DNI/Pas:</div>
+  <div style="font-weight:bold">{{'NIE/DNI/Pas' | translate }}:</div>
   <div>{{ data.userInfo.idFiscalNiDi || data.user?.idFiscalNiDi }}</div>
 </div>
