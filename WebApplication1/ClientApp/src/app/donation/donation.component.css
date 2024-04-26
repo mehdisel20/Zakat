@@ -1,0 +1,42 @@
+/* Style pour le formulaire de donation */
+#main {
+    margin-top: 50px; 
+  }
+  
+  .card {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+  }
+  
+  label {
+    font-weight: bold;
+  }
+  
+  .btn-send {
+    font-size: 16px;
+  }
+  
+  .help-block {
+    color: #dc3545; 
+    font-size: 12px;
+  }
+
+  .form-control {
+    border-radius: 5px; 
+    border-color: #ced4da; 
+  }
+  
+  .btn-success {
+    background-color: #28a745; 
+    border-color: #28a745; 
+    color: #fff; 
+  }
+  
+  .btn-success:hover {
+    background-color: #218838; 
+    border-color: #1e7e34; 
+  }
+  
+  .btn-send:hover {
+    opacity: 0.8; 
+  }
+  

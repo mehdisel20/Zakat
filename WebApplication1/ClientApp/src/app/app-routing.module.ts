@@ -41,6 +41,7 @@ import { UserListComponent } from './dashboard/user-list/user-list.component';
 import {DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.component'
 import { RequestComponent } from './request/request.component';
 import { ArchiveComponent } from './dashboard/archive/archive.component';
+import { PaymentComponent } from './payment/payment.component';
 
 
 const routes: Routes = [
@@ -90,6 +91,8 @@ const routes: Routes = [
   { path: 'pages-faq', component: PagesFaqComponent },
   { path: 'pages-login', component: PagesLoginComponent },
   { path: 'pages-register', component: PagesRegisterComponent },
+  { path: 'payment' , component: PaymentComponent },
+  //{ path: '**', redirectTo: '/', pathMatch: 'full' },
   { path: 'user-profile', component: UsersProfileComponent },
 ];
 

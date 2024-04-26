@@ -4,6 +4,7 @@ import { PasswordUpdateModel } from '../../models/password-update-model';
 import { UserInfoModel } from '../../models/user-info-model';
 import { JwtService } from '../../services/jwt.service';
 import { UserService } from '../../services/user-service.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-users-profile',
@@ -17,10 +18,10 @@ export class UsersProfileComponent implements OnInit {
   selectedFile!: File ;
   profileImage!: string | ArrayBuffer | null;
   idCurrentUser : string="";
-
+  imagePath: string = 'assets/img/default-profile-image.jpg';
   imageData: any;
-
-  constructor(private userservice: UserService, private jwt: JwtService) {
+  //imageData: string | ArrayBuffer | null = null;
+  constructor(private userservice: UserService, private jwt: JwtService ,  private sanitizer: DomSanitizer) {
     
    
     console.log(this.jwt.getConnectedUserIdcoop());
@@ -35,10 +36,8 @@ export class UsersProfileComponent implements OnInit {
         },
           (error) => {
             if (error.status === 404) {
-              // Handle the case where no image is found (404 response)
               this.imageData = "assets/img/user.jpg";
             } else {
-              // Handle other errors
               console.error(error);
             }
           });
@@ -49,17 +48,15 @@ export class UsersProfileComponent implements OnInit {
     // Récupérer l'ID de l'utilisateur actuel lors du chargement du composant
     this.userservice.getCurrentUser().subscribe(
       (data: any) => {
-        // Vérifier si l'ID de l'utilisateur est disponible
         if (data && data.id) {
-          // Assigner l'ID de l'utilisateur à une propriété du composant
           this.idCurrentUser = data.id;
           console.log("Current user ID:", this.idCurrentUser);
         } else {
-          console.error("User ID not found.");
+          console.error("ID de l'utilisateur non trouvé.");
         }
       },
       (error) => {
-        console.error("Error fetching current user ID:", error);
+        console.error("Erreur lors de la récupération de l'ID utilisateur actuel :", error);
       }
     );
   } 
@@ -71,7 +68,9 @@ export class UsersProfileComponent implements OnInit {
     }, false);
     if (image) {
       reader.readAsDataURL(image);
+      return null;
     }
+    return null;
   }
   onFileSelected(event: any) {
     this.selectedFile = event.target.files[0];
@@ -83,67 +82,77 @@ export class UsersProfileComponent implements OnInit {
       };
     }
   }
-
+//////
   uploadImage() {
-    this.userservice.uploadImage(this.idCurrentUser, this.selectedFile).subscribe(
-      () => {
-        console.log('Image uploaded successfully.');
-        // Handle success case
-      },
-      (error) => {
-        console.error('Error uploading image:', error);
-        // Handle error case
-      }
-    );
-  }
-  
-
-
-  
-  removeImage() {
-   
-    this.userservice.deleteImage(this.idCurrentUser).subscribe(
-      () => {
-        console.log('Image deleted successfully.');
-        // Gérer le cas de succès, par exemple, actualiser l'affichage de l'image
-        this.imageData = null; // Réinitialiser les données de l'image dans le composant
-      },
-      (error) => {
-        console.error('Error deleting image:', error);
-        // Gérer le cas d'erreur
-      }
-    );
-
-    //this.profileImage = null;
-  }
-
-  /*deleteImage() {
-    const userId = this.jwt.getConnectedUserIdcoop();
-    if (!userId) {
-      console.error('User ID not found.');
+    if (!this.selectedFile) {
+      console.error('Aucun fichier sélectionné.');
       return;
     }
-    this.userservice.deleteUserImage(userId).subscribe(
-      () => {
-        console.log('Image deleted successfully.');
-        // Gérer le cas de suppression réussie
+
+    this.userservice.uploadImage(this.idCurrentUser, this.selectedFile).subscribe(
+      (response) => {
+        console.log('Image téléchargée avec succès.'); 
+        this.refreshImage();      
       },
       (error) => {
-        console.error('Error deleting image:', error);
-        // Gérer le cas d'erreur
+        console.error('Erreur lors de l envoi de l image:', error);
       }
     );
-  }*/
+
+  }
+
+  refreshImage() {
+    this.userservice.getUserImg(this.idCurrentUser).subscribe(
+      (res) => {
+        console.log("Image récupérée avec succès:", res);
+        const blobURL = URL.createObjectURL(res);
+      this.imageData = this.sanitizer.bypassSecurityTrustUrl(blobURL);
+      },
+      (error) => {
+        console.error('Erreur lors de la récupération de l image:', error);
+      }
+    );
+  }
   
 
+  removeImage() {
+   
+    const dialogRef = Swal.fire({
+      title: 'Estás seguro de que quieres eliminar la foto?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Si, BORRAR',
+      cancelButtonText: 'Anular'
+    });
+    dialogRef.then((result) => {
+      if (result.isConfirmed) {
+        this.userservice.deleteImage(this.idCurrentUser).subscribe(
+          () => {
+            console.log('Image supprimée avec succès.');
+            this.imageData = null; 
+            Swal.fire('Éxito', 'La imagen fue eliminada exitosamente.', 'success');
+          },
+          (error) => {
+            console.error('Erreur lors de la suppression de l image:', error);
+            Swal.fire('Error', 'Se produjo un error al eliminar la imagen ', 'error');
+          }
+        );
+      }else if(result.dismiss === Swal.DismissReason.cancel) {
+        console.log('Suppression de l image annulée.');
+      }
+    });
+
+        //this.profileImage = null;
+  }
+  
   onSubmit() {
     console.log(this.userinfo);
     this.userservice.updateUserInfo(this.userinfo).subscribe(
       (res: any) => {
    
         Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
+          title: 'DE ACUERDO !!!',
+          text: res['mensaje'],
           icon: 'success',
         });
       },
@@ -163,8 +172,8 @@ export class UsersProfileComponent implements OnInit {
       (res: any) => {
 
         Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
+          title: 'DE ACUERDO !!!',
+          text: res['mensaje'],
           icon: 'success',
         });
       },

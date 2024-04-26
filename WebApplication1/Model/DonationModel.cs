@@ -20,5 +20,6 @@ namespace Coopzakat.Model
         public DateTime dateDonation { get; set; }
 
         public String ArchiveDonationsId { get; set; }
+        //public string title { get; set; }
     }
 }

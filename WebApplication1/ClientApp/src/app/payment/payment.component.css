@@ -1,0 +1,109 @@
+.payment-section {
+    margin-top: 80px;
+  }
+  
+  .payment-image img {
+    width: 100%;
+  }
+  
+  .payment-header {
+    margin-bottom: 30px;
+  }
+  
+  .payment-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  .paypal-container {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    width: 36em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .payment-amount {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+  
+  .payment-back {
+    cursor: pointer;
+    color: #007bff;
+    font-size: 16px;
+    text-decoration: underline;
+  }
+  
+  .payment-back:hover {
+    color: #0056b3;
+  }
+
+  .bank-transfer-option {
+    margin-bottom: 20px;
+    text-align: center; /* Pour centrer le contenu horizontalement */
+  }
+  
+  button {
+    padding: 10px 40px; /* Augmentation de la taille horizontale du bouton */
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto; /* Réinitialisation de la largeur automatique */
+    display: inline-block; /* Pour que le bouton occupe seulement l'espace qu'il nécessite */
+  }
+  
+  
+  
+  
+  button.active {
+    background-color: #f44336;
+  }
+  
+  .bank-transfer-container {
+    background-color: #f9f9f9;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  .bank-transfer-container h3 {
+    margin-top: 0;
+  }
+  
+  .bank-transfer-container p {
+    margin: 5px 0;
+  }
+  
+  .form-container {
+    /*max-width: 400px;
+    height: 500px; /* Modifier la hauteur */
+
+    width: fit-content;
+    height: fit-content;
+    padding: 10px; /* Ajouter une marge intérieure */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .amount-label {
+    font-weight: bold;
+    color: #333;
+  }
+
+  .paypal-button-style .paypal-button-container {
+    background-color: #0070ba;
+    color: #fff;
+    font-size: 18px; /* Modifier la taille du bouton PayPal */
+    padding: 10px 20px; /* Ajouter un espacement au bouton */
+  }
+  
+  
+  
+  

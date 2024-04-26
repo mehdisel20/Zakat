@@ -1,24 +1,24 @@
-<h2>Add Project</h2>
+<h2>{{'Add Project' | translate}}</h2>
 <form id="project-form-control" #f="ngForm" name="formp" novalidate (submit)="saveForm()">
   <mat-form-field>
     <input name="projectname" matInput placeholder="{{'Name' | translate}}" [(ngModel)]="name">
   </mat-form-field>
 
   <mat-form-field>
-    <input name="description" matInput placeholder="Description" [(ngModel)]="description">
+    <input name="description" matInput placeholder="{{'Description' | translate}}" [(ngModel)]="description">
   </mat-form-field>
 
   <mat-form-field>
-    <input type="number" name="balance" matInput placeholder="Balance" [(ngModel)]="balance">
+    <input type="number" name="balance" matInput placeholder="{{'Balance' | translate}}" [(ngModel)]="balance">
   </mat-form-field>
 
   <mat-form-field>
-    <input type="number" name="amount" matInput placeholder="Amount" [(ngModel)]="amount">
+    <input type="number" name="amount" matInput placeholder="{{'Amount' | translate}}" [(ngModel)]="amount">
   </mat-form-field>
 
 
 </form>
 <div class="button-container">
-  <button mat-raised-button color="primary" (click)="saveForm()">Save</button>
-  <button mat-raised-button (click)="closePopup()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="saveForm()">{{'Save' | translate}}</button>
+  <button mat-raised-button (click)="closePopup()">{{'Cancel' | translate}}</button>
 </div>

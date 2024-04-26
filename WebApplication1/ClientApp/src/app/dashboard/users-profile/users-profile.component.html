@@ -1,67 +1,67 @@
 <main id="main" class="main">
-    <div class="pagetitle">
-       <h1>{{'Profile' | translate}}</h1>
-       <nav>
-          <ol class="breadcrumb">
-             <li class="breadcrumb-item"><a routerLink="/">{{'Home' |translate}}</a></li>
-             <li class="breadcrumb-item">{{'Usuarios' | translate}}</li>
-             <li class="breadcrumb-item active">{{'Perfil' | translate}}</li>
-          </ol>
-       </nav>
-    </div>
-    <section class="section profile">
-       <div class="row">
-         
-          <div class="col-xl-8">
-             <div class="card">
-                <div class="card-body pt-3">
-                   <ul class="nav nav-tabs nav-tabs-bordered">
-                      <li class="nav-item"> <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview">{{'General' | translate}}</button></li>
-                      <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit">{{'Editar Perfil' | translate}}</button></li>
-                      <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password">{{'Cambiar la contraseña' | translate}}</button></li>
-                   </ul>
-                   <div class="tab-content pt-2">
-                      <div class="tab-pane fade show active profile-overview" id="profile-overview">
-                        
-                        <h5 class="card-title">{{'Detalles del perfil' | translate}}</h5>
-                         <div class="row">
-                           <div class="col-lg-3 col-md-4 label ">{{'Nombre completo' | translate}}</div>
-                            <div class="col-lg-9 col-md-8">{{userdetails.name}}</div>
+  <div class="pagetitle">
+     <h1>{{'Profile' | translate}}</h1>
+     <nav>
+        <ol class="breadcrumb">
+           <li class="breadcrumb-item"><a routerLink="/">{{'Home' |translate}}</a></li>
+           <li class="breadcrumb-item">{{'Usuarios' | translate}}</li>
+           <li class="breadcrumb-item active">{{'Perfil' | translate}}</li>
+        </ol>
+     </nav>
+  </div>
+  <section class="section profile">
+     <div class="row">
+       
+        <div class="col-xl-8">
+           <div class="card">
+              <div class="card-body pt-3">
+                 <ul class="nav nav-tabs nav-tabs-bordered">
+                    <li class="nav-item"> <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview">{{'General' | translate}}</button></li>
+                    <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit">{{'Editar Perfil' | translate}}</button></li>
+                    <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password">{{'Cambiar la contraseña' | translate}}</button></li>
+                 </ul>
+                 <div class="tab-content pt-2">
+                    <div class="tab-pane fade show active profile-overview" id="profile-overview">
+                      
+                      <h5 class="card-title">{{'Detalles del perfil' | translate}}</h5>
+                       <div class="row">
+                         <div class="col-lg-3 col-md-4 label ">{{'Nombre completo' | translate}}</div>
+                          <div class="col-lg-9 col-md-8">{{userdetails.name}}</div>
+                       </div>
+                       <div class="row">
+                         <div class="col-lg-3 col-md-4 label">{{'Número social' | translate}}</div>
+                          <div class="col-lg-9 col-md-8">{{userdetails.socialNumber}}</div>
+                       </div>
+                       <div class="row">
+                          <div class="col-lg-3 col-md-4 label">{{'Email' | translate}}</div>
+                          <div class="col-lg-9 col-md-8">{{userdetails.email}}</div>
+                       </div>
+                       <div class="row">
+                         <div class="col-lg-3 col-md-4 label">{{'Teléfono' | translate}}
                          </div>
-                         <div class="row">
-                           <div class="col-lg-3 col-md-4 label">{{'Número social' | translate}}</div>
-                            <div class="col-lg-9 col-md-8">{{userdetails.socialNumber}}</div>
-                         </div>
-                         <div class="row">
-                            <div class="col-lg-3 col-md-4 label">{{'Email' | translate}}</div>
-                            <div class="col-lg-9 col-md-8">{{userdetails.email}}</div>
-                         </div>
-                         <div class="row">
-                           <div class="col-lg-3 col-md-4 label">{{'Teléfono' | translate}}
-                           </div>
-                           <div class="col-lg-9 col-md-8">{{userdetails.phoneNumber}}</div>
-                         </div>
-                        
-                         
-                      </div>
-                      <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
-                        <div class="row mb-3">
-                          <label for="profileImage" class="col-md-4 col-lg-3 col-form-label">{{'Profile Image' | translate}}</label>
-                          <div class="col-md-8 col-lg-9">
-                            <img [src]="imageData" alt="Profile">
-                            <div class="pt-2">
-                              <input type="file" (change)="onFileSelected($event)">
-                              <button (click)="uploadImage()" class="btn btn-primary btn-sm" title="Upload new profile image">
-                                <i class="bi bi-upload"></i>
-                              </button>
-                              <button (click)="removeImage()" class="btn btn-danger btn-sm" title="Remove my profile image">
-                                <i class="bi bi-trash"></i>
-                              </button>
-                            </div>
+                         <div class="col-lg-9 col-md-8">{{userdetails.phoneNumber}}</div>
+                       </div>
+                      
+                       
+                    </div>
+                    <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
+                      <div class="row mb-3">
+                        <label for="profileImage" class="col-md-4 col-lg-3 col-form-label">{{'Imagen de perfil' | translate}}</label>
+                        <div class="col-md-8 col-lg-9">
+                          <img *ngIf="imageData" [src]="imageData" alt="Profile">
+                          <div class="pt-2">
+                            <input type="file" (change)="onFileSelected($event)">
+                            <button (click)="uploadImage()" class="btn btn-primary btn-sm" title="Upload new profile image">
+                              <i class="bi bi-upload"></i>
+                            </button>
+                            <button (click)="removeImage()" class="btn btn-danger btn-sm" title="Remove my profile image">
+                              <i class="bi bi-trash"></i>
+                            </button>
                           </div>
-
                         </div>
-                        <form (submit)="onSubmit()">
+
+                      </div>
+                      <form (submit)="onSubmit()">
 
                           <div class="row mb-3">
                             <label for="fullName" class="col-md-4 col-lg-3 col-form-label">{{'Full Name' | translate}}</label>

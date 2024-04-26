@@ -9,33 +9,7 @@
               <form ngNativeValidate id="contact-form" role="form" #donationForm="ngForm" (ngSubmit)="submitDonation()">
 
                 <div class="controls">
-   
-                  <div class="row">
-                    <div class="col-md-12">
-                      <div class="form-group">
-                        <label for="form_cif">{{'Numero de la cuenta bancaria' |translate }} :</label>
-                        <input type="text" class="form-control" id="account" name="accountbank" [(ngModel)]="this.donation.transaction.senderBankAccountNumber" required>
-                      </div>
-                    </div>
-
-                  </div>
-                  <div class="row">
-                    <div class="col-md-12">
-                      <div class="form-group">
-                        <label for="form_cif">{{'Numero de la cuenta bancaria de destino' |translate}} :</label>
-                        <input type="text" class="form-control" id="account" name="account" [(ngModel)]="this.donation.transaction.receiverBankAccountNumber" required>
-                      </div>
-                    </div>
-
-                  </div>
-                  <div class="row">
-                    <div class="col-md-12">
-                      <div class="form-group">
-                        <label for="form_message">{{'Proyecto' |translate}}</label>
-                        <textarea id="form_message" name="message" class="form-control" placeholder="{{'especificar si algun proyecto en concreto te interesa' |translate}}" rows="4" required="required" data-error="Please, leave us a message." [(ngModel)]="this.donation.projectinfo"></textarea>
-                      </div>
-
-                    </div>
+                  
                     <div class="row">
 
                       <div class="col-md-6">
@@ -48,13 +22,9 @@
 
                     <div class=" container d-flex justify-content-center align-items-center col-md-12" style="margin-top: 20px;">
 
-                      <input type="submit" class="btn btn-success btn-send  pt-2 btn-block
-                            " style="width: 100px;" value="Enviar">
-
+                      <input type="submit" class="btn btn-success btn-send  pt-2 btn-block 
+                            " style="width: 100px;" value="{{'Enviar' | translate}}">
                     </div>
-
-                  </div>
-
 
                 </div>
               </form>
@@ -64,6 +34,10 @@
 
         </div>
         <!-- /.8 -->
+
+        <div *ngIf="showPaymentForm" class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+          <app-payment [donation]="donation" [amount]="donation.transaction.amount"></app-payment>
+        </div>
 
       </div>
       <!-- /.row-->
