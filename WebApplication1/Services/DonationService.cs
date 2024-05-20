@@ -4,7 +4,9 @@ using Coopzakat.Model;
 using Coopzakat.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
+using Org.BouncyCastle.Crypto;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using WebApplication1.Data;
@@ -15,10 +17,15 @@ namespace Coopzakat.Services
     public class DonationService : IDonationService
     {
         private readonly IHubContext<NotificationHub> _notificationHubContext;
+        private readonly IMailService _mailService;
+        private readonly ApplicationDbContext _context;
         IDonationRepository _donationRepository { get; set; }
-        public DonationService(IDonationRepository donationRepository  , IHubContext<NotificationHub> notificationHubContext)
-        { _donationRepository = donationRepository;
-          _notificationHubContext = notificationHubContext;
+        public DonationService(IDonationRepository donationRepository  , IHubContext<NotificationHub> notificationHubContext, IMailService mailService, ApplicationDbContext context)
+        {
+            _donationRepository = donationRepository;
+            _notificationHubContext = notificationHubContext;
+            _mailService = mailService;
+            _context = context;
         }
         public async Task makeRequestAsync(int[] id, string token, string endpoint)
         {
@@ -62,6 +69,8 @@ namespace Coopzakat.Services
             else { return new Response() { Message = "Donation Insert Failed", Status = "Failed" }; }
         }
 
+
+      
         public async Task<Response> DeleteDonations(int[] id)
         {
 
@@ -99,17 +108,80 @@ namespace Coopzakat.Services
             return donations;
         }
 
-
-        public async Task<Response> ValidateDonations(int[] id)
+        public async Task<Response> ValidateDonations(int[] ids)
         {
 
-            var b = await _donationRepository.ValidateDonations(id);
-            if (b) { return new Response() { Message = "Donation Status Updated ", Status = "Success" }; }
-            else
+
+            int s = 0;
+            foreach (int i in ids)
             {
-                return new Response() { Message = "Donation Status Update Failed", Status = "Failed" };
+                var d = await _context.Donations
+                    .Include(d => d.userInfo)
+                    .Include(d => d.user)
+                    .FirstOrDefaultAsync(d => d.Id == i);
+
+                if (d != null)
+                {
+                    if (d.reference == null)
+                    {
+                        if (d.Status == Status.Progress)
+                        {
+                            d.Status = Status.Approuved;
+                            int x = await _context.SaveChangesAsync();
+                            s += x;
+                        }
+                    }
+                    else
+                    {
+                        string email = null;
+
+                        if (d.userInfo != null && d.UserId != null)
+                        {
+                             email = d.user.Email;
+
+                        }
+                        else if (d.userInfo != null && d.UserId == null)
+                        {
+                             email = d.userInfo.Email;
+                        }
+
+                        if (d.Status == Status.Progress)
+                        {
+                            d.Status = Status.Approuved;
+                            int x = await _context.SaveChangesAsync();
+                            s += x;
+
+                            string message = "XXXX XXXX XXXX XXXX " + "Reference :"+ d.reference;
+                            MailModel mailModel = new MailModel()
+                            {
+                                Email = email ,
+                                Subject = "don confirmé",
+                                Body =  d.user.Name + '-' + message,
+                            };
+                            if (!await _mailService.SendDonationConfirmationEmail(mailModel))
+                            {
+                                throw new Exception(
+                                    "erreeur d envoie");
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    return new Response
+                    {
+                        Status = "Success",
+                        Message = "tst"
+
+                    };
+                }
             }
+            return new Response
+            {
+                Status = "Failed"
+            };
         }
+        
         public async Task<Response> RejectDonations(int[] id)
         {
 

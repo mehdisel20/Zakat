@@ -1,12 +1,15 @@
 
+using Coopzakat.Data;
 using Coopzakat.Hubs;
 using Coopzakat.Repositories;
 using Coopzakat.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
+using Stripe;
 using System.Text;
 using System.Text.Json.Serialization;
 using WebApplication1.Data;
@@ -63,6 +66,8 @@ builder.Services.AddScoped<IMailService, MailService>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 
+
+
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
@@ -75,6 +80,9 @@ builder.Services.AddSignalR();
 // Swagger/OpenAPI 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+
+
 
 var app = builder.Build();
 

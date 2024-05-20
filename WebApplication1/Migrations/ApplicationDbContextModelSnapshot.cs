@@ -79,6 +79,9 @@ namespace Coopzakat.Migrations
                     b.Property<bool>("isArchived")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("reference")
+                        .HasColumnType("longtext");
+
                     b.Property<int?>("userInfoId")
                         .HasColumnType("int");
 

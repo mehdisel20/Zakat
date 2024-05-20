@@ -1,47 +1,46 @@
 .email-form {
-  max-width: 400px;
+  max-width: 500px;
   margin: 0 auto;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: #f7f7f7;
 }
 
-  .email-form .form-group {
-    margin-bottom: 15px;
-  }
+.email-form .form-group {
+  margin-bottom: 20px;
+}
 
-  .email-form label {
-    font-weight: bold;
-  }
+.email-form label.required::after {
+  content: "*"; /* Ajoute une étoile après les labels */
+  color: red; /* Couleur rouge pour les étoiles */
+  margin-left: 5px; /* Marge à gauche pour séparer l'étoile du texte */
+}
 
-  .email-form input,
-  .email-form textarea {
-    width: 100%;
-    padding: 8px;
-    border-radius: 3px;
-    border: 1px solid #ccc;
-    transition: border-color 0.2s ease;
-  }
+.email-form input[type="text"],
+.email-form input[type="email"],
+.email-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
 
-    .email-form input:focus,
-    .email-form textarea:focus {
-      outline: none;
-      border-color: #5b9aff;
-    }
+.email-form input[type="text"]:focus,
+.email-form input[type="email"]:focus,
+.email-form textarea:focus {
+  border-color: #007bff; /* Couleur bleue lorsqu'il est en focus */
+}
 
-  .email-form button {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 3px;
-    background-color: #5b9aff;
-    color: #fff;
-    font-size: 16px;
-    cursor: pointer;
-  }
+.email-form .btn-primary {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+}
 
-    .email-form button:hover {
-      background-color: #428bff;
-    }
+.email-form .btn-primary:hover {
+  background-color: #0056b3; /* Couleur légèrement plus foncée au survol */
+}
+
+.invalid-feedback {
+  color: red;
+  font-size: 12px;
+}

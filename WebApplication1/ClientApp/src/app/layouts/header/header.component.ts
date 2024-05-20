@@ -43,14 +43,6 @@ export class HeaderComponent implements OnInit {
  
   ngOnInit(): void {
     this.lang = localStorage.getItem('lang') || 'en';
-   
-    this.notificationService.getNotifications().subscribe(notification => {
-
-      this.notifications.push(notification);
-     console.log("notiiif ", this.notifications);
-    });
-  }
-  loadNotifications(): void {
     this.userservice.getCurrentUser().subscribe(
       (user: any) => {
         this.name = user.name;
@@ -65,6 +57,15 @@ export class HeaderComponent implements OnInit {
           }
         });
       });
+   
+    this.notificationService.getNotifications().subscribe(notification => {
+
+      this.notifications.push(notification);
+     console.log("notiiif ", this.notifications);
+    });
+  }
+  loadNotifications(): void {
+    
   }  
 
 

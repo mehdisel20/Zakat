@@ -10,6 +10,7 @@ using WebApplication1.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Org.BouncyCastle.Crypto;
+using Coopzakat.Services;
 
 namespace Coopzakat.Repositories
 {
@@ -19,12 +20,11 @@ namespace Coopzakat.Repositories
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUserRepository _userRepository;
 
-        public DonationRepository(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor,IUserRepository userRepository)
+        public DonationRepository(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor,IUserRepository userRepository )
         {
             _context = context;
             _httpContextAccessor = httpContextAccessor;
             _userRepository = userRepository;
-           
         }
 
         //*************************************  Donation : **********************************************
@@ -115,11 +115,13 @@ namespace Coopzakat.Repositories
 
             Donation d = new()
             {
-                dateTransaction = donation.transaction.dateTransaction,
+                dateTransaction = donation.transaction.DateTransaction,
                 Amount = donation.transaction.Amount,
-              //  ProjectInfo = donation.ProjectInfo,
+                //  ProjectInfo = donation.ProjectInfo,
                 DonationInfo = "s",
                 userInfo = userInfo,
+                reference = donation.transaction.reference
+                
                 //ReceiverAccount = donation.transaction.ReceiverBankAccountNumber,
                 //SenderAccount = donation.transaction.SenderBankAccountNumber,
                // title = donation.transaction.title
@@ -176,22 +178,7 @@ namespace Coopzakat.Repositories
             }
         }
 
-        public async Task<bool> ValidateDonations(int[] ids)
-        {
-            int s = 0;
-            foreach (int i in ids)
-            {
-                var d = await _context.Donations.FindAsync(i);
 
-                if (d?.Status == Status.Progress)
-                {
-                    d.Status = Status.Approuved;
-                    int x = await _context.SaveChangesAsync();
-                    s += x;
-                }
-            }
-            if (s != 0) { return true; } else return false;
-        }
 
         public async Task<bool> RejectDonations(int[] ids)
         {

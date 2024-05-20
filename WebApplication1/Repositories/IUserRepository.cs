@@ -15,11 +15,13 @@ namespace WebApplication1.Repositories
         Task<User> getUserInfoByEmail(string email);
         //Task<User> getCurrentUser(HttpContext httpContext);
         Task<IdentityUser> SelectById(string id);
+
+
         // Task<IdentityUser> SelectByIdWithAccount(string id);
-         
+
         // Task<User> SelectBySocialNumber(long socialNumber);
-      
-         Task<string> InsertAdmin(User user, string password);
+
+        Task<string> InsertAdmin(User user, string password);
          Task<User> SelectUser(LoginModel model);
          Task<List<string>> SelectUserRoles(User user);
          Task<string> GenerateConfirmationToken(User user);
@@ -37,5 +39,6 @@ namespace WebApplication1.Repositories
         Task<IEnumerable<User>> SelectBy(string value);
         Task<object> GetAllUsers(PaginationFilter filter);
         Task<int> GetApprouvedUsers();
+       
     }
 }

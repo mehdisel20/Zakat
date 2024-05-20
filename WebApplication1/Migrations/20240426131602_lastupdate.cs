@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Coopzakat.Migrations
 {
-    public partial class updateT : Migration
+    public partial class lastupdate : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {

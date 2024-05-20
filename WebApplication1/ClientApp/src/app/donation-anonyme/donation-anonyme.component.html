@@ -33,7 +33,7 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="form_name">NIE/DNI/Pas *</label>
-                    <input id="form_fiscal" type="text" name="fiscal" class="form-control" placeholder="NIE/DNI/Pas" required="required" data-error="required." [(ngModel)]="this.donation.IdFiscalNiDi" (ngModelChange)="onIdFiscalChange()" [disabled]="cifFilled">
+                    <input id="form_fiscal" type="text" name="fiscal" class="form-control" placeholder="NIE/DNI/Pas" required="required" data-error="required." [(ngModel)]="this.donation.IdFiscalNiDi" (ngModelChange)="onIdFiscalChange()" [disabled]="cifFilled || EntidadFilled">
                     <div *ngIf="donationForm.controls['fiscal'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el número de identificación.</div>
                   </div>
                 </div>
@@ -92,8 +92,8 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="form_lastname">Entidad *</label>
-                    <input id="form_lastname" type="text" name="surname" class="form-control" placeholder="Entidad" required="required" data-error="required." [(ngModel)]="this.donation.Entity">
-                    <div *ngIf="donationForm.controls['surname'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere la entidad.</div>
+                    <input id="form_lastname" type="text" name="surrname" class="form-control" placeholder="Entidad" required="required" data-error="required." [(ngModel)]="this.donation.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled ">
+                    <div *ngIf="donationForm.controls['surrname'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere la entidad.</div>
                   </div>
                 </div>
               </div>
@@ -114,13 +114,7 @@
                 </div>
               </div>
           
-              <div class="row">
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label for="form_message">{{'Proyecto' | translate}}</label>
-                    <textarea id="form_message" name="message" class="form-control" placeholder="especificar si algun proyecto en concreto te interesa" rows="4" required="required" data-error="Please, leave us a message." [(ngModel)]="this.donation.projectinfo" style="resize: none;"></textarea>
-                </div>
-              </div>  
+              
               <div class="row">
               
                 <div class=" container d-flex justify-content-center align-items-center col-md-12" style="margin-top: 20px;">
@@ -128,7 +122,7 @@
                           " style="width: 100px;" value="{{'Enviar' | translate}}">
                 </div>
               </div>
-            </div>
+            
           </div>
           </form>
         </div>

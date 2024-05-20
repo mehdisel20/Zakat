@@ -1,4 +1,4 @@
-.payment-section {
+  .payment-section {
     margin-top: 80px;
   }
   
@@ -103,7 +103,22 @@
     font-size: 18px; /* Modifier la taille du bouton PayPal */
     padding: 10px 20px; /* Ajouter un espacement au bouton */
   }
+
+  .copy-button {
+  padding: 5px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  color: #333;
+  cursor: pointer;
+  }
+
+.copy-button:hover {
+  background-color: #e0e0e0;
+}
   
   
+
   
   

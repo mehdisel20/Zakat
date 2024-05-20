@@ -143,6 +143,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ArchiveComponent,
     PaymentComponent,
     ProjectsComponent,
+
    
     
   ],

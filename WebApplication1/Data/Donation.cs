@@ -27,7 +27,8 @@ namespace Coopzakat.Data
 
         [DefaultValue(false)]
         public bool isArchived { get; set; }
-       
-    
+        public String? reference { get; set; }
+
+
     }
 }

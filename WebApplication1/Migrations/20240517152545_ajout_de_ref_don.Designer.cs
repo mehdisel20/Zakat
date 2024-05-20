@@ -11,8 +11,8 @@ using WebApplication1.Data;
 namespace Coopzakat.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20240426102721_updateT")]
-    partial class updateT
+    [Migration("20240517152545_ajout_de_ref_don")]
+    partial class ajout_de_ref_don
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

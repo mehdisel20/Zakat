@@ -14,15 +14,10 @@
         <div class="amount-label">{{'Amount' | translate}}: {{donation.transaction.amount}} $</div>
         <div #paymentRef></div>
         <div class="bank-transfer-option">
-          <button type="button" (click)="toggleBankTransfer()" [ngClass]="{'active': bankTransferEnabled}">
+          <button type="button" (click)="initiateBankTransfer()" [ngClass]="{'active': bankTransferEnabled}">
             {{'Transfer Bank' | translate}}
+            
           </button>
-        </div>
-        <div *ngIf="bankTransferEnabled" class="bank-transfer-container">
-          <h3>{{'Bank Transfer Instructions' | translate}}</h3>
-          <p><strong>{{'Please transfer the amount to the following bank account' | translate}}:</strong></p>
-          <p><strong> Number : </strong> 123456789</p>
-          <p><strong>{{'Reference' | translate}} : </strong> {{'Donation' | translate}}</p>
         </div>
       </div>
     </form>
