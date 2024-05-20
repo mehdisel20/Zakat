@@ -13,6 +13,7 @@ using System.Net.Mail;
 using System.Threading.Tasks;
 using SmtpClient = System.Net.Mail.SmtpClient;
 using Coopzakat.Model;
+using Microsoft.AspNetCore.Identity;
 
 namespace Coopzakat.Services
 {
@@ -111,8 +112,8 @@ namespace Coopzakat.Services
         }
         public async Task<bool> SendRequestMail(RequestModel requestModel)
         {
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
-            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "nxbi mggi vcee yykf");
+            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
             mail.IsBodyHtml = true;
@@ -139,19 +140,21 @@ namespace Coopzakat.Services
             smtp.Send(mail);
             return true;
         }
-       
+        
 
-        public async Task<bool> SendForgetMail(User user, string token)
+
+        public async Task<bool> SendForgetMail(IdentityUser user, string token)
         {
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
-            NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
+            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+            //NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
+            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
             mail.IsBodyHtml = true;
 
             mail.From = new MailAddress("info@coophalal.eu");
             mail.To.Add(user.Email);
-            mail.Subject = "Restablecer la contraseña";
+            mail.Subject = "Réinitialiser votre mot de passe Zakat By chafaf ";
             var builder = new BodyBuilder();
             using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/ForgetMail.cshtml"))
             {
@@ -159,8 +162,8 @@ namespace Coopzakat.Services
             }
 
             string messageBody = string.Format(builder.HtmlBody,
-                user.Name,
-                token + '-' + user.Email + '-' + user.SocialNumber
+                user.UserName,
+                token ,  user.Email
             );
             mail.Body = messageBody;
 
@@ -171,8 +174,8 @@ namespace Coopzakat.Services
         public async Task<bool> SendValidationMail(MailModel mailer)
         {
 
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
-            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "nxbi mggi vcee yykf");
+            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
             mail.IsBodyHtml = true;
@@ -198,6 +201,9 @@ namespace Coopzakat.Services
             return true;
         }
 
+
+
+       
     }
     
 }

@@ -76,4 +76,8 @@ export class AuthentificationService {
       {headers: {skip: 'true'}}
     );
   }*/
+
+  requestPasswordReset(email : string): Observable <any> {
+    return this.http.post<any>(`${this.baseUrl}Authenticate/forgotpassword`, {email});
+  }
 }

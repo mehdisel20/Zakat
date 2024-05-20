@@ -25,7 +25,7 @@
 }
 
 #login-form-control * {
-    margin-top: 6px;
+    /*margin-top: 6px;*/
 }
 
 .input-containers {
@@ -85,6 +85,11 @@
     font-style: italic;
 }
 
+/*{
+    background-image: url('../../../assets/images/Background-login.png');
+}*/
+
+
 @media screen and (min-width: 552px) {
     #body-login-section {
         margin-left: 50%;
@@ -130,3 +135,11 @@
         margin-top: 48px;
     }
 }
+
+
+
+
+ 
+  
+
+  

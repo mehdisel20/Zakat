@@ -51,7 +51,7 @@ export class LoginComponent implements OnInit {
      this.loginModel2.email = this.loginModel.username;
     this.loginModel2.password = this.loginModel.password;
 
-    this.authService.login2(this.loginModel2).subscribe(
+    /*this.authService.login2(this.loginModel2).subscribe(
       (res) => {
         let tokenModel = new TokenModel(res);
         this.jwt.saveToken2(tokenModel);
@@ -65,7 +65,7 @@ export class LoginComponent implements OnInit {
           icon: 'error',
         });
       }
-    );
+    );*/
 
 
   }

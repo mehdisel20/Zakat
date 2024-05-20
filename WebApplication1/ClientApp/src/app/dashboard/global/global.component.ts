@@ -30,6 +30,7 @@ import { MatTableDataSource } from '@angular/material/table';
   styleUrls: ['./global.component.css']
 })
 export class GlobalComponent implements OnInit {
+[x: string]: any;
 
  
   cards = [
@@ -57,7 +58,7 @@ export class GlobalComponent implements OnInit {
   
   chart : any ;
   title = 'ng-chart';
-  filterMode: string = 'Annee';
+  filterMode: string = this.translateService.instant('Annee');
   filtrerParMois: boolean = false;
   startDate: Date = new Date();
   endDate: Date = new Date();
@@ -70,6 +71,11 @@ export class GlobalComponent implements OnInit {
   currentPage = 0;
   pageSizeOptions: number[] = [5, 10, 25, 100];
   dataSource: MatTableDataSource<any> = new MatTableDataSource();
+  public showAmountField2: number | null = null;
+
+  isArabic : boolean = false;
+  selectedLanguage: string | null = null; 
+  
 
 
   
@@ -99,6 +105,11 @@ export class GlobalComponent implements OnInit {
       
     this.loadData();
     this.updateFilterMode();
+
+    this.selectedLanguage = localStorage.getItem('lang');
+    if( this.selectedLanguage == 'ar'){
+      this.isArabic = true;
+    }
    
     }
 
@@ -307,9 +318,10 @@ updateChart() {
    
     this.userservice.GetApprouvedUsers().subscribe(
       (data : any) => {
+        console.log('useeeersssssss:', data);
         this.userCount = data;
       }
-    )
+    );
     this.transactionservice.userdonations(0, 5).subscribe(
       (dono: any) => {
         this.donations = dono.response;
@@ -379,14 +391,14 @@ updateChart() {
   deleteProjects(id: number) {
     // Afficher une boîte de dialogue de confirmation
     Swal.fire({
-      title: 'Êtes-vous sûr de vouloir supprimer ce projet ?',
-      text: "Cette action est irréversible !",
+      title: this.translateService.instant('Êtes-vous sûr de vouloir supprimer ce projet ?'),
+      text: this.translateService.instant("Cette action est irréversible !"),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'Oui, supprimer !',
-      cancelButtonText: 'Annuler'
+      confirmButtonText: this.translateService.instant('Oui, supprimer !'),
+      cancelButtonText: this.translateService.instant('Annuler')
     }).then((result) => {
       if (result.isConfirmed) {
         // Si l'utilisateur clique sur "Oui, supprimer", effectuer la suppression
@@ -415,7 +427,7 @@ updateChart() {
     });
   }
   
-  updateProject(id: number) {
+ /* updateProject(id: number) {
     this.uproject.id = id;
     const difference = this.uproject.balance - this.projects.find(p => p.id === id)?.balance;
 
@@ -439,7 +451,52 @@ updateChart() {
         icon: 'error',
       });
     }
-  }
+  }*/
+
+  updateProject(id: number) {
+    this.uproject.id = id;
+    const difference = this.uproject.balance - this.projects.find(p => p.id === id)?.balance;
+
+    if (this.soldeCount !== undefined && ((this.soldeCount > difference) || (this.soldeCount == difference))) {
+        // Afficher une boîte de dialogue de confirmation
+        Swal.fire({
+            title: this.translateService.instant('Êtes-vous sûr de vouloir mettre à jour ce projet ?'),
+            text: this.translateService.instant("Cette action peut modifier les détails du projet."),
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: this.translateService.instant('Oui, mettre à jour !'),
+            cancelButtonText: this.translateService.instant('Annuler')
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.transactionservice.updateProject(this.uproject).subscribe(
+                    (res: any) => {
+                        this.loadData();
+                        Swal.fire(
+                            'Projet mis à jour !',
+                            'Le projet a été mis à jour avec succès.',
+                            'success'
+                        );
+                    }, (err) => {
+                        console.log(err);
+                        Swal.fire({
+                            title: 'Erreur',
+                            text: err.error['message'],
+                            icon: 'error',
+                        });
+                    });
+            }
+        });
+    } else {
+        Swal.fire({
+            title: 'Solde insuffisant',
+            text: 'Votre solde est insuffisant pour effectuer cette opération.',
+            icon: 'error',
+        });
+    }
+}
+
   showUpdate(id:number) {
     this.showAmountField = id;
   }
@@ -459,25 +516,34 @@ updateChart() {
         this.projectpost.Balance = result.balance;
         this.projectpost.Description = result.description;
 
-        if (this.soldeCount !== undefined && ((this.soldeCount >this.projectpost.Balance )|| (this.soldeCount == this.projectpost.Balance) )) {
-          // Si le solde est suffisant, effectuez l'appel API pour ajouter le projet
-          this.transactionservice.postProjects(this.projectpost).subscribe(
-            (res: any) => {
-              this.loadData();
-            },
-            (err) => {
-              console.error(err);
-              Swal.fire({
-                title: 'Erreur',
-                text: err.error['message'],
-                icon: 'error',
-              });
-            }
-          );
-        } else {
+        if(this.projectpost.Amount > this.projectpost.Balance){
+          if (this.soldeCount !== undefined && ((this.soldeCount >this.projectpost.Balance )|| (this.soldeCount == this.projectpost.Balance) )) {
+            // Si le solde est suffisant, effectuez l'appel API pour ajouter le projet
+            this.transactionservice.postProjects(this.projectpost).subscribe(
+              (res: any) => {
+                this.loadData();
+              },
+              (err) => {
+                console.error(err);
+                Swal.fire({
+                  title: 'Erreur',
+                  text: err.error['message'],
+                  icon: 'error',
+                });
+              }
+            );
+          } else {
+            Swal.fire({
+              title: 'Solde insuffisant',
+              text: 'Votre solde est insuffisant pour effectuer cette opération.',
+              icon: 'error',
+            });
+          }
+        }
+        else{
           Swal.fire({
-            title: 'Solde insuffisant',
-            text: 'Votre solde est insuffisant pour effectuer cette opération.',
+            title: 'Objectif dépassé ',
+            text: 'Objectif dépassé ', 
             icon: 'error',
           });
         }
@@ -494,6 +560,15 @@ updateChart() {
     } else {return "Canceled";}
   }
 
+  toggleEditMode(projectId: number) {
+    // Si le champ est déjà en cours d'édition pour ce projet, le désactiver
+    if (this.showAmountField === projectId) {
+      this.showAmountField = null;
+    } else {
+      // Sinon, activer l'édition pour ce projet
+      this.showAmountField = projectId;
+    }
+  }
   
 
 

@@ -1,4 +1,4 @@
-<main id="main" class="main">
+<main id="main" class="main" [ngClass]="{'global-left': isArabic }">
   <div class="mat-elevation-z8">
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">
@@ -12,7 +12,7 @@
            <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Buscar">
         </mat-form-field> 
    -->
-   <h1 style="margin-left : 20px; color: #012970"> {{'Donaciones'| translate}}</h1>
+   <h1 style="color: #012970" [ngClass]="{ 'reverse-order': isArabic}"> {{'Donaciones'| translate}}</h1>
     <table mat-table [dataSource]="dataSource">
       <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
         <th mat-header-cell *matHeaderCellDef [ngSwitch]="col.key">

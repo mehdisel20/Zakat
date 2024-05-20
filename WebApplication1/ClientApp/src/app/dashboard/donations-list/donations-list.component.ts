@@ -9,6 +9,8 @@ import { UserService } from '../../services/user-service.service';
 import { UpdateDonation } from '../../models/UpdateDonation';
 import { UserDetailsComponent } from './user-details/user-details.component';
 
+import { TranslateService } from '@ngx-translate/core';
+
 export interface DialogData {
   name: string,
 country:string
@@ -89,8 +91,11 @@ export class DonationsListComponent {
   user: any;
 
   update: UpdateDonation;
+  isArabic : boolean = false;
 
-  constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog, userservice: UserService) {
+  selectedLanguage: string | null = null; 
+
+  constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog, userservice: UserService , private translateService: TranslateService) {
     this.update = new UpdateDonation();
    // this.update.token = this.jwt.getTokencoop();
    // this.update.token = "";
@@ -103,7 +108,10 @@ export class DonationsListComponent {
           this.loadData();
         } else { this.loadUserdata(); }
       });
-
+      this.selectedLanguage = localStorage.getItem('lang');
+      if( this.selectedLanguage == 'ar'){
+        this.isArabic = true;
+      }
   }
 
   loadData() {
@@ -188,23 +196,38 @@ export class DonationsListComponent {
 
     arrayOfIDs.push(id);
     this.update.ids = arrayOfIDs;
-    this.transactionservice.deletedonations(this.update).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      },
-      (err)=> {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir supprimer cette donation ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: this.translateService.instant('Oui, supprimer !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.transactionservice.deletedonations(this.update).subscribe(
+          (res: any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
+          },
+          (err)=> {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
+    });
+      
   }
 
 
@@ -214,25 +237,36 @@ export class DonationsListComponent {
     arrayOfIDs.push(id);
     this.update.ids = arrayOfIDs;
     console.log(this.update);
-    this.transactionservice.validatedonations(this.update).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      },
-
-
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir valider cette donation ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: this.translateService.instant('Oui, valider !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.transactionservice.validatedonations(this.update).subscribe(
+          (res: any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
+          },
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
+    });
   }
   
 
@@ -241,23 +275,36 @@ export class DonationsListComponent {
 
     arrayOfIDs.push(id);
     this.update.ids = arrayOfIDs;
-    this.transactionservice.rejectdonations(this.update).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      },
-      (err)=> {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter cette donation ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.transactionservice.rejectdonations(this.update).subscribe(
+          (res: any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
+          },
+          (err)=> {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
+    });
   }
 
 
@@ -270,20 +317,33 @@ export class DonationsListComponent {
     this.update.ids = arrayOfIDs;
     console.log(this.update);
 
-    this.transactionservice.validatedonations(this.update).subscribe(
-      (res) => {
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir valider les donations selectionées ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: this.translateService.instant('Oui, valider !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.transactionservice.validatedonations(this.update).subscribe(
+          (res) => {
 
-        console.log(res);
+            console.log(res);
 
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+          },
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
+    });
   }
   rejectSelectedRows() {
 
@@ -292,7 +352,20 @@ export class DonationsListComponent {
       arrayOfIDs.push(object.id);
     });
     this.update.ids = arrayOfIDs;
-    this.transactionservice.rejectdonations(this.update);
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter tous les donations selectionnées ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.transactionservice.rejectdonations(this.update);
+      }
+    });
   }
   isAllSelected() {
     return this.dataSource.data.every((item: any) => item.isSelected);

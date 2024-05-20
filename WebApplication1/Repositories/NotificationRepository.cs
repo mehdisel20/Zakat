@@ -82,7 +82,7 @@ namespace Coopzakat.Repositories
         {
             Notification notification = new()
             {
-                Message = $"New notification received:",
+                Message = $"New donation received",
                 Timestamp = DateTime.Now
             };
 
@@ -99,6 +99,27 @@ namespace Coopzakat.Repositories
             }
         }
 
+        public async Task<IEnumerable<object>> GetAllNotifs()
+        {
+            return await _context.Notifications.OrderByDescending(n => n.Timestamp).ToListAsync();
+        }
+
+
+        public async Task<string> MarkAsRead(int notificationId)
+        {
+            var notification = await _context.Notifications.FindAsync(notificationId);
+            if (notification != null)
+            {
+                notification.IsRead = true;
+
+                _context.Notifications.Update(notification);
+                await _context.SaveChangesAsync();
+                return "Success";
+            }
+            return "Failed";
+        }
+
+
         public async Task<string> DeleteNotifications(int id)
         {
             var entityToDelete = await _context.Notifications.FindAsync(id);
@@ -111,6 +132,8 @@ namespace Coopzakat.Repositories
             else return "Failed";
 
         }
+
+
 
 
     }

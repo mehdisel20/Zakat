@@ -30,9 +30,6 @@ export class PopupLoginComponent implements OnInit {
 
         this.jwt.saveToken2(tokenModel);
 
-
-
-
       },
       (err) => {
         Swal.fire({

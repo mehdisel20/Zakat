@@ -33,7 +33,19 @@ export class TransactionService {
 
     return this.http.post(this.baseUrl + 'Donation/add-transaction', donation);
 
-  } updateProject(project: UpdateProjectModel) {
+  }
+
+  /*postTransaction(donation: DonationPostModel): Observable<Response>  {
+
+    return this.http.post<Response>(this.baseUrl + 'Donation/add-transaction', donation);
+  }*/
+
+
+  
+  
+  
+  
+  updateProject(project: UpdateProjectModel) {
 
     return this.http.post(this.baseUrl + 'Donation/updateprojects', project);
 

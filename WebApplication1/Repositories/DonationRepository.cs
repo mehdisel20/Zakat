@@ -416,8 +416,8 @@ namespace Coopzakat.Repositories
             var entityToDelete = await _context.Projects.FindAsync(id);
             if (entityToDelete != null)
             {
-                entityToDelete.isArchived = true;
-                //_context.Projects.Remove(entityToDelete);
+                //entityToDelete.isArchived = true;
+                _context.Projects.Remove(entityToDelete);
                 await _context.SaveChangesAsync();
             return "Success";
             }
@@ -462,15 +462,22 @@ namespace Coopzakat.Repositories
             };
             try
             {
-                if((totalDonations > p.Balance) || (totalDonations == p.Balance))
+                if (p.Amount < p.Balance)
                 {
-                    _context.Projects.Add(p);
-                    await _context.SaveChangesAsync();
-                    return "Success";
+                    return "solde plus grand que goal!";
                 }
                 else
                 {
-                    return "Solde insuffisant";
+                    if ((totalDonations > p.Balance) || (totalDonations == p.Balance))
+                    {
+                        _context.Projects.Add(p);
+                        await _context.SaveChangesAsync();
+                        return "Success";
+                    }
+                    else
+                    {
+                        return "Solde insuffisant";
+                    }
                 }
                 
             }

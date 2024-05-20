@@ -44,3 +44,22 @@ h2 {
   background-color: #f2f2f2; /* Gris clair */
   color: #777; /* Couleur de texte grise */
 }
+
+
+.reverse-order{
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.reverse-order-text {
+  direction: rtl; 
+  text-align: right; 
+}
+
+@media (min-width: 800px) {
+  .global-left {
+      margin-right: 300px;
+      margin-left: 0 !important;
+  }
+}
+

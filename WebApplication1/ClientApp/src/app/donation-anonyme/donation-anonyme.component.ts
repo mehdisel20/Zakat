@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { DonationPostModel } from '../models/DonationPost-model';
@@ -16,6 +16,8 @@ export class DonationAnonymeComponent implements OnInit {
   idFiscalFilled: boolean = false;
   cifFilled: boolean = false;
   EntidadFilled : boolean = false;
+
+
   countries: Countries[] = [
   { code: "AF", code3: "AFG", name: "Afghanistan", number: "004" },
   { code: "AL", code3: "ALB", name: "Albania", number: "008" },
@@ -313,7 +315,11 @@ export class DonationAnonymeComponent implements OnInit {
     //       icon: 'error',
     //     });
     //   });
+
+
   }
+
+
 
   ngOnInit(): void {
   }

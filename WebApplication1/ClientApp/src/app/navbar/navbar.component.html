@@ -1,4 +1,4 @@
-<nav id="navbar-custom">
+<nav id="navbar-custom"  [ngClass]="{'fixed': isNavbarFixed}">
     <div id="menu" (click)="sideNavbar.classList.toggle('active')">
       <span class="hamburger">
       </span>
@@ -7,19 +7,27 @@
       <span class="hamburger">
       </span>
     </div>
-    <a href="" id="logo"><img src="../../assets/logos/logo-text-small.png" id="logo-img" alt=""></a>
+    <div class="d-flex align-items-center  justify-content-between">
+      <a routerLink="" class="logo d-flex align-items-center">
+        <img src="assets/img/CoopHalal icon 2.png" alt=""> 
+        <span class="d-none d-lg-block">{{'Zakat' | translate}}
+           <span style="color: #4FD894; font-size: medium;">ByChafaf</span>
+        </span> 
+     </a> 
     <div class="nav-links" style="margin-left: 30px">
       <div ngbDropdown class="dropdown-lang d-flex align-items-center">
         <button type="button" id="MenuButton" aria-expanded="false">
-          <i class="fas fa-globe"></i> {{'selectlanguage' | translate}}
+          <i class="fas fa-globe"></i>
         </button>
         <ul ngbDropdownMenu aria-labelledby="dropdownMenuButton1">
           <li><a ngbDropdownItem (click)="changeLanguage('en')"><i class="flag-icon flag-icon-us"></i> &nbsp; {{ 'English' | translate }}</a></li>
           <li><a ngbDropdownItem (click)="changeLanguage('fr')"><i class="flag-icon flag-icon-fr"></i> &nbsp; {{ 'French' | translate }}</a></li>
+          <li><a ngbDropdownItem (click)="changeLanguage('ar')"><i class="flag-icon flag-icon-ma"></i> &nbsp; {{ 'Arabic' | translate }}</a></li>
           <li><a ngbDropdownItem (click)="changeLanguage('es')"><i class="flag-icon flag-icon-es"></i> &nbsp;&nbsp;{{ 'Spanish' | translate }}</a></li>
         </ul>
       </div>
     </div>
+  </div>
     <div id="nav-menu-container" #sideNavbar>
       <h3 id="menu-title">{{'Coop Halal Servicio en línea' | translate}}</h3>
       <ul id="nav-menu">
@@ -47,22 +55,38 @@
           <!-- <a href="#" class="lead-text">Contacta con nosotros</a> -->
         </li>
         
-        <li class="nav-links"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-shield-lock"
+        <li class="nav-links "><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-shield-lock"
             viewBox="0 0 16 16">
             <path
               d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z" />
             <path
               d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415z" />
           </svg>
-          <a href="https://www.coophalal.eu/politica-de-privacidad/" class="lead-text">{{'Política de privacidad' | translate}}</a>
+         <a href="" class="lead-text nav-link1">{{'Home' | translate}}</a> 
         </li>
+        <li class="nav-links"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-shield-lock"
+          viewBox="0 0 16 16">
+          <path
+            d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z" />
+          <path
+            d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415z" />
+        </svg>
+       <a href="#about" class="lead-text nav-link1">{{'About us' | translate}}</a> 
+      </li>
         <li class="nav-links"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-question-circle"
             viewBox="0 0 16 16">
             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
             <path
               d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z" />
-          </svg> <a href="/request" class="lead-text">{{'Contacta con nosotros' | translate}}</a>  
+          </svg> <a href="#request" class="lead-text nav-link1">{{'Contact us' | translate}}</a>  
         </li>
+        <li class="nav-links"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-question-circle"
+          viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+          <path
+            d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z" />
+        </svg> <a href="/login" class="lead-text nav-link1">{{'Iniciar sesión' | translate}}</a>  
+      </li>
       </ul>
       <hr class="divider">
       <div id="nav-login-section">

@@ -6,3 +6,13 @@
   gap:30px;
   
 }
+
+.reverse-order {
+  direction: rtl; /* Direction de droite à gauche */
+  text-align: right; /* Alignement du texte à droite */
+}
+
+.sidebar-right{
+  left: auto;
+  right: 0;
+}

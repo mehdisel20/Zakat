@@ -1,0 +1,83 @@
+<nav-item></nav-item>
+<section style="margin-top:80px; margin-bottom:30px ; ">
+  <div class="container-fluid h-custom">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-md-9 col-lg-6 col-xl-5">
+        <img src="../../assets/images/Accueil-img.png" class="img-fluid" alt="index-image">
+      </div>
+      <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1   ">
+        <span style="    font-size: xx-large; color: #14994f; font-family: cursive;"> {{'Don\'t Forget to' | translate}}  <h1 style="font-family: cursive !important;"> {{'Pay Zakat !' | translate}}</h1></span>
+        <p style = "line-height: inherit;">{{'Paying Zakat online offers Muslims a convenient way to fulfill their religious duty of charity. With secure platforms available, individuals can easily calculate and donate their Zakat, contributing to various charitable causes regardless of location. This modern approach ensures transparency and efficiency in distributing donations, empowering individuals to make a meaningful impact in the lives of those in need.' | translate}} </p>
+            <button class="button" routerLink="/donation-anonyme">
+            {{'Pay Now' | translate}}
+            <svg fill="currentColor" viewBox="0 0 24 24" class="icon">
+              <path
+                clip-rule="evenodd"
+                d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+                fill-rule="evenodd"
+              ></path>
+            </svg>
+          </button>
+          
+    </div>
+     
+    </div>
+  </div>
+</section>
+<section id="about" class="about" style="margin-top:80px; margin-bottom:30px; ">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6" >
+            <h1 class="mb-4" style=" color: #4FD894; font-family: 'FontAwesome'" >{{'About us' | translate}}</h1>
+            <div>
+            <h3><i class="fas fa-eye fa-xs "  style=" color: #4FD894;"></i> {{'Overview' | translate}}</h3>
+            <p class="space">{{'The Zakat Project by Chafaf aims to revolutionize the way Zakat is managed and distributed within the Muslim community. Utilizing cutting-edge technology and adhering to Islamic financial principles, Chafaf’s Zakat platform ensures transparency, efficiency, and compliance with Sharia law.' | translate}}</p>
+            <h3><i class="fas fa-bullseye fa-xs"  style=" color: #4FD894;"></i> {{'Vision' | translate}}</h3>
+            <p class="space">{{'To enhance the spiritual practice of paying Zakat by making the process more accessible, transparent, and directly impactful for the global Muslim community.' | translate}}</p>
+            <h3><i class="fas fa-bullhorn fa-xs"  style=" color: #4FD894;"></i> {{'Mission' | translate}}</h3>
+                <ul class="space">
+                <li><i class="fas fa-arrow-right fa-xs"  style=" color: #010351;"></i>{{'Streamline Zakat Collection: Simplify the process of collecting Zakat through a secure, easy-to-use digital platform that automates calculation and facilitates direct donations.' | translate}}</li>
+                <li><i class="fas fa-arrow-right fa-xs"  style=" color: #010351;"></i> {{'Ensure Transparent Distribution: Implement a transparent system where donors can see exactly how and where their contributions are being utilized, fostering trust and greater willingness to give.' | translate}}</li>
+                <li><i class="fas fa-arrow-right fa-xs"  style=" color: #010351;"></i> {{'Empower Communities: Allocate Zakat funds efficiently to empower communities and support those in need, enhancing the communal benefits of Zakat.' | translate}}</li>
+                </ul>
+            <button class="btn btn-success mb-4" (click)="toggleHiddenContent()">{{ buttonText }}</button>
+        </div>
+        </div>
+        <div class="col-md-6" *ngIf="hiddenContentVisible" [@fadeInOut]>
+          <div  id="hiddenContent"  [style.display]="hiddenContentVisible ? 'block' : 'none'"  >
+            
+            <h3><i class="fas fa-star fa-xs"  style=" color: #4FD894;"></i> {{'Features' | translate}}</h3>
+            <ul class="space">
+              <li><i class="fas fa-calculator fa-xs"  style=" color: #010351;"></i> {{'Automated Zakat Calculator' | translate}}</li>
+              <li><i class="fas fa-chart-bar fa-xs"  style=" color: #010351;"></i> {{'Donor Dashboard' | translate}}</li>
+              <li><i class="fas fa-check-circle fa-xs"  style=" color: #010351;"></i> {{'eneficiary Verification' | translate}}</li>
+              <li><i class="fas fa-chart-line fa-xs"  style=" color: #010351;"></i> {{'Real-Time Reporting' | translate}}</li>
+              <li><i class="fas fa-mobile-alt fa-xs"  style=" color: #010351;"></i> {{'Mobile Accessibility' | translate}}</li>
+            </ul>
+            <h3><i class="fas fa-tasks fa-xs"  style=" color: #4FD894;"></i> {{'Implementation Strategy' | translate}}</h3>
+            <ul class="space">
+              <li><i class="fas fa-users fa-xs"  style=" color: #010351;"></i> {{'Community Involvement' | translate}}</li>
+              <li><i class="fas fa-graduation-cap fa-xs"  style=" color: #010351;"></i> {{'Education and Outreach' | translate}}</li>
+              <li><i class="fas fa-handshake fa-xs"  style=" color: #010351;"></i> {{'Partnerships' | translate}}</li>
+            </ul>
+            <h3><i class="fas fa-bullseye fa-xs" style=" color: #4FD894;"></i> {{'Future Goals' | translate}}</h3>
+            <ul class="space">
+              <li><i class="fas fa-globe fa-xs"  style=" color: #010351;"></i> {{'Global Expansion' | translate}}</li>
+              <li><i class="fas fa-cogs fa-xs"  style=" color: #010351;"></i> {{'Enhanced Features' | translate}}</li>
+              <li><i class="fas fa-project-diagram fa-xs"  style=" color: #010351;"></i> {{'Community Projects' | translate}}</li>
+            </ul>
+            <h3><i class="fas fa-handshake fa-xs" style=" color: #4FD894;"></i> {{'Conclusion' | translate}}</h3>
+            <p class="space">{{'The Zakat Project by Chafaf is more than just a technological solution; it is a community-centered initiative designed to uphold the sanctity of Zakat. It aims to ensure that every Muslim can fulfill their religious obligations with ease and confidence, knowing that their contributions are managed wisely and with integrity. Through this project, Chafaf is committed to strengthening the bonds within the Muslim community and supporting the foundational Islamic tradition of helping those in need.' | translate}}</p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="!hiddenContentVisible">
+          <img src="../../assets/images/About1.jpg" style="margin-top: 7%;" class="img-fluid" alt="index-image">
+        </div>
+      </div>
+    </div>
+  
+  </section>
+  
+  <app-request></app-request>
+  
+  <app-footer></app-footer>

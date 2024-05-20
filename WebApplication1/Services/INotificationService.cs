@@ -11,5 +11,7 @@ namespace Coopzakat.Services
         Task<Response> DeleteNotifications(int id);
         Task<Response> InsertNewUserNotification(string username);
         Task<Response> InsertNewDonationNotification();
+        Task<object> GetAllNotifs();
+        Task<bool> MarkAsRead(int notificationId);
     }
 }

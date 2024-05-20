@@ -17,8 +17,6 @@ export class PaymentComponent implements OnInit {
   @Input() donation: any;
   bankTransferEnabled: boolean = false;
  
-
-
   @ViewChild('paymentRef', { static: true }) paymentRef!: ElementRef;
 
   constructor(private router: Router, private transactionService: TransactionService,private route: ActivatedRoute) {
@@ -30,7 +28,7 @@ export class PaymentComponent implements OnInit {
    ngOnInit(): void{
     this.amount=0;
     console.log(this.donation)
-    console.log('Montant reçu: inpuuuuuuuuuuuuttt', this.donation.transaction.amount);
+    console.log('Montant reçu:', this.donation.transaction.amount);
     window.paypal.Buttons({
       createOrder: (data: any, actions: any) => {
         return actions.order.create({
@@ -52,6 +50,7 @@ export class PaymentComponent implements OnInit {
         console.log('Actions:', actions);
 
         // Enregistrez le don dans la base de données
+        
        
         this.transactionService.postTransaction(this.donation).subscribe(
           (res) => {

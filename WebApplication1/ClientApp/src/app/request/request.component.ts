@@ -11,8 +11,15 @@ import { UserService } from '../services/user-service.service';
 })
 export class RequestComponent implements OnInit {
   request: RequestModel = new RequestModel;
+  isArabic : boolean = false;
+  selectedLanguage: string | null = null; 
  
-  constructor(private userservice:UserService,private router:Router) { }
+  constructor(private userservice:UserService,private router:Router) {
+    this.selectedLanguage = localStorage.getItem('lang');
+    if( this.selectedLanguage == 'ar'){
+      this.isArabic = true;
+    }
+   }
 
   ngOnInit(): void {
     UserService

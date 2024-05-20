@@ -35,7 +35,7 @@
     </div>
     <div id="name-input-container">
       <span class="name-inputs">
-        <label for="first" class="labels">Entidad</label>
+        <label for="first" class="labels">{{'Entidad' | translate}}</label>
         <input type="text" name="suname" id="first" placeholder="" class="login-input small-text" [(ngModel)]="this.registerModel.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled">
       </span>
       <span class="name-inputs">

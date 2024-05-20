@@ -22,11 +22,34 @@ namespace Coopzakat.Services
         }
 
 
-        public async  Task<object> GetAllNotifications() 
+         public async  Task<object> GetAllNotifications() 
+         {
+             var resultat = await _notificationRepository.GetAllNotifications();
+             return resultat;
+         }
+
+
+        public async Task<object> GetAllNotifs()
         {
-            var resultat = await _notificationRepository.GetAllNotifications();
+            var resultat = await _notificationRepository.GetAllNotifs();
             return resultat;
         }
+
+
+        public async Task<bool> MarkAsRead(int notificationId)
+        {
+            var res = await _notificationRepository.MarkAsRead(notificationId);
+            if (res == "Success")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+
         public async Task<Response> InsertNotifications(NotificationPost notificationPost)
         {
             var u = await _notificationRepository.InsertNotifications(notificationPost);

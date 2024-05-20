@@ -207,7 +207,7 @@ namespace Coopzakat.Controllers
                 var notificationInsertResult = await _notificationService.InsertNewDonationNotification();
                 if (notificationInsertResult.Status == "Success")
                 {
-                    await _notificationHubContext.Clients.All.SendAsync("ReceiveNotificationDonation", "New Donation received " );
+                    await _notificationHubContext.Clients.All.SendAsync("ReceiveNotification", "New Donation received" );
                     return Ok(s);
                 }
                 else

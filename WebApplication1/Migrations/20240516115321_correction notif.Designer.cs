@@ -11,8 +11,8 @@ using WebApplication1.Data;
 namespace Coopzakat.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20240426102721_updateT")]
-    partial class updateT
+    [Migration("20240516115321_correction notif")]
+    partial class correctionnotif
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -99,6 +99,9 @@ namespace Coopzakat.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Message")
                         .IsRequired()
@@ -516,11 +519,9 @@ namespace Coopzakat.Migrations
 
             modelBuilder.Entity("Coopzakat.Data.Notification", b =>
                 {
-                    b.HasOne("WebApplication1.Data.User", "user")
+                    b.HasOne("WebApplication1.Data.User", null)
                         .WithMany("Notifications")
                         .HasForeignKey("UserId");
-
-                    b.Navigation("user");
                 });
 
             modelBuilder.Entity("Coopzakat.Data.Transaction", b =>

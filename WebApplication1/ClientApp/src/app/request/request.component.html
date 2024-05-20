@@ -1,9 +1,4 @@
-<nav-item></nav-item>
- <!-- <nav>
-  <a class="btn btn-outline-primary" style="margin-left:30px;margin-top:30PX;" (click)="goBack()">Volver</a>
-</nav> -->
-
-<main id="main-container">
+<!--<main id="main-container">
   <form class="email-form">
     <div class="form-group">
       <label for="fullName">{{'Nombre completo' | translate}} *</label>
@@ -23,4 +18,112 @@
     </div>
     <button type="submit" class="btn btn-primary" (click)="submitForm()">{{'Enviar' | translate}}</button>
   </form>
-</main>
+</main>-->
+
+<section class="ftco-section" id="request" class="request" >
+  <div class="container" >
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center mb-5">
+        <h2 class="heading-section">{{'Contact Us' | translate}}</h2>
+      </div>
+    </div>
+    <div class="row justify-content-center" [ngClass]="{ 'reverse-order': isArabic}">
+      <div class="col-md-12" [ngClass]="{ 'reverse-order': isArabic}">
+        <div class="wrapper" >
+          <div class="row mb-5" >
+            <div class="col-md-3">
+              <div class="dbox w-100 text-center">
+                <div class="icon d-flex align-items-center justify-content-center">
+                  <span class="fa fa-map-marker"></span>
+                </div>
+                <div class="text">
+                  <p><span>{{'Address:' |translate}} </span>{{'Hay el Quods Batiment Serghini Etage 1, Appartement 2, Oujda 60060' | translate}}</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="dbox w-100 text-center">
+                <div class="icon d-flex align-items-center justify-content-center">
+                  <span class="fa fa-phone"></span>
+                </div>
+                <div class="text">
+                  <p><span>{{'Phone:' | translate}} </span> <a href="tel://1234567920">(+212) 708075570</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="dbox w-100 text-center">
+                <div class="icon d-flex align-items-center justify-content-center">
+                  <span class="fa fa-paper-plane"></span>
+                </div>
+                <div class="text">
+                  <p><span>{{'Email:' | translate}} </span> <a href="mailto:info@yoursite.com">infos.chafaf&#64;gmail.com</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="dbox w-100 text-center">
+                <div class="icon d-flex align-items-center justify-content-center">
+                  <span class="fa fa-globe"></span>
+                </div>
+                <div class="text">
+                  <p><span>{{'Website:' | translate}} </span> <a href="https://chafaf.org/">chafaf.org</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row no-gutters" >
+            <div class="col-md-7" >
+              <div class="contact-wrap w-100 p-md-5 p-4">
+                <h3 class="mb-4"></h3>
+                <div id="form-message-warning" class="mb-4"></div> 
+                <div id="form-message-success" class="mb-4">
+                  {{'Your message was sent, thank you!' | translate}}
+                </div>
+                <form method="POST" id="contactForm" name="contactForm" class="contactForm">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label class="label" for="fullName">{{'Nombre completo' | translate}} *</label>
+                        <input type="text" class="form-control" name="name" id="fullName" placeholder="{{'Ingrese su nombre completo' | translate}}" [(ngModel)]="request.fullName" name="fullName" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6"> 
+                      <div class="form-group">
+                        <label class="label" for="senderEmail">{{'Correo electrónico' | translate}} * </label>
+                        <input type="email" class="form-control" name="email" id="senderEmail" placeholder="{{'Ingrese su correo electrónico' | translate}}" [(ngModel)]="request.senderEmail" name="senderEmail" required>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <label class="label" for="socialNumber">{{'Número de seguro social' | translate}} * </label>
+                        <input type="text" class="form-control" name="socialNumber" id="socialNumber"  placeholder="{{'Ingrese su número de seguro social' | translate}}" [(ngModel)]="request.socialNumber" name="socialNumber" required >
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <label class="label" for="message">{{'Mensaje' | translate}} *</label>
+                        <textarea name="message" class="form-control" id="message" cols="30" rows="4" placeholder="{{'Ingrese su mensaje' | translate}}" [(ngModel)]="request.message" name="message" required></textarea>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        
+                        <button type="submit" class="btn btn-primary" (click)="submitForm()">{{'Enviar' | translate}}</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="col-md-5 d-flex align-items-stretch">
+              <div class="info-wrap w-100 p-5 img" style="background-image: url(../../assets/images/contact-us.jpg);">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
