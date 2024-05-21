@@ -40,7 +40,6 @@ import { GlobalComponent } from './dashboard/global/global.component';
 import { UserListComponent } from './dashboard/user-list/user-list.component';
 import {DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.component'
 import { RequestComponent } from './request/request.component';
-import { ArchiveComponent } from './dashboard/archive/archive.component';
 import { PaymentComponent } from './payment/payment.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
 import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
@@ -56,7 +55,6 @@ const routes: Routes = [
       { path: 'donations', component: DonationsListComponent },
       { path: 'donation', component: DonationComponent },
       { path: 'users', component: UserListComponent },
-      { path: 'archive', component: ArchiveComponent }
     ],
   },
   

@@ -73,12 +73,9 @@ import { DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.co
 import { UserDetailsComponent } from './dashboard/donations-list/user-details/user-details.component';
 import { ProjectaddPopupComponent } from './projectadd-popup/projectadd-popup.component';
 import { RequestComponent } from './request/request.component';
-import { ArchiveComponent } from './dashboard/archive/archive.component';
-
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { PaymentComponent } from './payment/payment.component';
-import { ProjectsComponent } from './dashboard/projects/projects.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
 import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
 import { AccueilComponent } from './accueil/accueil.component';
@@ -143,9 +140,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     UserDetailsComponent,
     ProjectaddPopupComponent,
     RequestComponent,
-    ArchiveComponent,
     PaymentComponent,
-    ProjectsComponent,
     ForgotpasswordComponent,
     ResetpasswordComponent,
     AccueilComponent,

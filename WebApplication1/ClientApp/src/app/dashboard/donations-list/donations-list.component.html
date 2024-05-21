@@ -2,7 +2,6 @@
   <div class="mat-elevation-z8">
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">
-
       <button *ngIf="user.isAdmin && isAllSelected()" class="button-remove-rows" style="margin-top:1em" mat-button (click)="rejectSelectedRows()">
         {{'Reject All' | translate}}
       </button>
@@ -12,7 +11,7 @@
            <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Buscar">
         </mat-form-field> 
    -->
-   <h1 style="color: #012970" [ngClass]="{ 'reverse-order': isArabic}"> {{'Donaciones'| translate}}</h1>
+   <h1 style="color: #012970" [ngClass]="{ 'reverse-order': isArabic}"> {{'Donations'| translate}}</h1>
     <table mat-table [dataSource]="dataSource">
       <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
         <th mat-header-cell *matHeaderCellDef [ngSwitch]="col.key">
@@ -33,21 +32,21 @@
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
               <button *ngIf="user.isAdmin && !element.isArchived && element.status !=2 && element.status !=1" mat-button (click)="validateRow(element.id)">
-                {{'Validar' | translate}}
+                {{'Validate' | translate}}
               </button>
               <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived && element.status !=2 && element.status !=1" mat-button
                       class="button-remove"
                       (click)="rejectRow(element.id)">
-                {{'Rechazar' | translate}}
+                {{'Reject' | translate}}
               </button> 
               <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived" mat-button
                                 class="button-remove"
                                 (click)="deleteRow(element.id)">
-                {{'Eliminar' | translate}}
+                {{'Delete' | translate}}
               </button>
               <button *ngIf="user.isAdmin && !element.isArchived" mat-button
                       (click)="openDialog(element.id)">
-                {{'Detalles' | translate}}
+                {{'Details' | translate}}
               </button>
             </div>
             <span *ngSwitchCase="'enum'">
@@ -61,7 +60,7 @@
               {{ element['user']?.idFiscalNiDi }}
             </span>
             <span *ngSwitchCase="'objectname'">
-              {{ element[col.key]?.name || "Anónimo" |translate }}
+              {{ element[col.key]?.name || "Anonymous" |translate }}
             </span>
             <span *ngSwitchDefault>
               {{element[col.key] |translate }}

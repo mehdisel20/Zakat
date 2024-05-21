@@ -1,11 +1,12 @@
+<app-header></app-header>
 <main id="main" class="main">
   <div class="pagetitle">
      <h1>{{'Profile' | translate}}</h1>
      <nav>
         <ol class="breadcrumb">
            <li class="breadcrumb-item"><a routerLink="/">{{'Home' |translate}}</a></li>
-           <li class="breadcrumb-item">{{'Usuarios' | translate}}</li>
-           <li class="breadcrumb-item active">{{'Perfil' | translate}}</li>
+           <li class="breadcrumb-item">{{'Users' | translate}}</li>
+           <li class="breadcrumb-item active">{{'Profile' | translate}}</li>
         </ol>
      </nav>
   </div>
@@ -17,19 +18,19 @@
               <div class="card-body pt-3">
                  <ul class="nav nav-tabs nav-tabs-bordered">
                     <li class="nav-item"> <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview">{{'General' | translate}}</button></li>
-                    <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit">{{'Editar Perfil' | translate}}</button></li>
-                    <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password">{{'Cambiar la contraseña' | translate}}</button></li>
+                    <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit">{{'Edit Profile' | translate}}</button></li>
+                    <li class="nav-item"> <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password">{{'Change Password' | translate}}</button></li>
                  </ul>
                  <div class="tab-content pt-2">
                     <div class="tab-pane fade show active profile-overview" id="profile-overview">
                       
-                      <h5 class="card-title">{{'Detalles del perfil' | translate}}</h5>
+                      <h5 class="card-title">{{'Profile Details' | translate}}</h5>
                        <div class="row">
-                         <div class="col-lg-3 col-md-4 label ">{{'Nombre completo' | translate}}</div>
+                         <div class="col-lg-3 col-md-4 label ">{{'Full name' | translate}}</div>
                           <div class="col-lg-9 col-md-8">{{userdetails.name}}</div>
                        </div>
                        <div class="row">
-                         <div class="col-lg-3 col-md-4 label">{{'Número social' | translate}}</div>
+                         <div class="col-lg-3 col-md-4 label">{{'Social Number' | translate}}</div>
                           <div class="col-lg-9 col-md-8">{{userdetails.socialNumber}}</div>
                        </div>
                        <div class="row">
@@ -37,7 +38,7 @@
                           <div class="col-lg-9 col-md-8">{{userdetails.email}}</div>
                        </div>
                        <div class="row">
-                         <div class="col-lg-3 col-md-4 label">{{'Teléfono' | translate}}
+                         <div class="col-lg-3 col-md-4 label">{{'Phone' | translate}}
                          </div>
                          <div class="col-lg-9 col-md-8">{{userdetails.phoneNumber}}</div>
                        </div>
@@ -46,7 +47,7 @@
                     </div>
                     <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
                       <div class="row mb-3">
-                        <label for="profileImage" class="col-md-4 col-lg-3 col-form-label">{{'Imagen de perfil' | translate}}</label>
+                        <label for="profileImage" class="col-md-4 col-lg-3 col-form-label">{{'Profile image' | translate}}</label>
                         <div class="col-md-8 col-lg-9">
                           <img *ngIf="imageData" [src]="imageData" alt="Profile">
                           <div class="pt-2">
@@ -64,7 +65,7 @@
                       <form (submit)="onSubmit()">
 
                           <div class="row mb-3">
-                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">{{'Full Name' | translate}}</label>
+                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">{{'Full name' | translate}}</label>
                             <div class="col-md-8 col-lg-9"> <input name="fullName" type="text" class="form-control" id="fullName" [(ngModel)]="this.userinfo.name"></div>
                           </div>
 
@@ -79,7 +80,7 @@
                           </div>
 
                           <div class="row mb-3">
-                            <label for="Twitter" class="col-md-4 col-lg-3 col-form-label">{{'Número social' | translate}}</label>
+                            <label for="Twitter" class="col-md-4 col-lg-3 col-form-label">{{'Social Number' | translate}}</label>
                             <div class="col-md-8 col-lg-9"> <input name="socialnumber" type="text" class="form-control" id="social" [(ngModel)]="this.userinfo.socialNumber"></div>
                           </div>
 
@@ -92,7 +93,7 @@
                                <label for="fullName" class="col-md-4 col-lg-3 col-form-label">{{'Email Notifications' | translate}}</label>
                                <div class="col-md-8 col-lg-9">
                                   <div class="form-check"> <input class="form-check-input" type="checkbox" id="changesMade" checked> <label class="form-check-label" for="changesMade"> {{'Changes made to your account' | translate}} </label></div>
-                                  <div class="form-check"> <input class="form-check-input" type="checkbox" id="newProducts" checked> <label class="form-check-label" for="newProducts">{{' Information on new products and services' | translate}} </label></div>
+                                  <div class="form-check"> <input class="form-check-input" type="checkbox" id="newProducts" checked> <label class="form-check-label" for="newProducts">{{'Information on new products and services' | translate}} </label></div>
                                   <div class="form-check"> <input class="form-check-input" type="checkbox" id="proOffers"> <label class="form-check-label" for="proOffers"> {{'Marketing and promo offers' | translate}} </label></div>
                                   <div class="form-check"> <input class="form-check-input" type="checkbox" id="securityNotify" checked disabled> <label class="form-check-label" for="securityNotify"> {{'Security alerts' | translate}} </label></div>
                                </div>
@@ -101,22 +102,22 @@
                          </form>
                       </div>
                       <div class="tab-pane fade pt-3" id="profile-change-password">
-                        <p class="setting-title mb-5 mt-3">{{'La contraseña ingresada debe contener al menos un carácter especial, un número, una letra minúscula, una letra mayúscula y tiene una longitud de al menos 8 caracteres.' | translate}}</p>
+                        <p class="setting-title mb-5 mt-3">{{'Password must contain at least one special character, one number, one lowercase letter, one uppercase letter, and have a minimum length of 8 characters.' | translate}}</p>
 
                         <form (submit)="onSubmit2()">
                           <div class="row mb-3">
-                            <label for="currentPassword" class="col-md-4 col-lg-3 col-form-label">{{'Contraseña actual' | translate}}</label>
+                            <label for="currentPassword" class="col-md-4 col-lg-3 col-form-label">{{'Current password' | translate}}</label>
                             <div class="col-md-8 col-lg-9"> <input name="password" type="password" class="form-control" id="currentPassword" [(ngModel)]="this.passupdate.currentPassword"></div>
                           </div>
                           <div class="row mb-3">
-                            <label for="newPassword" class="col-md-4 col-lg-3 col-form-label">{{'Nueva contraseña' |translate}}</label>
+                            <label for="newPassword" class="col-md-4 col-lg-3 col-form-label">{{'New password' |translate}}</label>
                             <div class="col-md-8 col-lg-9"> <input name="newpassword" type="password" class="form-control" id="newPassword" [(ngModel)]="this.passupdate.newPassword"></div>
                           </div>
                           <div class="row mb-3">
-                            <label for="renewPassword" class="col-md-4 col-lg-3 col-form-label">{{'Volver a ingresar nueva contraseña' | translate}}</label>
+                            <label for="renewPassword" class="col-md-4 col-lg-3 col-form-label">{{'Re-enter new password' | translate}}</label>
                             <div class="col-md-8 col-lg-9"> <input name="renewpassword" type="password" class="form-control" id="renewPassword" [(ngModel)]="this.passupdate.confirmedPassword"></div>
                           </div>
-                          <div class="text-center"> <button type="submit" class="btn btn-primary">{{'Cambiar la contraseña' | translate}}</button></div>
+                          <div class="text-center"> <button type="submit" class="btn btn-primary">{{'Change Password' | translate}}</button></div>
                         </form>
                       </div>
                    </div>
@@ -126,3 +127,5 @@
        </div>
     </section>
  </main>
+
+ <app-footer></app-footer>

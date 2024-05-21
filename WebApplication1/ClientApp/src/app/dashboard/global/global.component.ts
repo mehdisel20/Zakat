@@ -58,7 +58,7 @@ export class GlobalComponent implements OnInit {
   
   chart : any ;
   title = 'ng-chart';
-  filterMode: string = this.translateService.instant('Annee');
+  filterMode: string = this.translateService.instant('Year');
   filtrerParMois: boolean = false;
   startDate: Date = new Date();
   endDate: Date = new Date();
@@ -72,14 +72,8 @@ export class GlobalComponent implements OnInit {
   pageSizeOptions: number[] = [5, 10, 25, 100];
   dataSource: MatTableDataSource<any> = new MatTableDataSource();
   public showAmountField2: number | null = null;
-
   isArabic : boolean = false;
   selectedLanguage: string | null = null; 
-  
-
-
-  
-
  
   constructor(private dialog: MatDialog,private router: Router, private bankservice: BankAccountService, private elementRef: ElementRef, private jwt: JwtService, private userservice: UserService, private transactionservice: TransactionService , private translateService: TranslateService) {
 
@@ -92,12 +86,7 @@ export class GlobalComponent implements OnInit {
         this.jwt.removeToken();
         this.router.navigateByUrl('/login');
       });
-  
-  /*  this.bankservice.getBankAccount(this.userId).subscribe(
-      (data: any) => {
-        this.bankaccount = data;
-      }
-    );*/
+
     userservice.getCurrentUser().subscribe(
       (user: any) => {
         this.isAdmin = user.isAdmin;
@@ -117,33 +106,11 @@ export class GlobalComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.breakpoint = (window.innerWidth <= 1060) ? 2 : 3; 
-    this.breakpoint = (window.innerWidth <= 740) ? 1 : this.breakpoint;
-
-    /*this.signalRService.startConnection();
-    console.log('coneeeeeeeeeeeeexion done');
-    this.signalRService.addNotificationListener((user: string, message: string) => {
-      console.log("notifffffffffff",`${user}: ${message}`);
-    });*/
-    /*this.signalRService.startConnection();
-    console.log('coneeeeeeeeeeeeexion done');
-    var notification;
-    this.signalRService.addNotificationListener((user: string, message: string) => {
-      notification= `${user}: ${message}`;
-      console.log(`${user}: ${message}`);
-    });
-    console.log('after notiiiiif', notification);
-*/
-
-
+    this.breakpoint = (window.innerWidth <= 740) ? 1 : this.breakpoint
 
     const userData = await this.userservice.getCurrentUser().toPromise();
     this.user = userData;
-    console.log("current user !!!!!!!");
     console.log(this.user);
-
-
-    /*this.dataSource.paginator = this.paginator;
-    this.loadData();*/
 
     this.initChart();
     this.updateChart();
@@ -154,7 +121,7 @@ export class GlobalComponent implements OnInit {
   
  
   updateFilterMode() {
-    const translationKey = this.filterMode === 'Mois' ? 'Mois' : 'Annee';
+    const translationKey = this.filterMode === 'Month' ? 'Month' : 'Year';
     this.filterMode = this.translateService.instant(translationKey);
   }
 
@@ -178,14 +145,14 @@ export class GlobalComponent implements OnInit {
         labels: [],
         datasets: [
           {
-            label: 'donations',
+            label: this.translateService.instant('donations'),
             data: [],
             borderWidth: 1,
             borderColor : 'green',
             backgroundColor : 'green',
           },
           {
-            label: 'Solde ',
+            label: this.translateService.instant('Balance'),
             data: [],
             borderWidth: 1,
             borderColor : '#F33810',
@@ -217,7 +184,7 @@ export class GlobalComponent implements OnInit {
   setFilterMode(mode: string) {
     this.filterMode = mode;
     this.updateChart();
-    if (mode === 'Mois') {
+    if (mode === 'Month') {
       this.filtrerParMois = true;
     } else {
       this.filtrerParMois = false;
@@ -226,7 +193,7 @@ export class GlobalComponent implements OnInit {
 
 
 updateChart() {
-  if (this.filterMode === 'Mois' && this.startDate && this.endDate) {
+  if (this.filterMode === 'Month' && this.startDate && this.endDate) {
       this.transactionservice.GetNumberOfDonationsByMonth(this.formatDate(this.startDate), this.formatDate(this.endDate)).subscribe(
         (dons: any[]) => {
           this.updateGraphData(dons);
@@ -235,15 +202,12 @@ updateChart() {
           console.error('Erreur lors de la récupération des données :', error);
         }
       );
-    /*this.transactionservice.getSoldeByMonth(this.formatDate(this.startDate), this.formatDate(this.endDate)).subscribe((solde: any[]) => {
-      this.updateGraphSolde(solde);
-    }); */
-    
+
     this.transactionservice.getBalanceByMonth(this.formatDate(this.startDate), this.formatDate(this.endDate)).subscribe((soldeBalance: any[]) => {
       this.updateGraphSoldeBalance(soldeBalance);
     }); 
     
-  } else if (this.filterMode === 'Annee') {
+  } else if (this.filterMode === 'Year') {
     this.transactionservice.getDonationsByYear().subscribe((dons: any[]) => {
       this.updateGraphData(dons);
     });
@@ -259,12 +223,23 @@ updateChart() {
     const labels = [];
     const donations = [];
 
-    if (this.filterMode === 'Mois' ) {
+    if (this.filterMode === 'Month' ) {
       labels.push(...data.map(d => {
-        const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+        const monthNames = [this.translateService.instant('Jan'),
+        this.translateService.instant('Fév'),
+        this.translateService.instant('Mar'),
+        this.translateService.instant('Avr'),
+        this.translateService.instant('Mai'),
+        this.translateService.instant('Juin'),
+        this.translateService.instant('Juil'), 
+        this.translateService.instant('Août'),
+        this.translateService.instant('Sep'),
+        this.translateService.instant('Oct'),
+        this.translateService.instant('Nov'),
+        this.translateService.instant('Déc')];
         return monthNames[d.month - 1];
       }));
-    } else if (this.filterMode === 'Annee') {
+    } else if (this.filterMode === 'Year') {
       labels.push(...data.map(d => d.year));
     }
 
@@ -274,25 +249,14 @@ updateChart() {
     this.chart.data.datasets[0].data = donations;
     this.chart.update();
   }
-
-  /*updateGraphSolde(data: any[]) {
-    const solde = [];
-    if (this.filterMode === 'Annee') {
-      solde.push(...data.map(d => d.solde));
-    }
-  
-    this.chart.data.datasets[1].data = solde;
-    this.chart.update();
-  }
-*/
  
   
   updateGraphSoldeBalance(data: any[]) {
     const balance = [];
   
-    if (this.filterMode === 'Mois') {
+    if (this.filterMode === 'Month') {
       balance.push(...data.map(d => d.balance));
-    } else if (this.filterMode === 'Annee') {
+    } else if (this.filterMode === 'Year') {
       balance.push(...data.map(d => d.balance));
     }
   
@@ -302,23 +266,9 @@ updateChart() {
 
   loadData() {
     this.isLoading = true;
-    /*this.transactionservice.getAllProjects().subscribe(
-      (data: any) => {
-        this.projects = data;
-        console.log(data);
-      }
-    );*/
-  /* this.userservice.getAllUsers(1, 10).subscribe(
-      (data: any) => {
-        
-        //this.userCount = data.pagination.totalRecords;
-        
-      }
-    );*/
    
     this.userservice.GetApprouvedUsers().subscribe(
       (data : any) => {
-        console.log('useeeersssssss:', data);
         this.userCount = data;
       }
     );
@@ -335,8 +285,7 @@ updateChart() {
 
     this.transactionservice.getAllProjects(this.currentPage, this.pageSize).subscribe(
       (data:any) => {
-        //this.dataSource.data = data.response;
-        console.log("dataaaaaa",data);
+        console.log(data);
         this.projects = data.response;
         this.totalRows= data.pagination.totalRecords;
         console.log(this.projects);
@@ -358,66 +307,34 @@ updateChart() {
     this.breakpoint = (window.innerWidth <= 740) ? 1 : this.breakpoint;
  }
 
-
- /* deleteProjects(id: number) {
-    this.transactionservice.deleteprojects(id).subscribe(
-      (res: any) => {
-        this.loadData();
-      }, (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err.error['message'],
-          icon: 'error',
-        });
-      });
-  }*/ 
- /* deleteProjects(id: number) {
-    this.transactionservice.deleteprojects(id).subscribe(
-      (res: any) => {
-        const deletedProjectIndex = this.projects.findIndex(project => project.id === id);
-        if (deletedProjectIndex !== -1) {
-          this.projects[deletedProjectIndex].isArchived = true; // Marquer le projet comme supprimé
-        }
-        this.loadData();
-      }, (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err.error['message'],
-          icon: 'error',
-        });
-      });
-  }*/
-
   deleteProjects(id: number) {
     // Afficher une boîte de dialogue de confirmation
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir supprimer ce projet ?'),
-      text: this.translateService.instant("Cette action est irréversible !"),
+      title: this.translateService.instant('Are you sure  to delete this project?'),
+      text: this.translateService.instant("This action is irreversible !"),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: this.translateService.instant('Oui, supprimer !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, delete !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
-        // Si l'utilisateur clique sur "Oui, supprimer", effectuer la suppression
         this.transactionservice.deleteprojects(id).subscribe(
           (res: any) => {
             const deletedProjectIndex = this.projects.findIndex(project => project.id === id);
             if (deletedProjectIndex !== -1) {
-              this.projects[deletedProjectIndex].isArchived = true; // Marquer le projet comme supprimé
+              this.projects[deletedProjectIndex].isArchived = true; 
             }
             this.loadData();
             Swal.fire(
-              'Projet supprimé !',
-              'Le projet a été supprimé avec succès.',
+              this.translateService.instant('Deleted successfully'),
+              this.translateService.instant('Project deleted successfully'),
               'success'
             );
           }, (err) => {
-            // En cas d'erreur lors de la suppression, afficher un message d'erreur
             Swal.fire({
-              title: 'Erreur',
+              title: this.translateService.instant('A problem has occurred'),
               text: err.error['message'],
               icon: 'error',
             });
@@ -426,62 +343,37 @@ updateChart() {
       }
     });
   }
-  
- /* updateProject(id: number) {
-    this.uproject.id = id;
-    const difference = this.uproject.balance - this.projects.find(p => p.id === id)?.balance;
 
-    if (this.soldeCount !== undefined  && ((this.soldeCount> difference) || (this.soldeCount == difference))) {
-      this.transactionservice.updateProject(this.uproject).subscribe(
-        (res: any) => {
-          this.loadData();
-
-        }, (err) => {
-          console.log(err);
-          Swal.fire({
-            title: 'Hay un problema!!!',
-            text: err.error['message'],
-            icon: 'error',
-          });
-        });
-    }else{
-      Swal.fire({
-        title: 'Solde insuffisant',
-        text: 'Votre solde est insuffisant pour effectuer cette opération.',
-        icon: 'error',
-      });
-    }
-  }*/
 
   updateProject(id: number) {
     this.uproject.id = id;
     const difference = this.uproject.balance - this.projects.find(p => p.id === id)?.balance;
 
     if (this.soldeCount !== undefined && ((this.soldeCount > difference) || (this.soldeCount == difference))) {
-        // Afficher une boîte de dialogue de confirmation
+        
         Swal.fire({
-            title: this.translateService.instant('Êtes-vous sûr de vouloir mettre à jour ce projet ?'),
-            text: this.translateService.instant("Cette action peut modifier les détails du projet."),
+            title: this.translateService.instant('Are you sure to update this project?'),
+            text: this.translateService.instant("This action can modify project details."),
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: this.translateService.instant('Oui, mettre à jour !'),
-            cancelButtonText: this.translateService.instant('Annuler')
+            confirmButtonText: this.translateService.instant('Yes, update!'),
+            cancelButtonText: this.translateService.instant('Cancel')
         }).then((result) => {
             if (result.isConfirmed) {
                 this.transactionservice.updateProject(this.uproject).subscribe(
                     (res: any) => {
                         this.loadData();
                         Swal.fire(
-                            'Projet mis à jour !',
-                            'Le projet a été mis à jour avec succès.',
+                          this.translateService.instant('Updated successfully'),
+                          this.translateService.instant('Project updated successfully'),
                             'success'
                         );
                     }, (err) => {
                         console.log(err);
                         Swal.fire({
-                            title: 'Erreur',
+                            title: this.translateService.instant('A problem has occurred'),
                             text: err.error['message'],
                             icon: 'error',
                         });
@@ -490,8 +382,8 @@ updateChart() {
         });
     } else {
         Swal.fire({
-            title: 'Solde insuffisant',
-            text: 'Votre solde est insuffisant pour effectuer cette opération.',
+            title: this.translateService.instant('Insufficient balance'),
+            text: this.translateService.instant('Your balance is insufficient to carry out this operation.'),
             icon: 'error',
         });
     }
@@ -503,14 +395,12 @@ updateChart() {
   
   openPopup(): void {
     const dialogRef = this.dialog.open(ProjectaddPopupComponent, {
-      width: '400px', // Adjust the width as needed
-      data: {} // Pass any initial data to the popup if required
+      width: '400px',
+      data: {} 
     });
 
     dialogRef.afterClosed().subscribe((result: any) => {
-      // Handle the form submission here, result will contain the form data
       if (result) {
-        // Perform any necessary actions with the form data
         this.projectpost.Amount = result.amount;
         this.projectpost.Name = result.name;
         this.projectpost.Balance = result.balance;
@@ -518,7 +408,6 @@ updateChart() {
 
         if(this.projectpost.Amount > this.projectpost.Balance){
           if (this.soldeCount !== undefined && ((this.soldeCount >this.projectpost.Balance )|| (this.soldeCount == this.projectpost.Balance) )) {
-            // Si le solde est suffisant, effectuez l'appel API pour ajouter le projet
             this.transactionservice.postProjects(this.projectpost).subscribe(
               (res: any) => {
                 this.loadData();
@@ -526,7 +415,7 @@ updateChart() {
               (err) => {
                 console.error(err);
                 Swal.fire({
-                  title: 'Erreur',
+                  title: this.translateService.instant('A problem has occurred'),
                   text: err.error['message'],
                   icon: 'error',
                 });
@@ -534,16 +423,16 @@ updateChart() {
             );
           } else {
             Swal.fire({
-              title: 'Solde insuffisant',
-              text: 'Votre solde est insuffisant pour effectuer cette opération.',
+              title: this.translateService.instant('Insufficient balance'),
+              text: this.translateService.instant('Your balance is insufficient to carry out this operation.'),
               icon: 'error',
             });
           }
         }
         else{
           Swal.fire({
-            title: 'Objectif dépassé ',
-            text: 'Objectif dépassé ', 
+            title: this.translateService.instant('Objective exceeded'),
+            text:this.translateService.instant( 'Objective exceeded'), 
             icon: 'error',
           });
         }

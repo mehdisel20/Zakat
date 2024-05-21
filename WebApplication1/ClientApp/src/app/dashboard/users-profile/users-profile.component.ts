@@ -5,6 +5,7 @@ import { UserInfoModel } from '../../models/user-info-model';
 import { JwtService } from '../../services/jwt.service';
 import { UserService } from '../../services/user-service.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-users-profile',
@@ -21,7 +22,7 @@ export class UsersProfileComponent implements OnInit {
   imagePath: string = 'assets/img/default-profile-image.jpg';
   imageData: any;
   //imageData: string | ArrayBuffer | null = null;
-  constructor(private userservice: UserService, private jwt: JwtService ,  private sanitizer: DomSanitizer) {
+  constructor(private userservice: UserService, private jwt: JwtService ,  private sanitizer: DomSanitizer,  private translateService: TranslateService) {
     
    
     console.log(this.jwt.getConnectedUserIdcoop());
@@ -118,11 +119,11 @@ export class UsersProfileComponent implements OnInit {
   removeImage() {
    
     const dialogRef = Swal.fire({
-      title: 'Estás seguro de que quieres eliminar la foto?',
+      title: this.translateService.instant('Are you sure to delete this image'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Si, BORRAR',
-      cancelButtonText: 'Anular'
+      confirmButtonText: this.translateService.instant('Yes, delete !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     });
     dialogRef.then((result) => {
       if (result.isConfirmed) {
@@ -130,11 +131,17 @@ export class UsersProfileComponent implements OnInit {
           () => {
             console.log('Image supprimée avec succès.');
             this.imageData = null; 
-            Swal.fire('Éxito', 'La imagen fue eliminada exitosamente.', 'success');
+            Swal.fire( 
+              this.translateService.instant( 'Deleted successfully'), 
+              this.translateService.instant('The image was eliminated exitosely'), 
+              'success');
           },
           (error) => {
             console.error('Erreur lors de la suppression de l image:', error);
-            Swal.fire('Error', 'Se produjo un error al eliminar la imagen ', 'error');
+            Swal.fire(
+              this.translateService.instant('A problem has occurred'),
+              this.translateService.instant('An error occurs when eliminating the image'), 
+              'error');
           }
         );
       }else if(result.dismiss === Swal.DismissReason.cancel) {
@@ -151,7 +158,7 @@ export class UsersProfileComponent implements OnInit {
       (res: any) => {
    
         Swal.fire({
-          title: 'DE ACUERDO !!!',
+          title: this.translateService.instant('Updated successfully'),
           text: res['mensaje'],
           icon: 'success',
         });
@@ -160,7 +167,7 @@ export class UsersProfileComponent implements OnInit {
 
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
+          title: this.translateService.instant('A problem has occurred'),
           text: err['error'],
           icon: 'error',
         });
@@ -172,7 +179,7 @@ export class UsersProfileComponent implements OnInit {
       (res: any) => {
 
         Swal.fire({
-          title: 'DE ACUERDO !!!',
+          title: this.translateService.instant('Updated successfully'),
           text: res['mensaje'],
           icon: 'success',
         });
@@ -181,7 +188,7 @@ export class UsersProfileComponent implements OnInit {
 
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
+          title: this.translateService.instant('A problem has occurred'),
           text: err['error'],
           icon: 'error',
         });

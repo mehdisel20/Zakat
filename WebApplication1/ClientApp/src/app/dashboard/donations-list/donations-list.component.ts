@@ -27,41 +27,30 @@ const COLUMNS_SCHEMA = [
   {
     key: 'dateTransaction',
     type: 'date',
-    label: 'Fecha',
+    label: 'Transaction date',
 
   },
   {
     key: 'user',
     type: 'objectname',
-    label: 'Nombre completo',
+    label: 'Full name',
   },
   {
     key: 'objectsocio',
     type: 'objectsocio',
-    label: 'Número de socio CoopHalal',
+    label: 'Member number Zakat',
   },
-  /*{
-    key: 'senderAccount',
-    type: 'text',
-    label: 'Cuenta bancaria',
-  },
-  
-  {
-    key: 'projectInfo',
-    type: 'text',
-    label: 'Proyecto',
-  },*/
  
   {
     key: 'amount',
     type: 'number',
-    label: 'Cantidad',
+    label: 'Amount',
   },
 
   {
     key: 'status',
     type: 'enum',
-    label: 'Estado',
+    label: 'Status',
   },
   {
     key: 'isEdit',
@@ -102,7 +91,6 @@ export class DonationsListComponent {
     userservice.getCurrentUser().subscribe(
       (user: any) => {
         this.user = user;
-        console.log("hereeeee");
         console.log(this.user);
         if (this.user.isAdmin) {
           this.loadData();
@@ -198,28 +186,28 @@ export class DonationsListComponent {
     this.update.ids = arrayOfIDs;
 
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir supprimer cette donation ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure you want to delete this donation ?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: this.translateService.instant('Oui, supprimer !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, delete !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.transactionservice.deletedonations(this.update).subscribe(
           (res: any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Deleted successfully',
               text: res['message'],
               icon: 'success',
             });
           },
           (err)=> {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -238,28 +226,28 @@ export class DonationsListComponent {
     this.update.ids = arrayOfIDs;
     console.log(this.update);
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir valider cette donation ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure you want to validate this donation?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: this.translateService.instant('Oui, valider !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, validate !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.transactionservice.validatedonations(this.update).subscribe(
           (res: any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Validated successfully',
               text: res['message'],
               icon: 'success',
             });
           },
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -276,28 +264,28 @@ export class DonationsListComponent {
     arrayOfIDs.push(id);
     this.update.ids = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter cette donation ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure you want to reject this donation?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, reject !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.transactionservice.rejectdonations(this.update).subscribe(
           (res: any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Rejected successfully',
               text: res['message'],
               icon: 'success',
             });
           },
           (err)=> {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -318,14 +306,14 @@ export class DonationsListComponent {
     console.log(this.update);
 
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir valider les donations selectionées ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure you want to validate the selected donations?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: this.translateService.instant('Oui, valider !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('"Yes, validate !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.transactionservice.validatedonations(this.update).subscribe(
@@ -336,7 +324,7 @@ export class DonationsListComponent {
           },
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -353,14 +341,14 @@ export class DonationsListComponent {
     });
     this.update.ids = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter tous les donations selectionnées ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure you want to reject all selected donations?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, reject !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.transactionservice.rejectdonations(this.update);
@@ -380,13 +368,13 @@ export class DonationsListComponent {
     }));
   }
   handleEnum(n: number): String {
-    if (n == 0) { return "Progreso"; }
+    if (n == 0) { return "Progress"; }
     else if (n == 1) {
-      return "Aprobado";
+      return "Approved";
 
     } else if (n==2)
-    { return "Rechazado";
-    } else {return "Cancelado";}
+    { return "Rejected";
+    } else {return "Cancelled";}
 
   }
   openDialog(id: string) {

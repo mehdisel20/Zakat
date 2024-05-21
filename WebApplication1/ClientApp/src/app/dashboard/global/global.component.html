@@ -17,7 +17,7 @@
               <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between" >
                   <div>
-                    <h1 class="card-title">{{'Saldo Total' | translate}} <span></span></h1>
+                    <h1 class="card-title">{{'Total balance' | translate}} <span></span></h1>
                   </div>
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center  "> 
                     <i class="bi bi-cash-stack"></i>
@@ -34,14 +34,14 @@
               <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between" >
                   <div>
-                    <h5 class="card-title">{{'Número de donaciones' | translate}} <span></span></h5>
+                    <h5 class="card-title">{{'Number of donations' | translate}} <span></span></h5>
                   </div>
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> 
                     <i class="fa-solid fa-hand-holding-dollar  fa-xs"></i>
                   </div>
                 </div>
                 <div>
-                  <h5>{{donationsCount}} {{'Donaciones' | translate}}</h5>
+                  <h5>{{donationsCount}} {{'Donations' | translate}}</h5>
                 </div>
               </div>
             </div>
@@ -51,14 +51,14 @@
               <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between">
                   <div> 
-                    <h5 class="card-title">{{'Número de usarios' | translate }}<span></span></h5>
+                    <h5 class="card-title">{{'Number of users' | translate }}<span></span></h5>
                   </div>
                   <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> 
                     <i class="fa-solid fa-users fa-xs"></i>
                   </div>
                 </div>
                 <div  >
-                  <h5>{{userCount}} {{'Usuarios' | translate }}</h5>
+                  <h5>{{userCount}} {{'Users' | translate }}</h5>
                 </div>
               </div>
             </div>
@@ -124,20 +124,25 @@
                 <table class="table table-borderless datatable">
                   <thead>
                     <tr>
-                      <th scope="col">{{'Usuario' | translate}}</th>
-                      <th scope="col">{{'Fecha' | translate}}</th>
+                      <!--<th scope="col">{{'Usuario' | translate}}</th>-->
+                      <th scope="col">{{'Date' | translate}}</th>
                       <th scope="col">{{'Motivo' | translate}}</th>
-                      <th scope="col">{{'Cantidad' | translate}}</th>
-                      <th scope="col">{{'Estado' | translate}}</th>
+                      <th scope="col">{{'Amount' | translate}}</th>
+                      <th scope="col">{{'Status' | translate}}</th>
                     </tr>
                   </thead>
                   <tbody *ngIf="donations">
                     <tr *ngFor="let dono of donations">
-                      <td>{{dono.user?.name}}</td>
+                      <!--<td>{{dono.user?.name}}</td>-->
                       <td>{{dono.dateTransaction| date:'yyyy-MM-dd' }}</td>
                       <td>{{dono.donationInfo}}</td>
                       <td>$ {{dono.amount}}</td>
-                      <td><span [ngClass]="{'badge bg-warning': dono.status === 0, 'badge  bg-success': dono.status === 1 , 'badge  bg-danger': dono.status === 2, 'badge bg-secondary': dono.status === 3}">{{handleEnum(dono.status)}}</span></td>
+                      <td><span   
+                       [ngStyle]="{
+                        'color': (dono.status === 1 || dono.status ===3) ? '#fff' : (dono.status === 0 || dono.status === 2 ? '#000' : ''),
+                        'background-color': dono.status === 1 ? '#4fd894' : (dono.status === 0 ? '#ffc107' : (dono.status === 2 ? '#dc3545' : (dono.status === 3 ? '#6c757d' : ''))),
+                        'font-size': dono.status === 1 || dono.status === 0 || dono.status === 2 || dono.status ===3 ? 'medium' : ''
+                      }">{{handleEnum(dono.status)}}</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -147,19 +152,19 @@
          <div *ngIf="user.isAdmin" >
             <div class="dropdown">
               <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-              {{'Filtrer par' | translate}} {{ filterMode | translate}}
+              {{'Filter by' | translate}} {{ filterMode | translate}}
               </button>
               <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">{{'Filtrer par Mois' | translate}}</a></li>
-                <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">{{'Filtrer par Annee' | translate}}</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Month')">{{'Filter by Month' | translate}}</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Year')">{{'Filter by year' | translate}}</a></li>
               </ul>
             </div>
             <div *ngIf="filtrerParMois">
               <mat-form-field appearance="fill">
-                <mat-label>Enter a date range</mat-label>
+                <mat-label>{{"Enter a date range" | translate}}</mat-label>
                 <mat-date-range-input [rangePicker]="picker" (dateChange)="updateDates()">
-                  <input matStartDate placeholder="Start date" [(ngModel)]="startDate" (ngModelChange)="updateDates()">
-                  <input matEndDate placeholder="End date" [(ngModel)]="endDate" (ngModelChange)="updateDates()">
+                  <input matStartDate placeholder="{{'Start date' | translate }}" [(ngModel)]="startDate" (ngModelChange)="updateDates()">
+                  <input matEndDate placeholder="{{'End date' | translate }}" [(ngModel)]="endDate" (ngModelChange)="updateDates()">
                 </mat-date-range-input>
                 <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>

@@ -60,8 +60,8 @@ export class RegisterComponent implements OnInit {
       (res) => {
 
         Swal.fire({
-          title: '¡Usuario creado con éxito!',
-          text: "sucess",
+          title: 'user created successfully!',
+          text: "you can log in after receiving acceptance by email",
           icon: 'success',
         });
       },

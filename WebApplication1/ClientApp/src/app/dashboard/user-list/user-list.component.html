@@ -5,12 +5,12 @@
       <!-- Add search bar here -->
      
       <button *ngIf="user.isAdmin && isAllSelected()" style="margin-top:1em" class="button-remove-rows" mat-button (click)="rejectSelectedRows()">
-        {{'Rechazar todo' | translate}}
+        {{'Reject All' | translate}}
       </button>
-      <button *ngIf="user.isAdmin && isAllSelected()" style="margin-top:1em" class="button-add-row" mat-button (click)="validateSelectedRows()">{{'Aceptar todo' | translate}}</button>
+      <button *ngIf="user.isAdmin && isAllSelected()" style="margin-top:1em" class="button-add-row" mat-button (click)="validateSelectedRows()">{{'Accept All' | translate}}</button>
     </article>
     <mat-form-field class="search-form-field" style="margin-left:2em;margin-top:1em;" >
-      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="{{'Buscar' | translate}}">
+      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="{{'Search' | translate}}">
     </mat-form-field>
     <table mat-table [dataSource]="dataSource">
       <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
@@ -32,16 +32,16 @@
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
               <button *ngIf="user.isAdmin &&element.status!=3 && element.status !=2 && element.status !=1" mat-button (click)="validateRow(element.id)">
-                {{'Validar' | translate}}
+                {{'Validate' | translate}}
               </button>
               <button *ngIf="user.isAdmin &&  element.status != 3  && element.status!=1 && element.status!=2 " mat-button
                       class="button-remove"
                       (click)="rejectRow(element.id)">
-                {{'Rechazar' | translate}}
+                {{'Reject' | translate}}
               </button> <button *ngIf="user.isAdmin &&element.status!=3" mat-button
                                 class="button-remove"
                                 (click)="deleteRow(element.id)">
-                {{'Eliminar' | translate}}
+                {{'Delete' | translate}}
               </button>
             </div>
 
