@@ -75,7 +75,7 @@
         <!-- Email input -->
 <div class="form-outline mb-4 rounded-pill position-relative">
   <input type="email" id="email" class="form-control form-control-lg rounded-pill pr-5"
-      placeholder="     Enter a valid email address" name="email" email #email="ngModel"
+      placeholder="{{'Enter a valid email address' | translate}}" name="email" email #email="ngModel"
       [(ngModel)]="this.loginModel.username" required />
   <i class="position-absolute top-50 start-0 ms-2 translate-middle-y fas fa-envelope"></i>
 </div>
@@ -84,20 +84,20 @@
 <div class="form-outline mb-3 rounded-pill position-relative">
   <input type="password" id="password" class="form-control form-control-lg rounded-pill pr-5" name="password" required
       minlength="6" #password="ngModel" [(ngModel)]="this.loginModel.password"
-      placeholder="{{'     Contraseña' | translate}}" />
+      placeholder="{{'Password' | translate}}" />
   <i class="position-absolute top-50 start-0 ms-2 translate-middle-y fas fa-lock"></i>
 </div>
 
 
           <div class="d-flex justify-content-between align-items-center">
-            <a routerLink="/forgotpassword">{{'¿Recuperar contraseña?' | translate}}</a>
+            <a routerLink="/forgotpassword">{{'Forgot Password?' | translate}}</a>
           </div>
 
           <div class="text-center  mt-4 ">
             <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn  btn-lg rounded-pill"
-              style="padding-left: 2.5rem; padding-right: 2.5rem; background-color: #099446; color: white;">{{'Iniciar sesión' | translate}}
+              style="padding-left: 2.5rem; padding-right: 2.5rem; background-color: #099446; color: white;">{{'Log in' | translate}}
             </button>
-            <p class="small fw-bold mt-2 pt-1 mb-0">{{'no tienes una cuenta?' | translate}}
+            <p class="small fw-bold mt-2 pt-1 mb-0">{{'You do not have an account?' | translate}}
               <a href="../register" style="color: #099446;">{{' Register' | translate}}</a>
             </p>
           </div>

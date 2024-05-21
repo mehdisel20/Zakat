@@ -87,32 +87,32 @@
                   <div class="row">
                     <div class="col-md-6">
                       <div class="form-group">
-                        <label class="label" for="fullName">{{'Nombre completo' | translate}} *</label>
-                        <input type="text" class="form-control" name="name" id="fullName" placeholder="{{'Ingrese su nombre completo' | translate}}" [(ngModel)]="request.fullName" name="fullName" required>
+                        <label class="label" for="fullName">{{'Full name' | translate}} *</label>
+                        <input type="text" class="form-control" name="name" id="fullName" placeholder="{{'Enter your full name' | translate}}" [(ngModel)]="request.fullName" name="fullName" required>
                       </div>
                     </div>
                     <div class="col-md-6"> 
                       <div class="form-group">
-                        <label class="label" for="senderEmail">{{'Correo electrónico' | translate}} * </label>
-                        <input type="email" class="form-control" name="email" id="senderEmail" placeholder="{{'Ingrese su correo electrónico' | translate}}" [(ngModel)]="request.senderEmail" name="senderEmail" required>
+                        <label class="label" for="senderEmail">{{'Email' | translate}} * </label>
+                        <input type="email" class="form-control" name="email" id="senderEmail" placeholder="{{'Enter your email' | translate}}" [(ngModel)]="request.senderEmail" name="senderEmail" required>
                       </div>
                     </div>
                     <div class="col-md-12">
                       <div class="form-group">
-                        <label class="label" for="socialNumber">{{'Número de seguro social' | translate}} * </label>
-                        <input type="text" class="form-control" name="socialNumber" id="socialNumber"  placeholder="{{'Ingrese su número de seguro social' | translate}}" [(ngModel)]="request.socialNumber" name="socialNumber" required >
+                        <label class="label" for="socialNumber">{{'Social Security number' | translate}} * </label>
+                        <input type="text" class="form-control" name="socialNumber" id="socialNumber"  placeholder="{{'Enter your social security number' | translate}}" [(ngModel)]="request.socialNumber" name="socialNumber" required >
                       </div>
                     </div>
                     <div class="col-md-12">
                       <div class="form-group">
-                        <label class="label" for="message">{{'Mensaje' | translate}} *</label>
-                        <textarea name="message" class="form-control" id="message" cols="30" rows="4" placeholder="{{'Ingrese su mensaje' | translate}}" [(ngModel)]="request.message" name="message" required></textarea>
+                        <label class="label" for="message">{{'Message' | translate}} *</label>
+                        <textarea name="message" class="form-control" id="message" cols="30" rows="4" placeholder="{{'Enter your message' | translate}}" [(ngModel)]="request.message" name="message" required></textarea>
                       </div>
                     </div>
                     <div class="col-md-12">
                       <div class="form-group">
                         
-                        <button type="submit" class="btn btn-primary" (click)="submitForm()">{{'Enviar' | translate}}</button>
+                        <button type="submit" class="btn btn-primary" (click)="submitForm()">{{'Send' | translate}}</button>
                       </div>
                     </div>
                   </div>

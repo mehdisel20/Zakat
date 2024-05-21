@@ -68,7 +68,6 @@ builder.Services.AddScoped<INotificationService, NotificationService>();
 
 
 
-
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddControllers().AddJsonOptions(options =>
 {

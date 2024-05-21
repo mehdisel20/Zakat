@@ -7,8 +7,8 @@
       </div>
       <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
         <div class="text-center mb-5">
-          <h1>Iniciar sesión o hacer una donación ahora</h1>
-          <a href="/login" class="btn btn-success">Iniciar sesión</a>
+          <h1>{{'Sign in or donate now' | translate}}</h1>
+          <a href="/login" class="btn btn-success">{{'Log in' | translate}}</a>
         </div>
         <div class="container">
           <form id="contact-form" role="form" #donationForm="ngForm" (ngSubmit)="submitDonation()">
@@ -16,16 +16,16 @@
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_name">Nombre de pila *</label>
-                    <input id="form_name" type="text" name="name" class="form-control" placeholder="Nombre" data-error="Firstname is required." [(ngModel)]="this.donation.FirstName" required>
-                    <div *ngIf="donationForm.controls['name'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el nombre </div>
+                    <label for="form_name">{{'First name' | translate}} *</label>
+                    <input id="form_name" type="text" name="name" class="form-control" placeholder="{{'First name' | translate}}" data-error="Firstname is required." [(ngModel)]="this.donation.FirstName" required>
+                    <div *ngIf="donationForm.controls['name'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'name is required' | translate}} </div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_lastname">Apellido *</label>
-                    <input id="form_lastname" type="text" name="surname" class="form-control" placeholder="Apellido" required="required" data-error="Lastname is required." [(ngModel)]="this.donation.LastName">
-                    <div *ngIf="donationForm.controls['surname'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el apellido.</div>
+                    <label for="form_lastname">{{'Last name' | translate}} *</label>
+                    <input id="form_lastname" type="text" name="surname" class="form-control" placeholder="{{'Last name' | translate}}" required="required" data-error="Lastname is required." [(ngModel)]="this.donation.LastName">
+                    <div *ngIf="donationForm.controls['surname'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Last name required' | translate}}.</div>
                   </div>
                 </div>
               </div>
@@ -34,66 +34,66 @@
                   <div class="form-group">
                     <label for="form_name">NIE/DNI/Pas *</label>
                     <input id="form_fiscal" type="text" name="fiscal" class="form-control" placeholder="NIE/DNI/Pas" required="required" data-error="required." [(ngModel)]="this.donation.IdFiscalNiDi" (ngModelChange)="onIdFiscalChange()" [disabled]="cifFilled || EntidadFilled">
-                    <div *ngIf="donationForm.controls['fiscal'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el número de identificación.</div>
+                    <div *ngIf="donationForm.controls['fiscal'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'ID number required' | translate}}.</div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_date"> Fecha de Nacimiento *</label>
+                    <label for="form_date"> {{'Date of birth' | translate}} *</label>
                     <input type="date" class="form-control" id="for_date" name="date" [(ngModel)]="this.donation.DataofBirth" required>
-                    <div *ngIf="donationForm.controls['date'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere la fecha de nacimiento.</div>
+                    <div *ngIf="donationForm.controls['date'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Date of birth is required' | translate}}.</div>
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_email">Email *</label>
-                    <input id="form_email" type="email" name="email" class="form-control" placeholder="Please enter your email *" required="required" data-error="Valid email is required." [(ngModel)]="this.donation.Email">
-                    <div *ngIf="donationForm.controls['email'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere un correo electrónico.</div>
-                    <div *ngIf="donationForm.controls['email'].errors?.['email'] && donationForm.submitted" class="text-danger">Se requiere un correo electrónico válido.</div>
+                    <label for="form_email">{{'Email' | translate}} *</label>
+                    <input id="form_email" type="email" name="email" class="form-control" placeholder="{{'Please enter your email' | translate}} *" required="required" data-error="Valid email is required." [(ngModel)]="this.donation.Email">
+                    <div *ngIf="donationForm.controls['email'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Email required' | translate}}.</div>
+                    <div *ngIf="donationForm.controls['email'].errors?.['email'] && donationForm.submitted" class="text-danger">{{'Valid email address is required' | translate}}.</div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_pays">País *</label>
+                    <label for="form_pays">{{'Country' | translate}} *</label>
                     <select id="form_pays" [(ngModel)]="this.donation.Country" name="pays" class="form-control" required="required" data-error="País ">
-                      <option value="" selected disabled>Selecciona tu pais</option>
+                      <option value="" selected disabled>{{'Select your country' | translate}}</option>
                       <option *ngFor="let country of countries" [value]="country.name">{{country.name}}</option>
                     </select>
-                    <div *ngIf="donationForm.controls['pays'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere seleccionar un país.</div>
+                    <div *ngIf="donationForm.controls['pays'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'You need to select a country' | translate}}.</div>
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_tel">Teléfonos *</label>
-                    <input id="form_tel" type="text" name="name" class="form-control" placeholder="Teléfonos" required="required" data-error="required." [(ngModel)]="this.donation.Phone">
-                    <div *ngIf="donationForm.controls['name'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere al menos un número de teléfono.</div>
+                    <label for="form_tel">{{'Phones' | translate}} *</label>
+                    <input id="form_tel" type="text" name="name" class="form-control" placeholder="{{'Phones' | translate}}" required="required" data-error="required." [(ngModel)]="this.donation.Phone">
+                    <div *ngIf="donationForm.controls['name'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'At least one phone number is required' | translate}}.</div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_address">Dirección *</label>
-                    <input id="form_address" type="text" name="address" class="form-control" placeholder="Dirección*" required="required" data-error="Lastname is required." [(ngModel)]="this.donation.Address">
-                    <div *ngIf="donationForm.controls['address'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere la dirección.</div>
+                    <label for="form_address">{{'Address' | translate}} *</label>
+                    <input id="form_address" type="text" name="address" class="form-control" placeholder="{{'Address' | translate}}*" required="required" data-error="Lastname is required." [(ngModel)]="this.donation.Address">
+                    <div *ngIf="donationForm.controls['address'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Address is required' | translate}}.</div>
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_local">Localidad *</label>
-                    <input id="form_local" type="text" name="localidad" class="form-control" placeholder="Localidad" required="required" data-error="Localidad" [(ngModel)]="this.donation.Locality">
-                    <div *ngIf="donationForm.controls['localidad'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere la localidad.</div>
+                    <label for="form_local">{{'Location' | translate}} *</label>
+                    <input id="form_local" type="text" name="localidad" class="form-control" placeholder="{{'Location' | translate}}" required="required" data-error="Localidad" [(ngModel)]="this.donation.Locality">
+                    <div *ngIf="donationForm.controls['localidad'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Location required' | translate}}.</div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_lastname">Entidad *</label>
-                    <input id="form_lastname" type="text" name="surrname" class="form-control" placeholder="Entidad" required="required" data-error="required." [(ngModel)]="this.donation.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled ">
-                    <div *ngIf="donationForm.controls['surrname'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere la entidad.</div>
+                    <label for="form_lastname">{{'Entity' | translate}} *</label>
+                    <input id="form_lastname" type="text" name="surrname" class="form-control" placeholder="{{'Entity' | translate}}" required="required" data-error="required." [(ngModel)]="this.donation.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled ">
+                    <div *ngIf="donationForm.controls['surrname'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'The entity is required' | translate}}.</div>
                   </div>
                 </div>
               </div>
@@ -102,14 +102,14 @@
                   <div class="form-group">
                     <label for="form_cif">CIF/NIF *</label>
                     <input id="form_cif" type="text" name="cif" class="form-control" placeholder="CIF/NIF" required="required" data-error="required." [(ngModel)]="this.donation.IdFiscal"  (ngModelChange)="onCifChange()" [disabled]="idFiscalFilled">
-                    <div *ngIf="donationForm.controls['cif'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el CIF/NIF.</div>
+                    <div *ngIf="donationForm.controls['cif'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'CIF/NIF is required' | translate}}.</div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="form_amount">Cantidad a aportar *</label>
-                    <input id="form_amount" type="text" name="amount" class="form-control" placeholder="Cantidad a aportar" required="required" data-error="required." [(ngModel)]="this.donation.transaction.amount">
-                    <div *ngIf="donationForm.controls['amount'].errors?.['required'] && donationForm.submitted" class="text-danger">Se requiere el Cantidad.</div>
+                    <label for="form_amount">{{'Amount to contribute' | translate}} *</label>
+                    <input id="form_amount" type="text" name="amount" class="form-control" placeholder="{{'Amount to contribute' | translate}}" required="required" data-error="required." [(ngModel)]="this.donation.transaction.amount">
+                    <div *ngIf="donationForm.controls['amount'].errors?.['required'] && donationForm.submitted" class="text-danger">{{'Amount required' | translate}}.</div>
                   </div>
                 </div>
               </div>
@@ -117,9 +117,10 @@
               <div class="row">
                 <div class=" container d-flex justify-content-center align-items-center col-md-12" style="margin-top: 20px;">
                   <input type="submit" class="btn btn-success btn-send  pt-2 btn-block
-                    "style="width: 100px;" value="{{'Enviar' | translate}}">
+                    "style="width: 100px;" value="{{'Send' | translate}}">
                 </div>
               </div>
+            
             
           </div>
           </form>

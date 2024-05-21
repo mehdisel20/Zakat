@@ -132,14 +132,14 @@
   "Re-enter new password": "أعد إدخال كلمة المرور الجديدة",
   "Are you sure to delete this image": "هل أنت متأكد من حذف هذه الصورة",
   
-  
-  "Zakat Online Service": "",
-  "Our use of cookies":"",
-  "Locate us": "",
   "About us":"معلومات عنا",
   "Contact us":"اتصل بنا",
-  "Log In":"",
-  "Sign up":"",
+  
+  "Zakat Online Service": "خدمة الزكاة عبر الإنترنت",
+  "Our use of cookies": "استخدامنا لملفات تعريف الارتباط",
+  "Locate us": "تحديد موقعنا",
+  "Log In": "تسجيل الدخول",
+  "Sign up": "إنشاء حساب",
   "English":"الإنجليزية",
   "French":"الفرنسية",
   "Arabic":"العربية",
@@ -167,7 +167,9 @@
    "All pleasures are similar" :"",
 
    "The page you are looking for doesn't exist.": "الصفحة التي تبحث عنها غير موجودة.",
-    "Back to home": "العودة إلى الصفحة الرئيسية",
+   "Back to home": "العودة إلى الصفحة الرئيسية",
+   "Search reference":"البحث حسب المرجع",
+   "eneficiary Verification":"التحقق من المستفيد",
 
   
 
@@ -389,7 +391,55 @@
    
    
     "Learn More": "تعرف أكثر",
-    "Show Less": "عرض أقل"      
+    "Show Less": "عرض أقل",
+    "There is a problem": "هناك مشكلة",
+    "error": "خطأ",
+    "Amount to contribute": "المبلغ المطلوب المساهمة به",
+    "Send": "إرسال",
+    "Sign in or donate now": "تسجيل الدخول أو التبرع الآن",
+    "Log in": "تسجيل الدخول",
+    "name is required": "الاسم الأول مطلوب",
+    "Last name required": "اسم العائلة مطلوب",
+    "ID number required": "رقم الهوية مطلوب",
+    "date of birth": "تاريخ الميلاد",
+    "Date of birth is required": "تاريخ الميلاد مطلوب",
+    "Please enter your email": "يرجى إدخال بريدك الإلكتروني",
+    "Valid email is required": "بريد إلكتروني صالح مطلوب",
+    "Email required": "البريد الإلكتروني مطلوب",
+    "Valid email address is required": "عنوان بريد إلكتروني صالح مطلوب",
+    "Select your country": "اختر بلدك",
+    "You need to select a country": "تحتاج إلى اختيار بلد",
+    "Phones": "الهاتف",
+    "At least one phone number is required": "مطلوب رقم هاتف واحد على الأقل",
+    "Address is required": "العنوان مطلوب",
+    "Location required": "الموقع مطلوب",
+    "Location": "الموقع",
+    "The entity is required": "الكيان مطلوب",
+    "CIF/NIF is required": "CIF/NIF مطلوب",
+    "Amount required": "المبلغ مطلوب",
+    "Recover your password": "استعادة كلمة المرور",
+    "Enter your email address": "أدخل عنوان بريدك الإلكتروني",
+    "Please check your mailbox to reset your password": "يرجى التحقق من بريدك الإلكتروني لإعادة تعيين كلمة المرور الخاصة بك",
+    "To recover": "لاستعادة",
+    "Designed by": "صممه",
+    "My profile": "ملفي الشخصي",
+    "Help": "مساعدة",
+    "Disconnect": "تسجيل الخروج",
+    "Add donation": "إضافة تبرع",
+    "Recover password": "استعادة كلمة المرور",
+    "Forgot Password?": "هل نسيت كلمة المرور؟",
+    "You do not have an account?": "ليس لديك حساب؟",
+    "Confirm Password": "تأكيد كلمة المرور",
+    "Successful operation!": "عملية ناجحة!",
+    "Successful": "ناجح",
+    "There is a problem!!!": "هناك مشكلة !!!",
+    "Enter your full name": "أدخل اسمك الكامل",
+    "Enter your email": "أدخل بريدك الإلكتروني",
+    "Social Security number": "رقم الضمان الاجتماعي",
+    "Enter your social security number": "أدخل رقم الضمان الاجتماعي الخاص بك",
+    "Enter your message": "أدخل رسالتك",
+    "Reset your password": "إعادة تعيين كلمة المرور",
+    "Confirm": "تأكيد"
       
  
 }

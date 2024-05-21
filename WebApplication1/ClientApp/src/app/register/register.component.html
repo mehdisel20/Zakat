@@ -161,13 +161,13 @@ partial
           <div class="row mb-4">
             <div class="col">
               <div class="form-group">
-                <label for="first" class="labels">{{'Nombre de pila' | translate}}</label>
+                <label for="first" class="labels">{{'First name' | translate}}</label>
                 <input type="text" name="name" id="first" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.FirstName">
               </div>
             </div>
             <div class="col">
               <div class="form-group">
-                <label for="last" class="labels">{{'Apellido' | translate}}</label>
+                <label for="last" class="labels">{{'Last name' | translate}}</label>
                 <input type="text" id="last" placeholder="" name="lastname" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.LastName">
               </div>
             </div>
@@ -186,7 +186,7 @@ partial
             <div class="col">
               <!-- Country input -->
               <div class="form-group">
-                <label for="country">{{'País' | translate}}</label>
+                <label for="country">{{'Country' | translate}}</label>
                 <input type="text" id="country" placeholder="" name="country" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Country">
               </div>
             </div>
@@ -196,13 +196,13 @@ partial
           <div class="row mb-4">
             <div class="col">
               <div class="form-group">
-                <label for="address" class="labels">{{'Dirección' | translate}}</label>
+                <label for="address" class="labels">{{'Address' | translate}}</label>
                 <input type="text" id="address" placeholder="" name="address" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Address">
               </div>
             </div>
             <div class="col">
               <div class="form-group">
-                <label for="locality" class="labels">{{'Localidad' | translate}}</label>
+                <label for="locality" class="labels">{{'Location' | translate}}</label>
                 <input type="text" id="locality" placeholder="" name="locality" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Locality">
               </div>
             </div>
@@ -212,7 +212,7 @@ partial
           <div class="row mb-4">
             <div class="col">
               <div class="form-group">
-                <label for="entity" class="labels">{{'Entidad' | translate}}</label>
+                <label for="entity" class="labels">{{'Entity' | translate}}</label>
                 <input type="text" id="entity" placeholder="" name="entity" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled">
               </div>
             </div>
@@ -228,7 +228,7 @@ partial
             <div class="col">
               <!-- Date of Birth input -->
               <div class="form-group">
-                <label for="date">{{'Fecha de Nacimiento' | translate}}</label>
+                <label for="date">{{'Date of birth' | translate}}</label>
                 <input type="date" id="date" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" name="date" [(ngModel)]="this.registerModel.DataofBirth">
               </div>
             </div>
@@ -236,7 +236,7 @@ partial
             <div class="col">
               <!-- Phone input -->
               <div class="form-group">
-                <label for="phone">{{'Teléfono' | translate}}</label>
+                <label for="phone">{{'Phone' | translate}}</label>
                 <input type="text" id="phone" placeholder="" name="phone" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.phone">
               </div>
             </div>
@@ -251,13 +251,13 @@ partial
           <div class="row mb-4 mt-3">
             <div class="col">
               <div class="form-group">
-                <label for="password" class="labels">{{'Contraseña' | translate}}</label>
+                <label for="password" class="labels">{{'Password' | translate}}</label>
                 <input type="password" id="password" name="password" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.password">
               </div>
             </div>
             <div class="col">
               <div class="form-group">
-                <label for="passconfirm" class="labels">{{'Confirmar Contraseña' | translate}}</label>
+                <label for="passconfirm" class="labels">{{'Confirm Password' | translate}}</label>
                 <input type="password" id="passconfirm" placeholder="" name="passconfirm" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.confirmPassword">
               </div>
             </div>
@@ -265,7 +265,7 @@ partial
 
           <!-- Button -->
           <div class="text-center mt-4">
-            <button (click)="onSubmit()"  type="submit" class="btn btn-lg rounded-pill mb-3 " style="padding-left: 2.5rem; padding-right: 2.5rem; background-color: #4fd894; color: white;">{{'Inscribirse'| translate}}
+            <button (click)="onSubmit()"  type="submit" class="btn btn-lg rounded-pill mb-3 " style="padding-left: 2.5rem; padding-right: 2.5rem; background-color: #4fd894; color: white;">{{'Register'| translate}}
 </button>
 </div>
 </form>

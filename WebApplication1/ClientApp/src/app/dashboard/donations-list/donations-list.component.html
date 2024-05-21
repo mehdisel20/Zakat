@@ -2,16 +2,19 @@
   <div class="mat-elevation-z8">
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">
+
       <button *ngIf="user.isAdmin && isAllSelected()" class="button-remove-rows" style="margin-top:1em" mat-button (click)="rejectSelectedRows()">
         {{'Reject All' | translate}}
       </button>
       <button *ngIf="user.isAdmin && isAllSelected()" class="button-add-row" style="margin-top:1em" mat-button (click)="validateSelectedRows()">{{'Accept All' | translate}}</button>
     </article>
-   <!-- <mat-form-field class="search-form-field" style="margin-left:2em;margin-top:1em;">
-           <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Buscar">
-        </mat-form-field> 
-   -->
-   <h1 style="color: #012970" [ngClass]="{ 'reverse-order': isArabic}"> {{'Donations'| translate}}</h1>
+    <div class="search-container" *ngIf="user.isAdmin">
+      <mat-form-field class="search-form-field" style="margin-left:2em; margin-top:1em;">
+        <input matInput placeholder="{{'Search reference' | translate}}" (ngModelChange)="onSearchReferenceChange($event)" [ngModel]="searchReference">
+      </mat-form-field> 
+      
+    </div>
+   <h1 style="color: #012970" [ngClass]="{ 'reverse-order': isArabic}"> {{'Donaciones'| translate}}</h1>
     <table mat-table [dataSource]="dataSource">
       <ng-container [matColumnDef]="col.key" *ngFor="let col of columnsSchema">
         <th mat-header-cell *matHeaderCellDef [ngSwitch]="col.key">

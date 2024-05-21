@@ -162,6 +162,7 @@
   "The page you are looking for doesn't exist.": "La page que vous recherchez n'existe pas.",
   "Back to home": "Retour à l'accueil",
 
+  "Search reference":"Recherche par Référence",
 
 
 
@@ -201,6 +202,7 @@
     "Eliminar": "Supprimer",
     "Detalles": "Détails",
     "Anónimo": "Anonyme",
+
     "Aprobado": "Approuvé",
     "Rechazado": "Rejeté",
     "Cancelado": "Annulé",
@@ -492,10 +494,55 @@
     "Ensure Transparent Distribution: Implement a transparent system where donors can see exactly how and where their contributions are being utilized, fostering trust and greater willingness to give.": "Garantir une distribution transparente : Mettre en place un système transparent où les donateurs peuvent voir exactement comment et où leurs contributions sont utilisées, favorisant la confiance et la volonté de donner.",
     "Empower Communities: Allocate Zakat funds efficiently to empower communities and support those in need, enhancing the communal benefits of Zakat.": "Autonomiser les communautés : Allouer efficacement les fonds de la Zakat pour autonomiser les communautés et soutenir ceux dans le besoin, renforçant ainsi les avantages communautaires de la Zakat.",
     "Learn More" :"Voir détails",
-    "Show Less":"Réduire"
-    
- 
-    
+    "Show Less":"Réduire",
+    "There is a problem": "Il y a un problème",
+    "error": "Erreur",
+    "Amount to contribute": "Montant à contribuer",
+    "Send": "Envoyer",
+    "Sign in or donate now": "Connectez-vous ou faites un don maintenant",
+    "Log in": "Connexion",
+    "name is required": "Le prénom est requis",
+    "Last name required": "Le nom est requis",
+    "ID number required": "Le numéro d'identification est requis",
+    "date of birth": "Date de naissance",
+    "Date of birth is required": "La date de naissance est requise",
+    "Please enter your email": "Veuillez entrer votre email",
+    "Valid email is required": "Un email valide est requis",
+    "Email required": "Email requis",
+    "Valid email address is required": "Une adresse email valide est requise",
+    "Select your country": "Sélectionnez votre pays",
+    "You need to select a country": "Vous devez sélectionner un pays",
+    "Phones": "Téléphones",
+    "At least one phone number is required": "Au moins un numéro de téléphone est requis",
+    "Address is required": "L'adresse est requise",
+    "Location required": "Localisation requise",
+    "Location": "Localisation",
+    "The entity is required": "L'entité est requise",
+    "CIF/NIF is required": "Le CIF/NIF est requis",
+    "Amount required": "Montant requis",
+    "Recover your password": "Récupérez votre mot de passe",
+    "Enter your email address": "Entrez votre adresse email",
+    "Please check your mailbox to reset your password": "Veuillez vérifier votre boîte mail pour réinitialiser votre mot de passe",
+    "To recover": "Pour récupérer",
+    "Designed by": "Conçu par",
+    "My profile": "Mon profil",
+    "Help": "Aide",
+    "Disconnect": "Déconnexion",
+    "Add donation": "Ajouter un don",
+    "Recover password": "Récupérer le mot de passe",
+    "Forgot Password?": "Mot de passe oublié ?",
+    "You do not have an account?": "Vous n'avez pas de compte ?",
+    "Confirm Password": "Confirmer le mot de passe",
+    "Successful operation!": "Opération réussie !",
+    "Successful": "Réussi",
+    "There is a problem!!!": "Il y a un problème !!!",
+    "Enter your full name": "Entrez votre nom complet",
+    "Enter your email": "Entrez votre email",
+    "Social Security number": "Numéro de sécurité sociale",
+    "Enter your social security number": "Entrez votre numéro de sécurité sociale",
+    "Enter your message": "Entrez votre message",
+    "Reset your password": "Réinitialiser votre mot de passe",
+    "Confirm": "Confirmer"
     
   }
   

@@ -52,6 +52,13 @@ const COLUMNS_SCHEMA = [
     type: 'enum',
     label: 'Status',
   },
+
+  {
+    key: 'reference',
+    type: 'text',
+    label: 'referencia',
+  },
+
   {
     key: 'isEdit',
     type: 'isEdit',
@@ -83,6 +90,7 @@ export class DonationsListComponent {
   isArabic : boolean = false;
 
   selectedLanguage: string | null = null; 
+  searchReference: string = '';
 
   constructor(private transactionservice: TransactionService, private jwt: JwtService, public dialog: MatDialog, userservice: UserService , private translateService: TranslateService) {
     this.update = new UpdateDonation();
@@ -383,6 +391,26 @@ export class DonationsListComponent {
       data: user,
     });
     console.log(this.dataSource.data.filter((u) => u.id == id));
+  }
+
+  searchByReference() {
+    if (this.searchReference.trim() !== '') {
+      this.dataSource.data = this.donations.filter((donation) =>
+        donation.reference && donation.reference.includes(this.searchReference)
+      );
+    } else {
+      this.dataSource.data = this.donations;
+    }
+  }
+  onSearchReferenceChange(searchValue: string): void {
+    this.searchReference = searchValue;
+    if (this.searchReference.trim() !== '') {
+      this.dataSource.data = this.donations.filter((donation) =>
+        donation.reference && donation.reference.includes(this.searchReference)
+      );
+    } else {
+      this.dataSource.data = this.donations;
+    }
   }
 }
 

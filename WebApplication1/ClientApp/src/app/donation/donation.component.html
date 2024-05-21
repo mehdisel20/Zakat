@@ -14,15 +14,15 @@
 
                       <div class="col-md-6">
                         <div class="form-group">
-                          <label for="form_amount">{{'Cantidad a aportar' | translate}}</label>
-                          <input id="form_amount" type="number" name="amount" step="0.01" class="form-control" placeholder="{{'Cantidad a aportar' | translate}}" required="required" data-error="required." [(ngModel)]="this.donation.transaction.amount">
+                          <label for="form_amount">{{'Amount to contribute' | translate}}</label>
+                          <input id="form_amount" type="number" name="amount" step="0.01" class="form-control" placeholder="{{'Amount to contribute' | translate}}" required="required" data-error="required." [(ngModel)]="this.donation.transaction.amount">
                         </div>
                       </div>
                     </div>
                     <div class=" container d-flex justify-content-center align-items-center col-md-12" style="margin-top: 20px;">
 
                       <input type="submit" class="btn btn-success btn-send  pt-2 btn-block 
-                            "style="width: 100px;" value="{{'Enviar' | translate}}">
+                            "style="width: 100px;" value="{{'Send' | translate}}">
                     </div>
                 </div>
               </form>
