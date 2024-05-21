@@ -42,10 +42,14 @@ import {DonationAnonymeComponent } from './donation-anonyme/donation-anonyme.com
 import { RequestComponent } from './request/request.component';
 import { ArchiveComponent } from './dashboard/archive/archive.component';
 import { PaymentComponent } from './payment/payment.component';
+import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
+import { AccueilComponent } from './accueil/accueil.component';
 
 
 const routes: Routes = [
-  { path: '', component: DonationAnonymeComponent },
+  { path: '', component: AccueilComponent },
+  { path :'donation-anonyme' , component: DonationAnonymeComponent},
   {
     path: 'dashboard', component: DashboardComponent, children: [
       { path: 'global', component: GlobalComponent },
@@ -94,6 +98,8 @@ const routes: Routes = [
   { path: 'payment' , component: PaymentComponent },
   //{ path: '**', redirectTo: '/', pathMatch: 'full' },
   { path: 'user-profile', component: UsersProfileComponent },
+  {path : 'forgotpassword' , component: ForgotpasswordComponent},
+  {path: 'resetpassword', component: ResetpasswordComponent}
 ];
 
 @NgModule({

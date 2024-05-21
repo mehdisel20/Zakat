@@ -1,4 +1,4 @@
-<main id="main" class="main">
+<main id="main" class="main" [ngClass]="{'global-left': isArabic }">
   <div class="mat-elevation-z8">
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">

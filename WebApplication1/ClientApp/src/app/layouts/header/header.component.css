@@ -24,3 +24,27 @@
   color: #FFFFFF !important;
   /* You can add other styles like background-color or text-decoration if needed */
 }
+
+
+.nav-link1{
+  color: #012970 !important;
+  font-family: sans-serif !important;
+    font-size: larger !important;
+    display: block;
+    padding: .5rem 1rem;
+    color: #0d6efd;
+    text-decoration: none;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
+}
+
+/*.nav-link a:hover {
+  color: #21bb21;
+}*/
+a.nav-link1:hover , a.nav-link1:active{
+  color: #4FD894 !important;
+}
+.reverse-order{
+  display: flex;
+  flex-direction: row-reverse;
+}
+

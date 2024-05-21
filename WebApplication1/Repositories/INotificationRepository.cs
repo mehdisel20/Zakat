@@ -12,5 +12,7 @@ namespace Coopzakat.Repositories
 
         Task<String> InsertNewUserNotification(string username);
         Task<String> InsertNewDonationNotification();
+        Task<string> MarkAsRead(int notificationId);
+        Task<IEnumerable<object>> GetAllNotifs();
     }
 }

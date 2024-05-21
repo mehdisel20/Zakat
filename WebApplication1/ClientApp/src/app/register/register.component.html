@@ -137,8 +137,139 @@ partial
 
 </body>
 </html> -->
+<!--
 <nav-item></nav-item>
 <main class="main-container">
   <app-signup></app-signup>
 </main>
+-->
+<nav-item></nav-item>
+<section class="vh-100" style="background-color: white !important;">
+  <div class="container-fluid h-custom">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-md-9 col-lg-6 col-xl-5">
+        <img src="../../../assets/images/Tablet-login.gif" alt="img" class="img-fluid">
+      </div>
 
+      <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+        <form action="#" class="login-form" #f="ngForm" name="form" novalidate >
+          <div>
+            <p class="h2 text-center mb-4 mt-4 font-weight-bold" style="color:#012970">{{'Register !' | translate}}</p>
+          </div>
+
+          <!-- Name inputs -->
+          <div class="row mb-4">
+            <div class="col">
+              <div class="form-group">
+                <label for="first" class="labels">{{'First name' | translate}}</label>
+                <input type="text" name="name" id="first" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.FirstName">
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group">
+                <label for="last" class="labels">{{'Last name' | translate}}</label>
+                <input type="text" id="last" placeholder="" name="lastname" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.LastName">
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row mb-4">
+            <div class="col">
+              <!-- NIE/DNI/Pas input -->
+              <div class="form-group">
+                <label for="idFiscal">NIE/DNI/Pas</label>
+                <input type="text" id="idFiscal" name="idFiscal" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.IdFiscalNiDi" (ngModelChange)="onIdFiscalChange()" [disabled]="cifFilled || EntidadFilled">
+              </div>
+            </div>
+
+            <div class="col">
+              <!-- Country input -->
+              <div class="form-group">
+                <label for="country">{{'Country' | translate}}</label>
+                <input type="text" id="country" placeholder="" name="country" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Country">
+              </div>
+            </div>
+          </div>
+
+          <!-- Address and Locality inputs -->
+          <div class="row mb-4">
+            <div class="col">
+              <div class="form-group">
+                <label for="address" class="labels">{{'Address' | translate}}</label>
+                <input type="text" id="address" placeholder="" name="address" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Address">
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group">
+                <label for="locality" class="labels">{{'Location' | translate}}</label>
+                <input type="text" id="locality" placeholder="" name="locality" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Locality">
+              </div>
+            </div>
+          </div>
+
+          <!-- Entity and CIF/NIF inputs -->
+          <div class="row mb-4">
+            <div class="col">
+              <div class="form-group">
+                <label for="entity" class="labels">{{'Entity' | translate}}</label>
+                <input type="text" id="entity" placeholder="" name="entity" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Entity" (ngModelChange)="onEntidadChange()" [disabled]="idFiscalFilled">
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group">
+                <label for="idFiscal" class="labels">CIF/NIF</label>
+                <input type="text" id="idFiscal" placeholder="" name="idFiscale" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.IdFiscal" (ngModelChange)="onCifChange()" [disabled]="idFiscalFilled">
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col">
+              <!-- Date of Birth input -->
+              <div class="form-group">
+                <label for="date">{{'Date of birth' | translate}}</label>
+                <input type="date" id="date" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" name="date" [(ngModel)]="this.registerModel.DataofBirth">
+              </div>
+            </div>
+
+            <div class="col">
+              <!-- Phone input -->
+              <div class="form-group">
+                <label for="phone">{{'Phone' | translate}}</label>
+                <input type="text" id="phone" placeholder="" name="phone" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.phone">
+              </div>
+            </div>
+          </div>
+          <!-- Email input -->
+          <div class="input-form-container">
+            <label for="email">{{'Email' | translate}}</label>
+            <input type="email" id="email" name="email" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.Email">
+          </div>
+
+          <!-- Password and Confirm Password inputs -->
+          <div class="row mb-4 mt-3">
+            <div class="col">
+              <div class="form-group">
+                <label for="password" class="labels">{{'Password' | translate}}</label>
+                <input type="password" id="password" name="password" placeholder="" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.password">
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group">
+                <label for="passconfirm" class="labels">{{'Confirm Password' | translate}}</label>
+                <input type="password" id="passconfirm" placeholder="" name="passconfirm" class="form-control form-control-lg rounded-pill pr-5 pl-4" [(ngModel)]="this.registerModel.confirmPassword">
+              </div>
+            </div>
+          </div>
+
+          <!-- Button -->
+          <div class="text-center mt-4">
+            <button (click)="onSubmit()"  type="submit" class="btn btn-lg rounded-pill mb-3 " style="padding-left: 2.5rem; padding-right: 2.5rem; background-color: #4fd894; color: white;">{{'Register'| translate}}
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>

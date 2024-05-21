@@ -52,14 +52,38 @@ namespace Coopzakat.Controllers
             return Ok(u);
         }
 
-
+        /*
         [HttpGet]
         [Route("get-notification")]
         public async Task<ActionResult<object>> GetAllNotifications()
         {
             var res = await _notificationService.GetAllNotifications();
             return Ok(res);
+        }*/
+
+        [HttpGet]
+        [Route("get-notification")]
+        public async Task<ActionResult<object>> GetAllNotifications()
+        {
+            var res = await _notificationService.GetAllNotifs();
+            return Ok(res);
         }
+
+        [HttpPost]
+        [Route("mark-as-read/{id}")]
+        public async Task<IActionResult> MarkAsRead(int id)
+        {
+            var result = await _notificationService.MarkAsRead(id);
+            if (result)
+            {
+                return Ok(new { Status = "Success" });
+            }
+            else
+            {
+                return NotFound(new { Status = "Error", Message = "Notification not found" });
+            }
+        }
+
 
 
         [HttpDelete("{id}")]

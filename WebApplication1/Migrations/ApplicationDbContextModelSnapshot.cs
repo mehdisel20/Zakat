@@ -101,6 +101,9 @@ namespace Coopzakat.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -517,11 +520,9 @@ namespace Coopzakat.Migrations
 
             modelBuilder.Entity("Coopzakat.Data.Notification", b =>
                 {
-                    b.HasOne("WebApplication1.Data.User", "user")
+                    b.HasOne("WebApplication1.Data.User", null)
                         .WithMany("Notifications")
                         .HasForeignKey("UserId");
-
-                    b.Navigation("user");
                 });
 
             modelBuilder.Entity("Coopzakat.Data.Transaction", b =>

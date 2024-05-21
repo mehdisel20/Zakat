@@ -12,11 +12,21 @@ import Swal from 'sweetalert2';
 })
 export class RegisterComponent implements OnInit {
   registerModel:RegisterModel;
+  idFiscalFilled: boolean = false;
+  cifFilled: boolean = false;
+  EntidadFilled : boolean = false;
  
   constructor(private authService: AuthentificationService,
     private router: Router,
-    private jwt: JwtService) {this.registerModel=new RegisterModel(); 
-    this.registerModel.username="user";}
+    private jwt: JwtService) {
+
+      
+    this.registerModel = new RegisterModel();
+    this.registerModel.name = this.registerModel.FirstName + " " + this.registerModel.LastName;
+    this.registerModel.username = "user";
+    this.registerModel.socialnumber = "1233";
+      
+  }
 
   ngOnInit(): void {
 
@@ -41,5 +51,62 @@ export class RegisterComponent implements OnInit {
       }
     );
   }*/
+
+  onSubmit() {
+    this.registerModel.name = this.registerModel.FirstName + " " + this.registerModel.LastName;
+
+    console.log(this.registerModel);
+    this.authService.register(this.registerModel).subscribe(
+      (res) => {
+
+        Swal.fire({
+          title: '¡Usuario creado con éxito!',
+          text: "sucess",
+          icon: 'success',
+        });
+      },
+      (err) => {
+        Swal.fire({
+          title: 'Hay un problema!!!',
+          text: err['error'],
+          icon: 'error',
+        });
+      }
+    );
+  }
+  onSubmitAdmin() {
+    console.log(this.registerModel);
+    this.authService.registerAdmin(this.registerModel).subscribe(
+      (res) => {
+
+        Swal.fire({
+          title: '¡Usuario creado con éxito!',
+          text: "sucess",
+          icon: 'success',
+        });
+      },
+      (err) => {
+        Swal.fire({
+          title: 'Hay un problema!!!',
+          text: err['error'],
+          icon: 'error',
+        });
+      }
+    );
+  }
+
+  onIdFiscalChange() {
+    this.idFiscalFilled = !!this.registerModel.IdFiscalNiDi;
+  }
+
+  onCifChange() {
+    this.cifFilled = !!this.registerModel.IdFiscal;
+  }
+
+  onEntidadChange() {
+    this.EntidadFilled = !!this.registerModel.Entity;
+  }
+
+
 
 }

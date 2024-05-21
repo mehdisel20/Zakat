@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Identity;
 using System.Net.Http.Headers;
 using System.Net.Http;
 using System.Text.Json;
+using Coopzakat.Model;
+using Coopzakat.Services;
 
 namespace WebApplication1.Services
 {
@@ -18,7 +20,7 @@ namespace WebApplication1.Services
         private readonly IConfiguration _configuration;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly UserManager<IdentityUser> _userManager;
-
+        
 
         public AuthentificationService(UserManager<IdentityUser> userManager,
             RoleManager<IdentityRole> roleManager, IUserRepository userRepository,
@@ -29,7 +31,6 @@ namespace WebApplication1.Services
             _configuration = configuration;
             _userManager = userManager;
             _roleManager = roleManager;
-
 
         }
 
@@ -100,6 +101,7 @@ namespace WebApplication1.Services
             }
         }
 
+
         public async Task<Response> RegisterAdmin(RegisterModel model)
         {
             var userExists = await _userRepository.SelectByEmail(model.Email);
@@ -159,5 +161,23 @@ namespace WebApplication1.Services
                 };
             }
         }
+
+        public async Task<string> ResetPasswordAsync(string email, string password, string Token)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            //var ptoken = await _userManager.GeneratePasswordResetTokenAsync(user);
+            if (user == null)
+            {
+                return "User not found";
+            }
+            var result = await _userManager.ResetPasswordAsync(user, Token, password);
+            if (result.Succeeded)
+            {
+                return "Succeeded";
+            }
+            return "Failed";
+        }
+
+
     }
     }

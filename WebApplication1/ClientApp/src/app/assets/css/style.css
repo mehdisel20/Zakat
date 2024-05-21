@@ -7,7 +7,7 @@
 
 body {
   font-family: Roboto,Helvetica Neue,sans-serif;
-  background: #f6f9f;
+  background: #f6f9ff;
   color: #444444;
 }
   
@@ -287,7 +287,7 @@ h1, h2, h3, h4, h5, h6 {
   /* Breadcrumbs */
 .breadcrumb {
   font-size: 14px;
-  font-family: Roboto,Helvetica Neue,sans-serif color: #899bbd;
+  font-family: Roboto,Helvetica Neue,sans-serif ; color: #899bbd;
   font-weight: 600;
 }
   .breadcrumb a {

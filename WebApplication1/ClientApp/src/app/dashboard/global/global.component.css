@@ -46,7 +46,7 @@
 }
 
 .add-funds-button {
-  color: #2196f3;
+  color: #012970;
 }
 
 .add-button-container {
@@ -58,7 +58,7 @@
 .add-button {
   padding: 8px 16px;
   font-size: 16px;
-  background-color: #2196f3;
+  background-color: #012970;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -66,8 +66,37 @@
 }
 
 .archived-row {
-  background-color: #f2f2f2;
-  color: #777; 
+  background-color: #4fd894;
+  color: #fafafa; 
 }
+
+.amount-field{
+  margin-left: 15%;
+  margin-top: 5px;
+}
+
+.reverse-order{
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.reverse-order-text {
+  direction: rtl; 
+  text-align: right; 
+}
+
+@media (min-width: 800px) {
+  .global-left {
+      margin-right: 300px;
+      margin-left: 0 !important;
+  }
+}
+
+.cardstyle{
+  background-color: #012970;
+}
+/*.ps-3{
+  color: #fff;
+}*/
 
 

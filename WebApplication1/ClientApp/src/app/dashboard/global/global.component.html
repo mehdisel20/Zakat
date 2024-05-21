@@ -1,9 +1,9 @@
-<main id="main" class="main">
-  <div class="pagetitle">
-    <h1>Panel</h1>
-    <nav>
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a routerLink="/">{{'Home' | translate}}</a></li>
+<main id="main" class="main" [ngClass]="{'global-left': isArabic }">
+  <div class="pagetitle"  >
+    <h1 [ngClass]="{ 'reverse-order': isArabic}">{{'Panel' | translate}}</h1>
+    <nav [ngClass]="{ 'reverse-order': isArabic}">
+      <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><a routerLink="./">{{'Home' | translate}}</a></li>
         <li class="breadcrumb-item active">{{'Panel' | translate}}</li>
       </ol>
     </nav>
@@ -11,153 +11,71 @@
   <section class="section dashboard">
     <div class="row">
       <div class="col-lg-16">
-        <div class="row">
-          <!--> REVENUE
-  <div class="col-xxl-4 col-md-6">
-    <div class="card info-card revenue-card">
-      <div class="filter">
-        <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
-        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-          <li class="dropdown-header text-start">
-            <h6>Filter</h6>
-          </li>
-          <li><a class="dropdown-item" href="#">Today</a></li>
-          <li><a class="dropdown-item" href="#">This Month</a></li>
-          <li><a class="dropdown-item" href="#">This Year</a></li>
-        </ul>
-      </div>
-      <div class="card-body">
-        <h5 class="card-title">Revenue <span>| This Month</span></h5>
-        <div class="d-flex align-items-center">
-          <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-currency-dollar"></i></div>
-          <div class="ps-3">
-            <h6>$3,264</h6>
-            <span class="text-success small pt-1 fw-bold">8%</span> <span class="text-muted small pt-2 ps-1">increase</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>-->
-          <!--> SOLDE  d'un utilisateur
-  <div class="col-xxl-4 col-md-6">
-    <div class="card info-card revenue-card">
-
-      <div class="card-body">
-        <h5 class="card-title">Solde </h5>
-        <div class="d-flex align-items-center">
-          <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-currency-dollar"></i></div>
-          <div class="ps-3">
-            <h6>{{bankaccount.balance}} €</h6>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>-->
-          <!--> NUMBER OF USERS  FOR ADMIN -->
-
-          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4">
-            <div class="card info-card customers-card">
-
+        <div class="row" [ngClass]="{ 'reverse-order': isArabic}">
+          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4"  [ngClass]="{ 'reverse-order-text': isArabic}" >
+            <div class="card info-card customers-card border-start border-5 border-success">
               <div class="card-body">
-                <h5 class="card-title">{{'Saldo Total' | translate}} <span></span></h5>
-                <div class="d-flex align-items-center">
-                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-cash"></i></div>
-                  <div class="ps-3">
-                    <h5>{{soldeCount}} €</h5>
-                    <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
+                <div class="d-flex align-items-center justify-content-between" >
+                  <div>
+                    <h1 class="card-title">{{'Saldo Total' | translate}} <span></span></h1>
                   </div>
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center  "> 
+                    <i class="bi bi-cash-stack"></i>
+                  </div>
+                </div>
+                <div  >
+                  <h5>{{soldeCount}} €</h5>
                 </div>
               </div>
             </div>
           </div>
-          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4">
-            <div class="card info-card customers-card">
-
+          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4"  [ngClass]="{ 'reverse-order-text': isArabic}">
+            <div class="card info-card customers-card border-start border-5 border-success">
               <div class="card-body">
-                <h5 class="card-title">{{'Número de donaciones' | translate}} <span></span></h5>
-                <div class="d-flex align-items-center">
-                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-cash"></i></div>
-                  <div class="ps-3">
-                    <h5>{{donationsCount}} {{'Donaciones' | translate}}</h5>
-                    <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
+                <div class="d-flex align-items-center justify-content-between" >
+                  <div>
+                    <h5 class="card-title">{{'Número de donaciones' | translate}} <span></span></h5>
                   </div>
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> 
+                    <i class="fa-solid fa-hand-holding-dollar  fa-xs"></i>
+                  </div>
+                </div>
+                <div>
+                  <h5>{{donationsCount}} {{'Donaciones' | translate}}</h5>
                 </div>
               </div>
             </div>
           </div>
-
-          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4">
-            <div class="card info-card customers-card">
-
+          <div *ngIf="user.isAdmin" class="col-xxl-4 col-xl-4"  [ngClass]="{ 'reverse-order-text': isArabic}">
+            <div class="card info-card customers-card border-start border-5 border-success">
               <div class="card-body">
-                <h5 class="card-title">{{'Número de usarios' | translate }}<span></span></h5>
-                <div class="d-flex align-items-center">
-                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> <i class="bi bi-person"></i></div>
-                  <div class="ps-3">
-                    <h5>{{userCount}} {{'Usuario' | translate }}</h5>
-                    <!-->  <span class="text-danger small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">decrease</span> -->
+                <div class="d-flex align-items-center justify-content-between">
+                  <div> 
+                    <h5 class="card-title">{{'Número de usarios' | translate }}<span></span></h5>
                   </div>
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"> 
+                    <i class="fa-solid fa-users fa-xs"></i>
+                  </div>
+                </div>
+                <div  >
+                  <h5>{{userCount}} {{'Usuarios' | translate }}</h5>
                 </div>
               </div>
             </div>
           </div>
-          <!-- component.html -->
-          <!-- <div style="margin-top:30px;margin-bottom:20px;">
-            <mat-grid-list [cols]="breakpoint" rowHeight="1:1" gutterSize="1px"  (window:resize)="onResize($event)">
-              <mat-grid-tile *ngFor="let project of projects" >
-                <mat-card class="project-card" >
-                  <mat-card-header>
-                    <mat-card-title>{{ project.name }}</mat-card-title>
-                  </mat-card-header>
-                  <mat-card-content>
-                    <p>{{ project.description }}</p>
-                  </mat-card-content>
-                  <mat-card-footer *ngIf="isAdmin">
-                    <div class="card-footer-content">
-                      <div class="balance-info">{{'Balance' | translate}}: {{ project.balance }}</div>
-                      <div class="goal-info">{{'Goal' | translate}}: {{ project.amount }}</div>
-                    </div>
-                    <div class="button-container">
-                      <button mat-icon-button color="warn" (click)="deleteProjects(project.id)" class="delete-button">
-                        <mat-icon>delete</mat-icon>
-                      </button>
-                      <button mat-icon-button color="primary" class="add-funds-button" (click)="showUpdate(project.id)">
-                        <mat-icon>add_circle</mat-icon>
-                      </button>
-                    </div>
-                    <div *ngIf="showAmountField==project.id" class="amount-field">
-
-                      <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
-                    </div>
-                  </mat-card-footer>
-                  <mat-form-field *ngIf="showAmountField==project.id" >
-                    <mat-label>{{'Update Balance' | translate}}</mat-label>
-                    <input matInput type="number" [(ngModel)]="uproject.balance">
-                  </mat-form-field>
-
-                </mat-card>
-
-              </mat-grid-tile>
-            </mat-grid-list>
-            <div class="add-button-container">
-              <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">{{'Add Project' | translate}}</button>
-            </div>
-          </div> -->
         <div class="col-12" >
-          <div class="card recent-sales overflow-auto">
-            <div class="card-body">
-              <h5 class="card-title">{{'Projects' | translate}}</h5>
-              <div class="table-responsive">
-                
-                <table class="table table-borderless datatable" >
+          <div class="card recent-sales overflow-auto" >
+            <div class="card-body"  >
+              <h5 class="card-title" style="color: black;" [ngClass]="{ 'reverse-order': isArabic}" >{{'Projects' | translate}}</h5>
+              <div class="table-responsive" >
+                <table class="table table-borderless datatable"  >
                   <thead>
                     <tr>
                       <th>{{'Project Name' | translate}}</th>
                       <th>{{'Description' | translate}}</th>
                       <th *ngIf="isAdmin">{{'Balance' | translate}}</th>
                       <th *ngIf="isAdmin">{{'Goal' | translate}}</th>
-                      <th *ngIf="isAdmin">{{'Update' | translate}}</th>
+                      <th *ngIf="isAdmin">{{'Actions' | translate}}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -166,46 +84,26 @@
                       <td>{{ project.description }}</td>
                       <td *ngIf="isAdmin">{{ project.balance }}</td>
                       <td *ngIf="isAdmin">{{ project.amount }}</td>
-                     <!-- <td *ngIf="isAdmin">
-                        <ng-container *ngIf="!project.isArchived; else archivedProject">
-                            <button mat-icon-button color="warn" (click)="deleteProjects(project.id)" class="delete-button">
-                              <mat-icon>delete</mat-icon>
-                            </button>
-                            <button mat-icon-button color="primary" class="edit-funds-button" (click)="showUpdate(project.id)">
-                              <mat-icon>edit_circle</mat-icon>
-                            </button>
-                            <div *ngIf="showAmountField==project.id" class="amount-field">
-                              <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
-                            </div>
-                            <mat-form-field *ngIf="showAmountField==project.id" >
-                              <mat-label>{{'Update Balance' | translate}}</mat-label>
-                              <input matInput type="number" [(ngModel)]="uproject.balance">
-                            </mat-form-field>
-                          </ng-container>
-                          <ng-template #archivedProject>
-        
-                            <span>Ce projet a été supprimé</span>
-                          </ng-template>
-                      </td>-->
                       <td *ngIf="isAdmin">
                         <ng-container *ngIf="!project.isArchived; else archivedProject">
+                          <button mat-icon-button color="warn" (click)="deleteProjects(project.id)" class="delete-button">
+                            <mat-icon>delete</mat-icon>
+                          </button>
                           <button mat-icon-button color="primary" class="edit-funds-button" (click)="showUpdate(project.id)">
                             <mat-icon>edit_circle</mat-icon>
                           </button>
-                          <div *ngIf="showAmountField==project.id" class="amount-field">
-                            <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
-                          </div>
                           <mat-form-field *ngIf="showAmountField==project.id" >
                             <mat-label>{{'Update Balance' | translate}}</mat-label>
                             <input matInput type="number" [(ngModel)]="uproject.balance">
                           </mat-form-field>
-                      
+                          <div *ngIf="showAmountField==project.id" class="amount-field">
+                            <button mat-raised-button color="primary" (click)="updateProject(project.id)">{{'Save' | translate}}</button>
+                          </div>
                         </ng-container>
                         <ng-template #archivedProject>
                           <span>{{'Objectif Atteint' | translate}}</span>
                         </ng-template>
                       </td>
-                      
                     </tr>
                   </tbody>
                 </table>
@@ -213,21 +111,14 @@
                    [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page">
                 </mat-paginator>                
               </div>
-              
           </div>
         </div>
         <div class="add-button-container">
           <button *ngIf="user.isAdmin" (click)="openPopup()" mat-raised-button color="primary" class="add-button">{{'Add Project' | translate}}</button>
         </div>
           </div>
-          
-          
-
-
-          <!--->  <div class="col-xxl-4 col-xl-6"> <button>ADD DONATION</button></div> -->
            <div class="col-12" *ngIf="!user.isAdmin">
             <div class="card recent-sales overflow-auto">
-
               <div class="card-body">
                 <h5 class="card-title">{{'Recent Dono' |translate}} </h5>
                 <table class="table table-borderless datatable">
@@ -253,22 +144,16 @@
               </div>
             </div>
           </div> 
-         <!-- <div id="AlineChart"></div> 
-
-         <button mat-raised-button color="primary" (click)="toggleFilterMode()">Filtrer par {{ filterMode }}</button> -->
-         <div *ngIf="user.isAdmin" class="haha">
+         <div *ngIf="user.isAdmin" >
             <div class="dropdown">
               <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-              {{'Filtrer par' | translate}} {{ filterMode }}
+              {{'Filtrer par' | translate}} {{ filterMode | translate}}
               </button>
               <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                 <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Mois')">{{'Filtrer par Mois' | translate}}</a></li>
                 <li><a class="dropdown-item" href="javascript:void(0)" (click)="setFilterMode('Annee')">{{'Filtrer par Annee' | translate}}</a></li>
               </ul>
             </div>
-        <!-- *****************************date Time picker **************************************-->
-
-       
             <div *ngIf="filtrerParMois">
               <mat-form-field appearance="fill">
                 <mat-label>Enter a date range</mat-label>
@@ -281,15 +166,10 @@
                 <mat-date-range-picker #picker></mat-date-range-picker>
               </mat-form-field>
           </div>
-        
-        <!-- ***************************************************************************-->
          <div>
           <canvas id="canvas">{{chart}}</canvas>
         </div>
         </div>
-        
-      
-
         </div>
         </div>
     </div>

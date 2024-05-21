@@ -217,7 +217,7 @@ namespace Coopzakat.Services
         }
 
         public async Task<int> GetApprouvedUsers()
-        {
+        { 
             var users = await _userRepository.GetApprouvedUsers();
             return users;
         }

@@ -7,6 +7,7 @@ import { AuthentificationService } from 'src/app/services/authentication.service
 import { JwtService } from 'src/app/services/jwt.service';
 import Swal from 'sweetalert2';
 import { LoginModel2 } from '../../models/login-model2';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-signin',
   templateUrl: './signin.component.html',
@@ -19,7 +20,8 @@ export class SigninComponent {
 
   constructor(private authService: AuthentificationService,
     private router: Router,
-    private jwt: JwtService) {
+    private jwt: JwtService,
+    private translateService: TranslateService) {
     this.loginModel = new LoginModel();
     this.loginModel2 = new LoginModel2();
     if (this.jwt.isConnected()) {
@@ -42,9 +44,9 @@ export class SigninComponent {
       },
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
+          title: this.translateService.instant('There is a problem!!!'),
+          text: err[this.translateService.instant('error')],
+          icon: this.translateService.instant('error'),
         });
       }
     );

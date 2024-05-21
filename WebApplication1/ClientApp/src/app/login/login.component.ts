@@ -6,6 +6,8 @@ import { AuthentificationService } from 'src/app/services/authentication.service
 import { JwtService } from 'src/app/services/jwt.service';
 import Swal from 'sweetalert2';
 import { LoginModel2 } from '../models/login-model2';
+import { TranslateService } from '@ngx-translate/core';
+
 
 @Component({
   selector: 'app-login',
@@ -19,7 +21,8 @@ export class LoginComponent implements OnInit {
 
   constructor(private authService: AuthentificationService,
     private router: Router,
-    private jwt: JwtService) {
+    private jwt: JwtService,
+    private translateService: TranslateService) {
     this.loginModel = new LoginModel();
     this.loginModel2 = new LoginModel2();
     if (this.jwt.isConnected()) {
@@ -41,8 +44,8 @@ export class LoginComponent implements OnInit {
       },
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
+          title: this.translateService.instant('There is a problem!!!'),
+          text: err[this.translateService.instant('error')],
           icon: 'error',
         });
       }
@@ -51,7 +54,7 @@ export class LoginComponent implements OnInit {
      this.loginModel2.email = this.loginModel.username;
     this.loginModel2.password = this.loginModel.password;
 
-    this.authService.login2(this.loginModel2).subscribe(
+    /*this.authService.login2(this.loginModel2).subscribe(
       (res) => {
         let tokenModel = new TokenModel(res);
         this.jwt.saveToken2(tokenModel);
@@ -65,7 +68,7 @@ export class LoginComponent implements OnInit {
           icon: 'error',
         });
       }
-    );
+    );*/
 
 
   }

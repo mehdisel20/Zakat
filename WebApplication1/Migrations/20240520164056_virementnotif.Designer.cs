@@ -11,8 +11,8 @@ using WebApplication1.Data;
 namespace Coopzakat.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20240517152545_ajout_de_ref_don")]
-    partial class ajout_de_ref_don
+    [Migration("20240520164056_virementnotif")]
+    partial class virementnotif
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -81,6 +81,9 @@ namespace Coopzakat.Migrations
                     b.Property<bool>("isArchived")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("reference")
+                        .HasColumnType("longtext");
+
                     b.Property<int?>("userInfoId")
                         .HasColumnType("int");
 
@@ -99,6 +102,9 @@ namespace Coopzakat.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Message")
                         .IsRequired()
@@ -516,11 +522,9 @@ namespace Coopzakat.Migrations
 
             modelBuilder.Entity("Coopzakat.Data.Notification", b =>
                 {
-                    b.HasOne("WebApplication1.Data.User", "user")
+                    b.HasOne("WebApplication1.Data.User", null)
                         .WithMany("Notifications")
                         .HasForeignKey("UserId");
-
-                    b.Navigation("user");
                 });
 
             modelBuilder.Entity("Coopzakat.Data.Transaction", b =>

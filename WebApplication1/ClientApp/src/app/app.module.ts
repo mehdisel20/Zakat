@@ -54,7 +54,7 @@ import { DonationsListComponent } from './dashboard/donations-list/donations-lis
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TokenInterceptorService } from './services/token-interceptor.service';
 import { DonationComponent } from './donation/donation.component';
@@ -79,6 +79,9 @@ import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { PaymentComponent } from './payment/payment.component';
 import { ProjectsComponent } from './dashboard/projects/projects.component';
+import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
+import { AccueilComponent } from './accueil/accueil.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -143,7 +146,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ArchiveComponent,
     PaymentComponent,
     ProjectsComponent,
-
+    ForgotpasswordComponent,
+    ResetpasswordComponent,
+    AccueilComponent,
    
     
   ],
@@ -152,6 +157,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
+    ReactiveFormsModule,
     MatDialogModule,
     MatCardModule, 
     MatGridListModule,

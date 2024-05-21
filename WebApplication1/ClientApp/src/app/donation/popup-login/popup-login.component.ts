@@ -4,6 +4,8 @@ import Swal from 'sweetalert2';
 import { TokenModel } from '../../models/token-model';
 import { AuthentificationService } from '../../services/authentication.service';
 import { JwtService } from '../../services/jwt.service';
+import { TranslateService } from '@ngx-translate/core';
+
 
 @Component({
   selector: 'app-popup-login',
@@ -15,7 +17,9 @@ export class PopupLoginComponent implements OnInit {
 
   constructor(private authService: AuthentificationService,
     private router: Router,
-    private jwt: JwtService) { }
+    private jwt: JwtService,
+    private translateService: TranslateService)
+    { }
 
   ngOnInit(): void {
   }
@@ -30,15 +34,12 @@ export class PopupLoginComponent implements OnInit {
 
         this.jwt.saveToken2(tokenModel);
 
-
-
-
       },
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
+          title: this.translateService.instant('There is a problem!!!'),
+          text: err[this.translateService.instant('error')],
+          icon: this.translateService.instant('error'),
         });
       }
     );

@@ -169,7 +169,7 @@ namespace WebApplication1.Repositories
         public async Task<int> GetApprouvedUsers()
         {
             var res = await _context.Users
-                .Where(u => u.Status == Status.Approuved)
+                .Where(u => u.Status == Status.Approuved )
                 .CountAsync();
 
             return res;

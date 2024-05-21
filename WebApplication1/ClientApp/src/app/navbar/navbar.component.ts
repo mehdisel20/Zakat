@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 import { TranslateService } from '@ngx-translate/core';
 
@@ -15,9 +15,12 @@ export class NavbarComponent {
   public languages = [
     { name: 'English', code: 'en', flag: 'us' },
     { name: 'French', code: 'fr', flag: 'fr' },
-    { name: 'German', code: 'de', flag: 'de' },
+    { name: 'Arabic', code: 'ar', flag: 'ma' },
     { name: 'Spanish', code: 'es', flag: 'es' }
   ];
+  isNavbarFixed: boolean = false;
+
+  
 
   constructor(private translateService:TranslateService){
 
@@ -34,5 +37,11 @@ export class NavbarComponent {
     this.translateService.use(this.lang);
     window.location.reload();
 
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    const offset = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    this.isNavbarFixed = offset >  0; // Vous pouvez ajuster ce nombre selon votre besoin
   }
 }

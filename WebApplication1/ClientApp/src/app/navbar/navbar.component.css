@@ -9,7 +9,7 @@ hr.divider {
     height: 60px;
     display: flex;
     justify-content: center;
-    position: relative;
+    /*position: relative;*/
     border-bottom: 1.5px solid var(--altPrimary);
 
 }
@@ -47,7 +47,7 @@ hr.divider {
     position: absolute;
     top: 102%;
     left: -150%;
-    background-color: #fff;
+    background-color: #e4eefd;
     transition: 0.3s;
     z-index: 99;
 }
@@ -137,7 +137,8 @@ hr.divider {
         position: static;
         height: max-content;
         display: flex;
-        justify-content: flex-end;
+        justify-content: center;
+        align-items: center;
         flex-direction: row;
         padding: 0;
     }
@@ -146,9 +147,10 @@ hr.divider {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        gap: 20px;
+        gap: 100px;
         align-items: center;
         height: fit-content;
+        margin-right: 20%;
     }
 
     .sidebar-only {
@@ -220,3 +222,28 @@ hr.divider {
     font-family: "Montserrat", sans-serif;
     color: #010351;
   }
+
+  a.nav-link1:hover , a.nav-link1:active{
+    color: #4FD894 !important;
+  }
+
+
+  #navbar-custom {
+    position: relative;
+    z-index: 1000; 
+    width: 100%; 
+    background-color: #e4eefd; 
+  }
+  
+  
+  #navbar-custom.fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  
+  #main-content {
+    padding-top: 60px; 
+  }
+  

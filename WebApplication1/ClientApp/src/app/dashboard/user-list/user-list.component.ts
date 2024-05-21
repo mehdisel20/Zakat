@@ -66,6 +66,8 @@ export class UserListComponent implements OnInit {
   dataSource: MatTableDataSource<any> = new MatTableDataSource();
   user: any;
   userpost: Userpost;
+  isArabic : boolean = false;
+  selectedLanguage: string | null = null; 
 
   constructor(private userservice: UserService, private jwt: JwtService, public dialog: MatDialog, private translateService: TranslateService) {
     this.userpost = new Userpost;
@@ -78,7 +80,10 @@ export class UserListComponent implements OnInit {
           this.loadData();
         } else {  }
       });
-
+      this.selectedLanguage = localStorage.getItem('lang');
+      if( this.selectedLanguage == 'ar'){
+        this.isArabic = true;
+      }
       
   }
 
@@ -135,157 +140,226 @@ export class UserListComponent implements OnInit {
 
     arrayOfIDs.push(id);
     this.userpost.users = arrayOfIDs;
-    this.userservice.deleteUsers(this.userpost).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      },
-
-
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
-      }
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir supprimer cet utilisateur ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: this.translateService.instant('Oui, supprimer !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userservice.deleteUsers(this.userpost).subscribe(
+          (res: any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
+          },
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
     );
+  }});
 
   }
   validateRow(id: string) {
-    let arrayOfIDs: string[] = [];
+        let arrayOfIDs: string[] = [];
+        arrayOfIDs.push(id);
+        this.userpost.users = arrayOfIDs;
+        Swal.fire({
+          title: this.translateService.instant('Êtes-vous sûr de vouloir valider cet utilisateur ?'),
+          text: this.translateService.instant('Cette action est irréversible !'),
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: this.translateService.instant('Oui, valider !'),
+          cancelButtonText: this.translateService.instant('Annuler')
+        }).then((result) => {
+          if (result.isConfirmed) {
+            this.userservice.validateUsers(this.userpost).subscribe(
+              (res: any) => {
+                this.loadData();
+                Swal.fire({
+                  title: 'OK!!!',
+                  text: res['message'],
+                  icon: 'success',
+                });
+              },
+              (err) => {
+                Swal.fire({
+                  title: 'Hay un problema!!!',
+                  text: err['error'],
+                  icon: 'error',
+                });
+              }       
+            );
+          }
+        });
+   } 
 
+  rejectRow(id: string) {
+    let arrayOfIDs: string[] = [];
     arrayOfIDs.push(id);
     this.userpost.users = arrayOfIDs;
-    this.userservice.validateUsers(this.userpost).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      },
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter cet utilisateur ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userservice.rejectUsers(this.userpost).subscribe(
+          (res: any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
+          },
 
 
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
-      }
-    );
-  } rejectRow(id: string) {
-    let arrayOfIDs: string[] = [];
-
-    arrayOfIDs.push(id);
-    this.userpost.users = arrayOfIDs;
-    this.userservice.rejectUsers(this.userpost).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      },
-
-
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
-      }
-    );
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
+     }
+    });
   }
   rejectAllRow(id: string) {
     let arrayOfIDs: string[] = [];
-
-
-
     this.dataSource.data.filter((u) => u.id !== id).forEach((object) => {
       arrayOfIDs.push(object.id);
     });
     this.userpost.users = arrayOfIDs;
-    this.userservice.rejectUsers(this.userpost).subscribe(
-      (res:any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter tous les utilisateurs ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userservice.rejectUsers(this.userpost).subscribe(
+          (res:any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
 
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+          },
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
+    });
   }
+
+
   validateSelectedRows() {
     let arrayOfIDs: string[] = [];
-
     this.dataSource.data.filter((u: any) => u.isSelected).forEach((object) => {
       arrayOfIDs.push(object.id);
     });
-   
     this.userpost.users = arrayOfIDs;
-    this.userservice.validateUsers(this.userpost).subscribe(
-      (res: any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
-      
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir valider les utilisateurs sélectionnés ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: this.translateService.instant('Oui, valider !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userservice.validateUsers(this.userpost).subscribe(
+          (res: any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
+          
 
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+          },
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
-  }
+  });
+}
   rejectSelectedRows() {
-
     let arrayOfIDs: string[] = [];
     this.dataSource.data.filter((u: any) => u.isSelected).forEach((object) => {
       arrayOfIDs.push(object.id);
     });
     this.userpost.users = arrayOfIDs;
-    this.userservice.rejectUsers(this.userpost).subscribe(
-      (res:any) => {
-        this.loadData();
-        Swal.fire({
-          title: 'OK!!!',
-          text: res['message'],
-          icon: 'success',
-        });
+    Swal.fire({
+      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter les utilisateurs sélectionnés ?'),
+      text: this.translateService.instant('Cette action est irréversible !'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: this.translateService.instant('Oui, valider !'),
+      cancelButtonText: this.translateService.instant('Annuler')
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userservice.rejectUsers(this.userpost).subscribe(
+          (res:any) => {
+            this.loadData();
+            Swal.fire({
+              title: 'OK!!!',
+              text: res['message'],
+              icon: 'success',
+            });
 
-      },
-      (err) => {
-        Swal.fire({
-          title: 'Hay un problema!!!',
-          text: err['error'],
-          icon: 'error',
-        });
+          },
+          (err) => {
+            Swal.fire({
+              title: 'Hay un problema!!!',
+              text: err['error'],
+              icon: 'error',
+            });
+          }
+        );
       }
-    );
+    });
   }
   isAllSelected() {
     return this.dataSource.data.every((item: any) => item.isSelected);

@@ -1,16 +1,40 @@
-<header id="header" class="header fixed-top d-flex align-items-center">
-    <div class="d-flex align-items-center justify-content-between"> <a routerLink="/dashboard" class="logo d-flex align-items-center"> <img src="assets/img/CoopHalal icon 2.png" alt=""> <span class="d-none d-lg-block">{{'CoopHalal' | translate}}</span> </a> <i id="sidebarToggle" (click)="sidebarToggle()" class="bi bi-list toggle-sidebar-btn"></i></div>
+ <header id="header" class="header fixed-top row">
+    <div class="col-4 d-flex align-items-center justify-content-between">
+       <a routerLink="/dashboard/global" class="logo d-flex align-items-center">
+          <img src="assets/img/CoopHalal icon 2.png" alt=""> 
+          <span class="d-none d-lg-block">{{'Zakat' | translate}}
+             <span style="color: #4FD894; font-size: medium;">ByChafaf</span>
+          </span> 
+       </a> 
+          <i id="sidebarToggle" (click)="sidebarToggle()" class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
   
-    <nav class="header-nav ms-auto">
+    <nav class="col-8 header-nav d-flex justify-content-around">
+      
+         <ul class="d-flex align-items-center" [ngClass]="{ 'reverse-order': isArabic}">
+            <li class="nav-item">
+               <a class="nav-link1" aria-current="page" href="../../dashboard/global">{{'Home' | translate}}</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link1" href="#about">{{'About us' | translate}}</a>
+             </li>
+             <li class="nav-item">
+               <a class="nav-link1" href="#contact">{{'Contact us' | translate}}</a>
+             </li>
+         </ul> 
+
+      
        <ul class="d-flex align-items-center">
+         
+         
          <div ngbDropdown class="dropdown-lang d-flex align-items-center">
             <button   type="button" id="MenuButton" aria-expanded="false">
-              <i class="fas fa-globe"></i> {{'selectlanguage'|translate}}
+              <i class="fas fa-globe"></i>
             </button>
             <ul ngbDropdownMenu aria-labelledby="dropdownMenuButton1">
               <li><a ngbDropdownItem  (click)="changeLanguage('en')"><i class="flag-icon flag-icon-us"></i> &nbsp; {{ 'English' | translate }}</a></li>
               <li><a ngbDropdownItem (click)="changeLanguage('fr')"><i class="flag-icon flag-icon-fr"></i> &nbsp; {{ 'French' | translate }}</a></li>
-              <!--<li><a ngbDropdownItem ><i class="flag-icon flag-icon-de"></i> &nbsp;&nbsp;{{ 'German' | translate }}</a></li> --> 
+              <li><a ngbDropdownItem (click)="changeLanguage('ar')"><i class="flag-icon flag-icon-ma"></i> &nbsp; {{ 'Arabic' | translate }}</a></li>
               <li><a ngbDropdownItem (click)="changeLanguage('es')"><i class="flag-icon flag-icon-es"></i> &nbsp;&nbsp;{{ 'Spanish' | translate }}</a></li>
             </ul>
           </div>
@@ -27,12 +51,14 @@
                     <hr class="dropdown-divider">
                 </li>
                 <li *ngFor="let notification of notifications" class="notification-item">
-                    <!-- Affichage des détails de chaque notification -->
-                    <div *ngIf="notification =='New Donation received '"  (click)="goToDonationsList()">
-                        {{ notification }} 
+                    <!-- Affichage des détails de chaque notification--> 
+                    <div *ngIf="notification.message === ('New donation received' | translate)"  (click)="goToDonationsList();markAsRead(notification.id)">
+                     <!--<div  (click)=" markAsRead(notification.id)">  -->
+                        {{ notification.message }} 
                     </div>
-                    <div *ngIf="notification.startsWith('New user : ')"  (click)="goToUsersList()">
-                     {{ notification }} 
+                    <div *ngIf="notification.message.startsWith('New user ')"  (click)="goToUsersList() ; markAsRead(notification.id)">
+                    <!-- <div  (click)=" markAsRead(notification)"-->
+                     {{ notification.message }}  
                  </div>
                 </li>
                <!-- <li class="dropdown-footer"> <a href="#">{{ 'Show all notifications' | translate }}</a></li> -->
@@ -40,7 +66,9 @@
         </li>
          
           <li class="nav-item dropdown pe-3">
-             <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown"> <img *ngIf="Image" [src]="Image" alt="Profile" class="rounded-circle"> <span class="d-none d-md-block dropdown-toggle ps-2">{{name}}</span> </a>
+             <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown"> <img *ngIf="Image" [src]="Image" alt="Profile" class="rounded-circle"> 
+               <span class="d-none d-md-block dropdown-toggle ps-2">{{name}}</span> 
+            </a>
              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
                 <li class="dropdown-header">
                   <h6>{{name}}</h6>        
@@ -48,20 +76,21 @@
                 <li>
                    <hr class="dropdown-divider">
                 </li>
-                <li> <a class="dropdown-item d-flex align-items-center" routerLink="/user-profile"> <i class="bi bi-person"></i> <span>{{'Mi perfil' | translate}}</span> </a></li>
+                <li> <a class="dropdown-item d-flex align-items-center" routerLink="/user-profile"> <i class="bi bi-person"></i> <span>{{'My profile' | translate}}</span> </a></li>
                 <li>
                    <hr class="dropdown-divider">
                 </li>
                 <li>
                    <hr class="dropdown-divider">
                 </li>
-                <li> <a class="dropdown-item d-flex align-items-center" routerLink="/request"> <i class="bi bi-question-circle"></i> <span>{{'Ayuda' | translate}}</span> </a></li>
+                <li> <a class="dropdown-item d-flex align-items-center" routerLink="#request"> <i class="bi bi-question-circle"></i> <span>{{'Help' | translate}}</span> </a></li>
                 <li>
                    <hr class="dropdown-divider">
                 </li>
-                <li> <a (click)="logout()" class="dropdown-item d-flex align-items-center" routerLink="/"> <i class="bi bi-box-arrow-right"></i> <span>{{'Desconectar' | translate}}</span> </a></li>
+                <li> <a (click)="logout()" class="dropdown-item d-flex align-items-center" routerLink="/"> <i class="bi bi-box-arrow-right"></i> <span>{{'Disconnect' | translate}}</span> </a></li>
              </ul>
           </li>
        </ul>
+       
     </nav>
  </header>

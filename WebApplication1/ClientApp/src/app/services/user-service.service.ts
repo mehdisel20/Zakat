@@ -1,4 +1,4 @@
-import {HttpClient, HttpUrlEncodingCodec} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpUrlEncodingCodec} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 
 import { Observable, of } from 'rxjs';
@@ -22,6 +22,8 @@ export class UserService {
   readonly baseUrl_Coop = environment.apiUrlCoop;
   progressNumber : number;
   //jwt: any;
+
+
 
   constructor(private http: HttpClient) {
     this.progressNumber = 0;
@@ -85,7 +87,8 @@ export class UserService {
 
   validateUsers(u: Userpost): Observable<Response> {
     return this.http.post<Response>(this.baseUrl + `user/validate`, u);
-  } sendRequest(request: RequestModel): Observable<Response> {
+  } 
+  sendRequest(request: RequestModel): Observable<Response> {
     return this.http.post<Response>(this.baseUrl + `user/sendrequest`, request);
   }
 
@@ -122,6 +125,9 @@ export class UserService {
     );
   }
   
+  resetPassword(model: any) {
+    return this.http.post(this.baseUrl +'Authenticate/ResetPassword', model);
+  }
   
 
  
@@ -173,4 +179,6 @@ export class UserService {
     const blob = new Blob([data], { type: type });
     //saveAs(blob, 'Users');
   }
+
+
 }
