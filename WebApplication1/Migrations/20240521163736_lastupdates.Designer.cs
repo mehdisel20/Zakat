@@ -11,8 +11,8 @@ using WebApplication1.Data;
 namespace Coopzakat.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20240520164056_virementnotif")]
-    partial class virementnotif
+    [Migration("20240521163736_lastupdates")]
+    partial class lastupdates
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

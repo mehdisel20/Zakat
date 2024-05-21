@@ -3,9 +3,7 @@
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">
 
-      <button *ngIf="user.isAdmin && isAllSelected()" style="margin-top:1em" class="button-remove-rows" mat-button (click)="rejectSelectedRows()">
-        {{'Rechazar todo' | translate}}
-      </button>
+      
       <button *ngIf="user.isAdmin && isAllSelected()" class="button-remove-rows" style="margin-top:1em" mat-button (click)="rejectSelectedRows()">
         {{'Reject All' | translate}}
       </button>
@@ -38,21 +36,21 @@
             </ng-container>
             <div class="btn-edit" *ngSwitchCase="'isEdit'  ">
               <button *ngIf="user.isAdmin && !element.isArchived && element.status !=2 && element.status !=1" mat-button (click)="validateRow(element.id)">
-                {{'Validar' | translate}}
+                {{'Validate' | translate}}
               </button>
               <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived && element.status !=2 && element.status !=1" mat-button
                       class="button-remove"
                       (click)="rejectRow(element.id)">
-                {{'Rechazar' | translate}}
+                {{'Reject' | translate}}
               </button> 
               <button *ngIf="user.isAdmin && element.isSelected && !element.isArchived" mat-button
                                 class="button-remove"
                                 (click)="deleteRow(element.id)">
-                {{'Eliminar' | translate}}
+                {{'Delete' | translate}}
               </button>
               <button *ngIf="user.isAdmin && !element.isArchived" mat-button
                       (click)="openDialog(element.id)">
-                {{'Detalles' | translate}}
+                {{'Details' | translate}}
               </button>
             </div>
             <span *ngSwitchCase="'enum'">
@@ -66,7 +64,7 @@
               {{ element['user']?.idFiscalNiDi }}
             </span>
             <span *ngSwitchCase="'objectname'">
-              {{ element[col.key]?.name || "Anónimo" |translate }}
+              {{ element[col.key]?.name || "Anonymous" |translate }}
             </span>
             <span *ngSwitchDefault>
               {{element[col.key] |translate }}

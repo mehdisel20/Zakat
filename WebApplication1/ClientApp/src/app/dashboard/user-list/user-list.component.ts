@@ -16,12 +16,12 @@ const COLUMNS_SCHEMA = [
   {
     key: 'name',
     type: 'text',
-    label: 'Nombre completo',
+    label: 'Full name',
   },
   {
     key: 'dateCreated',
     type: 'date',
-    label: 'Fecha',
+    label: 'Date',
 
   },
   {
@@ -32,12 +32,12 @@ const COLUMNS_SCHEMA = [
   {
     key: 'idFiscalNiDi',
     type: 'number',
-    label: 'Número de socio CoopHalal',
+    label: 'Member number Zakat',
   },
   {
     key: 'status',
     type: 'enum',
-    label: 'Estado',
+    label: 'Status',
   },
   {
     key: 'isEdit',
@@ -141,28 +141,28 @@ export class UserListComponent implements OnInit {
     arrayOfIDs.push(id);
     this.userpost.users = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir supprimer cet utilisateur ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure to delete this user?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: this.translateService.instant('Oui, supprimer !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, delete !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.userservice.deleteUsers(this.userpost).subscribe(
           (res: any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Deleted successfully',
               text: res['message'],
               icon: 'success',
             });
           },
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -176,28 +176,28 @@ export class UserListComponent implements OnInit {
         arrayOfIDs.push(id);
         this.userpost.users = arrayOfIDs;
         Swal.fire({
-          title: this.translateService.instant('Êtes-vous sûr de vouloir valider cet utilisateur ?'),
-          text: this.translateService.instant('Cette action est irréversible !'),
+          title: this.translateService.instant('Are you sure to validate this user?'),
+          text: this.translateService.instant('This action is irreversible !'),
           icon: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: this.translateService.instant('Oui, valider !'),
-          cancelButtonText: this.translateService.instant('Annuler')
+          confirmButtonText: this.translateService.instant('Yes, validate !'),
+          cancelButtonText: this.translateService.instant('Cancel')
         }).then((result) => {
           if (result.isConfirmed) {
             this.userservice.validateUsers(this.userpost).subscribe(
               (res: any) => {
                 this.loadData();
                 Swal.fire({
-                  title: 'OK!!!',
+                  title: 'Validated successfully',
                   text: res['message'],
                   icon: 'success',
                 });
               },
               (err) => {
                 Swal.fire({
-                  title: 'Hay un problema!!!',
+                  title: 'A problem has occurred',
                   text: err['error'],
                   icon: 'error',
                 });
@@ -212,21 +212,21 @@ export class UserListComponent implements OnInit {
     arrayOfIDs.push(id);
     this.userpost.users = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter cet utilisateur ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure to reject this user?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, reject !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.userservice.rejectUsers(this.userpost).subscribe(
           (res: any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Rejected successfully',
               text: res['message'],
               icon: 'success',
             });
@@ -235,7 +235,7 @@ export class UserListComponent implements OnInit {
 
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -251,21 +251,21 @@ export class UserListComponent implements OnInit {
     });
     this.userpost.users = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter tous les utilisateurs ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure to reject all users?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: this.translateService.instant('Oui, rejeter !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, reject !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.userservice.rejectUsers(this.userpost).subscribe(
           (res:any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Rejected successfully',
               text: res['message'],
               icon: 'success',
             });
@@ -273,7 +273,7 @@ export class UserListComponent implements OnInit {
           },
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -291,21 +291,21 @@ export class UserListComponent implements OnInit {
     });
     this.userpost.users = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir valider les utilisateurs sélectionnés ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure to validate the selected users?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: this.translateService.instant('Oui, valider !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, validate !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.userservice.validateUsers(this.userpost).subscribe(
           (res: any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Validated successfully',
               text: res['message'],
               icon: 'success',
             });
@@ -314,7 +314,7 @@ export class UserListComponent implements OnInit {
           },
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -330,21 +330,21 @@ export class UserListComponent implements OnInit {
     });
     this.userpost.users = arrayOfIDs;
     Swal.fire({
-      title: this.translateService.instant('Êtes-vous sûr de vouloir rejeter les utilisateurs sélectionnés ?'),
-      text: this.translateService.instant('Cette action est irréversible !'),
+      title: this.translateService.instant('Are you sure to reject the selected users?'),
+      text: this.translateService.instant('This action is irreversible !'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: this.translateService.instant('Oui, valider !'),
-      cancelButtonText: this.translateService.instant('Annuler')
+      confirmButtonText: this.translateService.instant('Yes, reject !'),
+      cancelButtonText: this.translateService.instant('Cancel')
     }).then((result) => {
       if (result.isConfirmed) {
         this.userservice.rejectUsers(this.userpost).subscribe(
           (res:any) => {
             this.loadData();
             Swal.fire({
-              title: 'OK!!!',
+              title: 'Rejected successfully',
               text: res['message'],
               icon: 'success',
             });
@@ -352,7 +352,7 @@ export class UserListComponent implements OnInit {
           },
           (err) => {
             Swal.fire({
-              title: 'Hay un problema!!!',
+              title: 'A problem has occurred',
               text: err['error'],
               icon: 'error',
             });
@@ -394,12 +394,12 @@ export class UserListComponent implements OnInit {
     }));
   }
   handleEnum(n: number): String {
-    if (n == 0) { return this.translateService.instant('Progreso');}
+    if (n == 0) { return this.translateService.instant('Progress');}
     else if (n == 1) {
-      return  this.translateService.instant('Aprobado');
+      return  this.translateService.instant('Approuved');
     } else if (n==2)
-    { return this.translateService.instant('Rechazado');
-    } else {return this.translateService.instant('Cancelado');}
+    { return this.translateService.instant('Rejected');
+    } else {return this.translateService.instant('Canceled');}
   }
 
 }
