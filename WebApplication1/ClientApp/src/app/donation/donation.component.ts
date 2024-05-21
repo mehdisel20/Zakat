@@ -45,6 +45,8 @@ export class DonationComponent implements OnInit {
     this.donation = new DonationPostModel();
     this.donation.SocialNumber = "";
     this.donation.transaction.dateTransaction = new Date();
+    this.donation.transaction.currency="eur";
+    
     console.log("myDate = "+this.donation.transaction.dateTransaction)
   }
 

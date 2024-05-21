@@ -15,6 +15,8 @@ namespace Coopzakat.Services
         Task<object> GetAllArchivedDonations();
         Task<IEnumerable<object>> FindBy(string value);
         Task<Response> ValidateDonations(int[] id);
+        
+       
         Task<Response> RejectDonations(int[] id);
         Task<Response> DeleteDonations(int[] id);
         Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter);

@@ -11,5 +11,7 @@ namespace Coopzakat.Services
         //Task SendForgetMail(IdentityUser user, string token);
         Task<bool> SendRequestMail( RequestModel requestModel);
         Task<bool> SendValidationMail(MailModel mailer);
-    }
+        // Task<bool> SendDonationConfirmationEmail(User user, string référence,double Amount);
+        Task<bool> SendDonationConfirmationEmail(MailModel mailer);
+    };
 }

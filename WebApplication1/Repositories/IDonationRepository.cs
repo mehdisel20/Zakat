@@ -12,7 +12,7 @@ namespace Coopzakat.Repositories
         //********************Donations : *******************
         Task<String> InsertDonation(DonationPost donation);
         Task<String> UpdateDonation(DonationModel donation);
-        Task<bool> ValidateDonations(int[] ids);
+        //Task<bool> ValidateDonations(int[] ids);
         Task<bool> RejectDonations(int[] ids);
         Task<bool> DeleteDonations(int[] ids);
         Task<object> GetDonationsByUserId([FromQuery] PaginationFilter filter);

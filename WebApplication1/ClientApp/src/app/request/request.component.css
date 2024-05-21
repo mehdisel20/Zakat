@@ -1,28 +1,26 @@
 .email-form {
-  max-width: 400px;
+  max-width: 500px;
   margin: 0 auto;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: #f7f7f7;
 }
 
-  .email-form .form-group {
-    margin-bottom: 15px;
-  }
+.email-form .form-group {
+  margin-bottom: 20px;
+}
 
-  .email-form label {
-    font-weight: bold;
-  }
+.email-form label.required::after {
+  content: "*"; /* Ajoute une étoile après les labels */
+  color: red; /* Couleur rouge pour les étoiles */
+  margin-left: 5px; /* Marge à gauche pour séparer l'étoile du texte */
+}
 
-  .email-form input,
-  .email-form textarea {
-    width: 100%;
-    padding: 8px;
-    border-radius: 3px;
-    border: 1px solid #ccc;
-    transition: border-color 0.2s ease;
-  }
+.email-form input[type="text"],
+.email-form input[type="email"],
+.email-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
 
     .email-form input:focus,
     .email-form textarea:focus {

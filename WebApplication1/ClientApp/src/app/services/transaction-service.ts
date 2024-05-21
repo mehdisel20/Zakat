@@ -30,19 +30,10 @@ export class TransactionService {
     );
   }
   postTransaction(donation: DonationPostModel) {
-
     return this.http.post(this.baseUrl + 'Donation/add-transaction', donation);
-
-  }
-
-  /*postTransaction(donation: DonationPostModel): Observable<Response>  {
-
-    return this.http.post<Response>(this.baseUrl + 'Donation/add-transaction', donation);
-  }*/
-
-
+  } 
   
-  
+ 
   
   
   updateProject(project: UpdateProjectModel) {
@@ -85,6 +76,10 @@ export class TransactionService {
     return this.http.get<any[]>(this.baseUrl + 'Donation/archive');
   }
 
+  confirmDonation(donationData: any) {
+    // Envoyer la demande HTTP POST pour confirmer la donation et envoyer l'e-mail de confirmation
+    return this.http.post<any>('http://localhost:45855/sendDonationConfirmationEmail', donationData);
+  }
 
   /*getAllProjects() {
     return this.http.get<any[]>(this.baseUrl + 'Donation/projects');

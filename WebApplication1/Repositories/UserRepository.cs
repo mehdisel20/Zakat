@@ -31,6 +31,8 @@ namespace WebApplication1.Repositories
         {
             return await _userManager.FindByIdAsync(id);
         }
+
+       
         public async Task<User> getUserInfoByEmail(string email)
         {
             var useridentity = await _userManager.FindByEmailAsync(email);

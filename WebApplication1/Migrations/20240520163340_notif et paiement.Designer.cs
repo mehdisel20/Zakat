@@ -11,8 +11,8 @@ using WebApplication1.Data;
 namespace Coopzakat.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20240516115321_correction notif")]
-    partial class correctionnotif
+    [Migration("20240520163340_notif et paiement")]
+    partial class notifetpaiement
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -80,6 +80,9 @@ namespace Coopzakat.Migrations
 
                     b.Property<bool>("isArchived")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("reference")
+                        .HasColumnType("longtext");
 
                     b.Property<int?>("userInfoId")
                         .HasColumnType("int");

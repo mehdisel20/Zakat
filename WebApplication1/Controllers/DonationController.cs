@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Newtonsoft.Json.Linq;
 using System.Data;
+using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -195,12 +196,16 @@ namespace Coopzakat.Controllers
             return Ok();
         }
 
+      
+
 
         [HttpPost]
         [Route("add-transaction")]
         [AllowAnonymous]
         public async Task<ActionResult<Transaction>> AddTransaction(DonationPost donationPost)
         {
+            try {
+                Debug.WriteLine("add tr");
             var s = await _donationService.AddDonation(donationPost);
             if (s.Status == "Success")
             {
@@ -216,9 +221,18 @@ namespace Coopzakat.Controllers
                 }
             }
             else { return BadRequest(s); }
+            }
+            catch(Exception ex)
+            {
+                return BadRequest();
+            }
         }
+
+
+
         
-        
+
+
         [HttpGet]
         [Route("ByMonth")]
         public async Task<ActionResult<object>> getNumberOfDonationsByTime(DateTime startDate, DateTime endDate)

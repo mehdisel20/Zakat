@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Coopzakat.Migrations
 {
-    public partial class correctionnotif : Migration
+    public partial class notifetpaiement : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -350,7 +350,9 @@ namespace Coopzakat.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<string>(type: "nvarchar(50)", nullable: false),
                     dateTransaction = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    isArchived = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                    isArchived = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    reference = table.Column<string>(type: "longtext", nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4")
                 },
                 constraints: table =>
                 {

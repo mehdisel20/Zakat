@@ -1,22 +1,25 @@
 <!--<main id="main-container">
   <form class="email-form">
     <div class="form-group">
-      <label for="fullName">{{'Nombre completo' | translate}} *</label>
+      <label for="fullName" class="required">{{'Nombre completo' | translate}}</label>
       <input type="text" class="form-control" id="fullName" placeholder="Ingrese su nombre completo" [(ngModel)]="request.fullName" name="fullName" required>
+      <div class="invalid-feedback">Please provide your full name.</div>
     </div>
     <div class="form-group">
-      <label for="socialNumber">{{'Número de seguro social' | translate}} * </label>
+      <label for="socialNumber" class="required">{{'Número de seguro social' | translate}}</label>
       <input type="text" class="form-control" id="socialNumber" placeholder="Ingrese su número de seguro social" [(ngModel)]="request.socialNumber" name="socialNumber" required>
+      <div class="invalid-feedback">Please provide your social security number.</div>
     </div>
     <div class="form-group">
-      <label for="senderEmail">{{'Correo electrónico' | translate}} * </label>
+      <label for="senderEmail" class="required">{{'Correo electrónico' | translate}}</label>
       <input type="email" class="form-control" id="senderEmail" placeholder="Ingrese su correo electrónico" [(ngModel)]="request.senderEmail" name="senderEmail" required>
+      <div class="invalid-feedback">Please provide a valid email address.</div>
     </div>
     <div class="form-group">
-      <label for="message">{{'Mensaje' | translate}} *</label>
-      <textarea class="form-control" id="message" rows="5" placeholder="Ingrese su mensaje" [(ngModel)]="request.message" name="message" required></textarea>
+      <label for="message" class="required">{{'Mensaje' | translate}}</label>
+      <textarea class="form-control" id="message" rows="5" placeholder="Ingrese su mensaje" [(ngModel)]="request.message" name="message"></textarea>
     </div>
-    <button type="submit" class="btn btn-primary" (click)="submitForm()">{{'Enviar' | translate}}</button>
+    <button type="submit" class="btn btn-primary">{{'Enviar' | translate}}</button>
   </form>
 </main>-->
 
