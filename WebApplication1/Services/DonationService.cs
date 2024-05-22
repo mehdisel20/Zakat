@@ -155,7 +155,7 @@ namespace Coopzakat.Services
                             MailModel mailModel = new MailModel()
                             {
                                 Email = email ,
-                                Subject = "don confirmé",
+                                Subject = "Confirmed donation",
                                 Body =  d.user.Name + '-' + message,
                             };
                             if (!await _mailService.SendDonationConfirmationEmail(mailModel))
@@ -170,16 +170,17 @@ namespace Coopzakat.Services
                 {
                     return new Response
                     {
-                        Status = "Success",
-                        Message = "tst"
-
+                        Status = "Failed"
                     };
                 }
             }
             return new Response
             {
-                Status = "Failed"
+                Status = "Success",
+                Message = "tst"
+
             };
+            
         }
         
         public async Task<Response> RejectDonations(int[] id)

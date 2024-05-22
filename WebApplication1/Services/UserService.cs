@@ -294,11 +294,11 @@ namespace Coopzakat.Services
                     var result = await _userRepository.UpdateUser(user);
                     if (result.Succeeded)
                     {
-                         string message = "Felicitaciones que su cuenta se ha aprobado con éxito";
+                         string message = "Congratulations your account has been approved";
                          MailModel mailModel = new MailModel()
                          {
                              Email = user.Email,
-                             Subject = "Cuenta Aprobada",
+                             Subject = "Approved Account",
                              Body = user.Name + '-' + message,
                          };
                          if (!await _mailService.SendValidationMail(mailModel))

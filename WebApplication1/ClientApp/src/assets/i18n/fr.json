@@ -162,6 +162,7 @@
   "The page you are looking for doesn't exist.": "La page que vous recherchez n'existe pas.",
   "Back to home": "Retour à l'accueil",
 
+  "Search reference":"Recherche par Référence",
 
 
 
@@ -201,6 +202,7 @@
     "Eliminar": "Supprimer",
     "Detalles": "Détails",
     "Anónimo": "Anonyme",
+
     "Aprobado": "Approuvé",
     "Rechazado": "Rejeté",
     "Cancelado": "Annulé",
@@ -541,10 +543,6 @@
     "Enter your message": "Entrez votre message",
     "Reset your password": "Réinitialiser votre mot de passe",
     "Confirm": "Confirmer"
-    
-    
- 
-    
     
   }
   

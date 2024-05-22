@@ -3,7 +3,6 @@
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
     <article class="table-header">
 
-      
       <button *ngIf="user.isAdmin && isAllSelected()" class="button-remove-rows" style="margin-top:1em" mat-button (click)="rejectSelectedRows()">
         {{'Reject All' | translate}}
       </button>
@@ -11,7 +10,7 @@
     </article>
     <div class="search-container" *ngIf="user.isAdmin">
       <mat-form-field class="search-form-field" style="margin-left:2em; margin-top:1em;">
-        <input matInput placeholder="{{'Buscar referencia' | translate}}" (ngModelChange)="onSearchReferenceChange($event)" [ngModel]="searchReference">
+        <input matInput placeholder="{{'Search reference' | translate}}" (ngModelChange)="onSearchReferenceChange($event)" [ngModel]="searchReference">
       </mat-form-field> 
       
     </div>
