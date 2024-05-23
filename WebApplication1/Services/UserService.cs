@@ -49,7 +49,7 @@ namespace Coopzakat.Services
             IEnumerable<User> users = await _userRepository.SelectBy(value);
             if (users == null)
             {
-                throw new Exception("No existe usuarios con este valor");
+                throw new Exception("There are no users with this value");
             }
 
             return users;
@@ -60,7 +60,7 @@ namespace Coopzakat.Services
             bool temoin = await _userRepository.EmailExists(model.NewEmail);
             if (temoin)
             {
-                throw new Exception("Este correo electrónico ya existe, ingrese otro correo electrónico válido");
+                throw new Exception("This email already exists, please enter another valid email");
             }
 
             user.Email = model.NewEmail;
@@ -72,7 +72,7 @@ namespace Coopzakat.Services
 
             if (!result.Succeeded)
             {
-                throw new Exception("Se produjo un error al actualizar al usuario, intente nuevamente más tarde");
+                throw new Exception("An error occurred while updating the user, please try again later");
             }
 
             string token = await _userRepository.GenerateConfirmationToken((User)user);
@@ -83,7 +83,7 @@ namespace Coopzakat.Services
             {
                 Status = "success",
                 Message =
-                    "El correo electrónico se ha actualizado correctamente, debe confirmar su nuevo correo electrónico haciendo clic en el enlace enviado a su nuevo correo electrónico"
+                    "The email has been successfully updated, you must confirm your new email by clicking on the link sent to your new email"
             };
         }
 
@@ -100,13 +100,13 @@ namespace Coopzakat.Services
 
             if (!result.Succeeded)
             {
-                throw new Exception("Se produjo un error al actualizar al usuario, intente nuevamente más tarde");
+                throw new Exception("An error occurred while updating the user, please try again later");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "La información del usuario se ha cambiado con éxito"
+                Message = "The user's information has been successfully changed"
             };
         }
         public async Task<Response> DeleteImage(string userId)
@@ -117,13 +117,13 @@ namespace Coopzakat.Services
 
             if (!result.Succeeded)
             {
-                throw new Exception("Se produjo un error al actualizar al usuario, intente nuevamente más tarde");
+                throw new Exception("An error occurred while updating the user, please try again later");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "La información del usuario se ha cambiado con éxito"
+                Message = "The user information has been successfully changed"
             };
         }
 
@@ -134,7 +134,7 @@ namespace Coopzakat.Services
             bool temoin = await _userRepository.CheckPassword((User)user, model.CurrentPassword);
             if (!temoin)
             {
-                e.Data.Add("password_error", "La contraseña actual no es correcta");
+                e.Data.Add("password_error", "The current password is incorrect");
                 throw e;
             }
 
@@ -142,14 +142,14 @@ namespace Coopzakat.Services
             IdentityResult res = await _userRepository.ResetPassword((User)user, token, model.NewPassword);
             if (!res.Succeeded)
             {
-                e.Data.Add("new_password_error", "La contraseña no cambia, intente nuevamente más tarde");
+                e.Data.Add("new_password_error", "The password does not change, please try again later");
                 throw e;
             }
 
             return new Response
             {
                 Status = "success",
-                Message = "Se ha cambiado la contraseña, puede iniciar sesión con una nueva contraseña"
+                Message = "The password has been changed, you can log in with a new password"
             };
         }
 
@@ -166,7 +166,7 @@ namespace Coopzakat.Services
                 if (await _bankRepository.HasActivated(id))
                 {
                     throw new Exception(
-                        "Este usuario tiene un BankAccount apropiado, y May ha realizado algunas transacciones con él, debe verificar su situación de cuenta bancaria antes de eliminar al usuario");
+                        "This user has a proper BankAccount, and May has made some transactions with it, you should check their bank account status before deleting the user.");
                 }
 
              /*   var requests = await _requestRepository.SelectByUser(id);
@@ -179,17 +179,17 @@ namespace Coopzakat.Services
                 var result = await _userRepository.DeleteUser(user);
                 if (result.Succeeded)
                 {
-                   string message = "Desafortunadamente, su cuenta ha sido eliminada";
+                   string message = "Unfortunately, your account has been deleted";
                     MailModel mailModel = new MailModel()
                     {
                         Email = user.Email,
-                        Subject = "Cuenta borrada",
+                        Subject = "Account deleted",
                         Body = user.Name + '-' + message,
                     };
                     if (!await _mailService.SendValidationMail(mailModel))
                     {
                         throw new Exception(
-                            "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
+                            "There is a problem with sending the password reset email, please check your email.");
                     }
                 }
                 else
@@ -200,13 +200,13 @@ namespace Coopzakat.Services
 
             if (!temoin)
             {
-                throw new Exception("El usuario no ha sido eliminado, inténtelo de nuevo más tarde");
+                throw new Exception("The user has not been deleted, please try again later.");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "El usuario ha sido eliminado con éxito"
+                Message = "The user has been successfully deleted."
             };
         }
         public async Task<object> GetAllUsers(PaginationFilter filter)
@@ -235,17 +235,17 @@ namespace Coopzakat.Services
                     temoin = true;
                     if (result.Succeeded)
                     {
-                         string message = "Desafortunadamente, su cuenta ha sido rechazada";
+                         string message = "Unfortunately, your account has been rejected";
                           MailModel mailModel = new MailModel()
                           {
                               Email = user.Email,
-                              Subject = "Cuenta rechazada",
+                              Subject = "Account rejected",
                               Body = user.Name + '-' + message,
                           };
                           if (!await _mailService.SendValidationMail(mailModel))
                           {
                               throw new Exception(
-                                  "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
+                                  "There is a problem with sending the password reset email, please check your email");
                           }
                     }
                    
@@ -254,13 +254,13 @@ namespace Coopzakat.Services
 
             if (!temoin)
             {
-                throw new Exception("Algunos usuarios no han sido rechazados, inténtelo de nuevo más tarde");
+                throw new Exception("Some users have not been rejected, please try again later");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "El usuario ha sido rechazado con éxito"
+                Message = "The user has been successfully rejected"
             };
         }
 
@@ -304,7 +304,7 @@ namespace Coopzakat.Services
                          if (!await _mailService.SendValidationMail(mailModel))
                          {
                              throw new Exception(
-                                 "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
+                                 "There is a problem with sending the password reset email, please check your email");
                          }
 
                         BankAccount account = new BankAccount()
@@ -324,13 +324,13 @@ namespace Coopzakat.Services
 
             if (!temoin)
             {
-                throw new Exception("Algunos usuarios no han sido aprendidos, inténtelo de nuevo más tarde");
+                throw new Exception("Some users have not been updated, please try again later");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "El usuario ha sido validado con éxito"
+                Message = "The user has been successfully validated"
             };
         }
 
