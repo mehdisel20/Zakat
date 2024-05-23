@@ -54,7 +54,7 @@ namespace Coopzakat.Services
             IEnumerable<object> users = await _donationRepository.SelectBy(value);
             if (users == null)
             {
-                throw new Exception("No existe usuarios con este valor");
+                throw new Exception("There are no users with this value.");
             }
 
             return users;
@@ -151,7 +151,7 @@ namespace Coopzakat.Services
                             int x = await _context.SaveChangesAsync();
                             s += x;
 
-                            string message = "XXXX XXXX XXXX XXXX " + "Reference :"+ d.reference;
+                            string message =  "RIB : " + "XXXX XXXX XXXX XXXX " + "  Reference :"+ d.reference;
                             MailModel mailModel = new MailModel()
                             {
                                 Email = email ,

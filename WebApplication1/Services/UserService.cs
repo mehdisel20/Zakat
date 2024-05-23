@@ -166,7 +166,7 @@ namespace Coopzakat.Services
                 if (await _bankRepository.HasActivated(id))
                 {
                     throw new Exception(
-                        "Este usuario tiene un BankAccount apropiado, y May ha realizado algunas transacciones con él, debe verificar su situación de cuenta bancaria antes de eliminar al usuario");
+                        "This user has a proper BankAccount, and May has made some transactions with it, you should check their bank account status before deleting the user.");
                 }
 
              /*   var requests = await _requestRepository.SelectByUser(id);
@@ -179,17 +179,17 @@ namespace Coopzakat.Services
                 var result = await _userRepository.DeleteUser(user);
                 if (result.Succeeded)
                 {
-                   string message = "Desafortunadamente, su cuenta ha sido eliminada";
+                   string message = "Unfortunately, your account has been deleted";
                     MailModel mailModel = new MailModel()
                     {
                         Email = user.Email,
-                        Subject = "Cuenta borrada",
+                        Subject = "Account deleted",
                         Body = user.Name + '-' + message,
                     };
                     if (!await _mailService.SendValidationMail(mailModel))
                     {
                         throw new Exception(
-                            "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
+                            "There is a problem with sending the password reset email, please check your email.");
                     }
                 }
                 else
@@ -200,13 +200,13 @@ namespace Coopzakat.Services
 
             if (!temoin)
             {
-                throw new Exception("El usuario no ha sido eliminado, inténtelo de nuevo más tarde");
+                throw new Exception("The user has not been deleted, please try again later.");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "El usuario ha sido eliminado con éxito"
+                Message = "The user has been successfully deleted."
             };
         }
         public async Task<object> GetAllUsers(PaginationFilter filter)
@@ -235,17 +235,17 @@ namespace Coopzakat.Services
                     temoin = true;
                     if (result.Succeeded)
                     {
-                         string message = "Desafortunadamente, su cuenta ha sido rechazada";
+                         string message = "Unfortunately, your account has been rejected";
                           MailModel mailModel = new MailModel()
                           {
                               Email = user.Email,
-                              Subject = "Cuenta rechazada",
+                              Subject = "Account rejected",
                               Body = user.Name + '-' + message,
                           };
                           if (!await _mailService.SendValidationMail(mailModel))
                           {
                               throw new Exception(
-                                  "Hay un problema con el envío del correo de contraseña de reinicio, verifique su correo electrónico");
+                                  "There is a problem with sending the password reset email, please check your email");
                           }
                     }
                    
@@ -254,13 +254,13 @@ namespace Coopzakat.Services
 
             if (!temoin)
             {
-                throw new Exception("Algunos usuarios no han sido rechazados, inténtelo de nuevo más tarde");
+                throw new Exception("Some users have not been rejected, please try again later");
             }
 
             return new Response
             {
                 Status = "Success",
-                Message = "El usuario ha sido rechazado con éxito"
+                Message = "The user has been successfully rejected"
             };
         }
 
