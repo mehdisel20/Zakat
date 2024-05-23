@@ -17,7 +17,7 @@ export class PaymentComponent implements OnInit {
   @Input() amount!: number;
   @Input() donation: any;
   bankTransferEnabled: boolean = false;
-  
+
   @ViewChild('paymentRef', { static: true }) paymentRef!: ElementRef;
 
   constructor(
@@ -53,15 +53,15 @@ export class PaymentComponent implements OnInit {
               console.log("Transaction enregistrée:", this.donation);
               this.confirmDonation();
               Swal.fire({
-                title: '¡Operación exitosa!',
-                text: "Exitoso",
+                title: this.translateService.instant('Successful operation!'),
+                text: this.translateService.instant('Successful'),
                 icon: 'success',
               });
             },
             (err) => {
               console.error("Erreur lors de l'enregistrement de la transaction:", err);
               Swal.fire({
-                title: 'Hay un problema!!!',
+                title: this.translateService.instant('There is a problem!!!'),
                 text: "Error",
                 icon: 'error',
               });

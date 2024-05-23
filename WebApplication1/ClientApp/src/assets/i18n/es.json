@@ -25,7 +25,6 @@
   "Anonymous": "Anónimo",
 
   "Amount": "Cantidad",
-  "Status": "Estado",
   "Cancel": "Cancelar",
   "Progress": "Progreso",
   "Approved": "Aprobado",
@@ -140,23 +139,13 @@
   "Arabic": "Árabe",
   "Spanish": "Español",
 
-  "Dashboard": "Tablero",
   "Filter": "Filtrar",
-  "Today": "Hoy",
-  "This Month": "Este mes",
-  "This Year": "Este año",
-  "Sales": "Ventas",
+
   "increase": "aumento",
-  "Revenue": "Ingresos",
-  "Customers": "Clientes",
+
   "decrease": "disminución",
-  "Reports": "Informes",
-  "Recent Sales": "Ventas recientes",
-  "Customer": "Cliente",
-  "Product": "Producto",
-  "Price": "Precio",
+
   "At praesentium minu": "En el momento",
-  "Pending": "Pendiente",
   "Ashleigh Langosh": "Ashleigh Langosh",
   "All pleasures are similar": "Todos los placeres son similares",
 

@@ -56,7 +56,7 @@ const COLUMNS_SCHEMA = [
   {
     key: 'reference',
     type: 'text',
-    label: 'referencia',
+    label: 'Reference',
   },
 
   {
@@ -249,7 +249,7 @@ export class DonationsListComponent {
             this.loadData();
             Swal.fire({
               title: 'Validated successfully',
-              text: res['message'],
+              //text: res['message'],
               icon: 'success',
             });
           },
