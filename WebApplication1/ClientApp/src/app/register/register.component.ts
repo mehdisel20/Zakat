@@ -4,6 +4,7 @@ import { RegisterModel } from '../models/register-model';
 import { AuthentificationService } from '../services/authentication.service';
 import { JwtService } from '../services/jwt.service';
 import Swal from 'sweetalert2';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register',
@@ -18,7 +19,7 @@ export class RegisterComponent implements OnInit {
  
   constructor(private authService: AuthentificationService,
     private router: Router,
-    private jwt: JwtService) {
+    private jwt: JwtService, private translateService: TranslateService) {
 
       
     this.registerModel = new RegisterModel();
@@ -60,14 +61,14 @@ export class RegisterComponent implements OnInit {
       (res) => {
 
         Swal.fire({
-          title: 'user created successfully!',
-          text: "you can log in after receiving acceptance by email",
+          title: this.translateService.instant('user created successfully!'),
+          text: this.translateService.instant("you can log in after receiving acceptance by email"),
           icon: 'success',
         });
       },
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
+          title: this.translateService.instant('There is a problem!!!'),
           text: err['error'],
           icon: 'error',
         });
@@ -80,14 +81,14 @@ export class RegisterComponent implements OnInit {
       (res) => {
 
         Swal.fire({
-          title: '¡Usuario creado con éxito!',
-          text: "sucess",
+          title: this.translateService.instant('User created successfully!'),
+          text: this.translateService.instant("sucess"),
           icon: 'success',
         });
       },
       (err) => {
         Swal.fire({
-          title: 'Hay un problema!!!',
+          title: this.translateService.instant('There is a problem!!!'),
           text: err['error'],
           icon: 'error',
         });

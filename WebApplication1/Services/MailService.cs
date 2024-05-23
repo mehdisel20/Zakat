@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using SmtpClient = System.Net.Mail.SmtpClient;
 using Coopzakat.Model;
 using Microsoft.AspNetCore.Identity;
+using System.Net.Security;
 
 namespace Coopzakat.Services
 {
@@ -88,17 +89,19 @@ namespace Coopzakat.Services
         */
         public async Task<bool> SendConfirmMail(User user, string token)
         {
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 25);
-            NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
+            SmtpClient smtp = new SmtpClient("mail.chafaf.org", 587);
+            NetworkCredential Credentials = new NetworkCredential("noreply@chafaf.org", "1nbBZq51Rt@");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
+            ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, SslPolicyErrors) => true;
             mail.IsBodyHtml = true;
 
 
 
-            mail.From = new MailAddress("info@coophalal.eu");
+            mail.From = new MailAddress("noreply@chafaf.org");
             mail.To.Add(user.Email);
-            mail.Subject = "Confirma tu correo";
+            mail.Subject = "Confirm your email";
+            mail.ReplyToList.Add(new MailAddress("info.chafaf@gmail.com"));
             var builder = new BodyBuilder();
             using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/ConfirmMail.cshtml"))
             {
@@ -116,14 +119,16 @@ namespace Coopzakat.Services
         }
         public async Task<bool> SendRequestMail(RequestModel requestModel)
         {
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
-            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
+            SmtpClient smtp = new SmtpClient("mail.chafaf.org", 587);
+            NetworkCredential Credentials = new NetworkCredential("noreply@chafaf.org", "1nbBZq51Rt@");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
+            ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, SslPolicyErrors) => true;
             mail.IsBodyHtml = true;
-            mail.From = new MailAddress("info@coophalal.eu");
+            mail.From = new MailAddress("noreply@chafaf.org");
             mail.To.Add("nahariseomaniak@gmail.com");
-            mail.Subject = "Peticion del Usuario";
+            mail.Subject = "User Request";
+            mail.ReplyToList.Add(new MailAddress("info.chafaf@gmail.com"));
             var builder = new BodyBuilder();
             using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/RequestMail.cshtml"))
             {
@@ -149,16 +154,17 @@ namespace Coopzakat.Services
 
         public async Task<bool> SendForgetMail(IdentityUser user, string token)
         {
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
-            //NetworkCredential Credentials = new NetworkCredential("ceiefi.es@gmail.com", "qphnhagprasckdaz");
-            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
+            SmtpClient smtp = new SmtpClient("mail.chafaf.org", 587);
+            NetworkCredential Credentials = new NetworkCredential("noreply@chafaf.org", "1nbBZq51Rt@");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
+            ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, SslPolicyErrors) => true;
             mail.IsBodyHtml = true;
 
-            mail.From = new MailAddress("info@coophalal.eu");
+            mail.From = new MailAddress("noreply@chafaf.org");
             mail.To.Add(user.Email);
-            mail.Subject = "Réinitialiser votre mot de passe Zakat By chafaf ";
+            mail.Subject = "Reset your Zakat By chafaf password ";
+            mail.ReplyToList.Add(new MailAddress("info.chafaf@gmail.com"));
             var builder = new BodyBuilder();
             using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/ForgetMail.cshtml"))
             {
@@ -178,15 +184,17 @@ namespace Coopzakat.Services
         public async Task<bool> SendValidationMail(MailModel mailer)
         {
 
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
-            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
+            SmtpClient smtp = new SmtpClient("mail.chafaf.org", 587);
+            NetworkCredential Credentials = new NetworkCredential("noreply@chafaf.org", "1nbBZq51Rt@");
             smtp.Credentials = Credentials;
             smtp.EnableSsl = true;
+            ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, SslPolicyErrors) => true;
             mail.IsBodyHtml = true;
 
-            mail.From = new MailAddress("info@coophalal.eu");
+            mail.From = new MailAddress("noreply@chafaf.org");
             mail.To.Add(mailer.Email);
             mail.Subject = mailer.Subject;
+            mail.ReplyToList.Add(new MailAddress("info.chafaf@gmail.com"));
             var builder = new BodyBuilder();
             using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/ValidationMail.cshtml"))
             {
@@ -205,82 +213,46 @@ namespace Coopzakat.Services
             return true;
         }
 
-        
+
 
         public async Task<bool> SendDonationConfirmationEmail(MailModel mailer)
         {
-            SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
-            NetworkCredential Credentials = new NetworkCredential("nahariseomaniak@gmail.com", "wtvb ylrb corw qlek");
-            smtp.Credentials = Credentials;
-            smtp.EnableSsl = true;
-            mail.IsBodyHtml = true;
-            mail.From = new MailAddress("info@coophalal.eu");
-            mail.To.Add(mailer.Email);
-            mail.Subject = mailer.Subject;
-            var builder = new BodyBuilder();
-            using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/ValidationMail.cshtml"))
+            using (SmtpClient smtp = new SmtpClient("mail.chafaf.org", 587))
             {
-                builder.HtmlBody = SourceReader.ReadToEnd();
+                smtp.UseDefaultCredentials = false;
+                smtp.Credentials = new NetworkCredential("noreply@chafaf.org", "1nbBZq51Rt@");
+                smtp.EnableSsl = true;
+                ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, SslPolicyErrors) => true;
+
+                using (MailMessage mail = new MailMessage())
+                {
+                    mail.IsBodyHtml = true;
+                    mail.From = new MailAddress("noreply@chafaf.org");
+                    mail.To.Add(mailer.Email);
+                    mail.Subject = mailer.Subject;
+                    mail.ReplyToList.Add(new MailAddress("info.chafaf@gmail.com"));
+
+
+                    var builder = new BodyBuilder();
+                    using (StreamReader SourceReader = System.IO.File.OpenText("./Mails/ValidationMail.cshtml"))
+                    {
+                        builder.HtmlBody = await SourceReader.ReadToEndAsync();
+                    }
+                    var values = mailer.Body.Split('-', 2);
+                    string messageBody = string.Format(builder.HtmlBody,
+                        values[0],
+                        values[1]
+                    );
+                    mail.Body = messageBody;
+
+                    smtp.Send(mail);
+                }
             }
-            var values = mailer.Body.Split('-', 2);
-            string messageBody = string.Format(builder.HtmlBody,
-                values[0],
-                values[1]
-            );
-            mail.Body = messageBody;
-            smtp.Send(mail);
             return true;
         }
 
 
 
-
-
-
-
-
-        /* public async Task<bool> SendDonationConfirmationEmail(string recipientEmail, string GenerateUserID)
-         {
-             try
-             {
-                 // Configuration du client SMTP pour l'envoi d'e-mails
-                 SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
-                 smtp.EnableSsl = true;
-                 smtp.UseDefaultCredentials = false;
-                 smtp.Credentials = new NetworkCredential("votreadresse@gmail.com", "votremotdepasse");
-
-                 // Création du message e-mail
-                 MailMessage mail = new MailMessage();
-                 mail.From = new MailAddress("info@coophalal.eu");
-                 mail.To.Add(recipientEmail);
-                 mail.Subject = "Confirmation de votre don";
-
-                 // Lecture du contenu HTML de votre modèle de courrier électronique
-                 string body;
-                 using (StreamReader reader = new StreamReader("./Mails/DonationConfirmationMail.cshtml"))
-                 {
-                     body = await reader.ReadToEndAsync();
-                 }
-
-                 // Remplacement des placeholders dans le contenu du courrier électronique avec les données de donation
-                 body = body.Replace("{UserEmail}", recipientEmail);
-                 body = body.Replace("{GenerateUserID}", generateUserID);
-
-                 mail.Body = body;
-                 mail.IsBodyHtml = true;
-
-                 // Envoi de l'e-mail
-                 smtp.Send(mail);
-
-                 return true;
-             }
-             catch (Exception ex)
-             {
-                 // Gérer les exceptions liées à l'envoi de l'e-mail (par exemple, erreur d'authentification SMTP, problème de connexion Internet, etc.)
-                 Console.WriteLine("Erreur lors de l'envoi de l'e-mail : " + ex.Message);
-                 return false;
-             }
-         }*/
 
     }
 

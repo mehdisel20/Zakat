@@ -37,6 +37,7 @@ export class DonationComponent implements OnInit {
   submitDonation() {
     const amount = this.donation.transaction.amount;
     this.showPaymentForm = true;
+    console.log("date"+this.donation.transaction.dateTransaction)
 
 
    }

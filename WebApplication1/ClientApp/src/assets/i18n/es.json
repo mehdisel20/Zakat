@@ -537,7 +537,9 @@
     "Enter your social security number": "Introduce tu número de seguro social",
     "Enter your message": "Introduce tu mensaje",
     "Reset your password": "Restablecer tu contraseña",
-    "Confirm": "Confirmar"
+    "Confirm": "Confirmar",
+    "user created successfully!": "¡Usuario creado con éxito!",
+    "you can log in after receiving acceptance by email": "puedes iniciar sesión después de recibir la aceptación por correo electrónico"
   
 }
   

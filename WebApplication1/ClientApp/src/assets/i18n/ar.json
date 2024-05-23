@@ -433,7 +433,9 @@
     "Enter your social security number": "أدخل رقم الضمان الاجتماعي الخاص بك",
     "Enter your message": "أدخل رسالتك",
     "Reset your password": "إعادة تعيين كلمة المرور",
-    "Confirm": "تأكيد"
+    "Confirm": "تأكيد",
+    "user created successfully!": "تم إنشاء المستخدم بنجاح!",
+    "you can log in after receiving acceptance by email": "يمكنك تسجيل الدخول بعد تلقي القبول عبر البريد الإلكتروني"
       
  
 }
